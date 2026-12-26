@@ -84,9 +84,7 @@ CHAPTERS = {
 
 # ------------------------------------------------------------- Formula SAE
 FSAE_ALSO = [
-    ("Charger board", "Simplified the charging cart's wiring enough that general members could build it. Jumpers choose whether the battery management system or the charger handles the J1772 handshake."),
-    ("Driver interface board", "Specified it and mentored a mechanical engineer through their first PCB. It replaced loose buttons and LEDs that kept breaking, and had no failures all season."),
-    ("PCB workflow", "Moved the team from emailed files to GitHub, with KiCad as the single parts list. Ordering errors dropped."),
+    ("PCB workflow", "Moved the team from passing zip files over team Slack to GitHub, with KiCad as the single parts list. Ordering errors dropped."),
 ]
 
 # Ampeater Evo, generation by generation. Gen 0 is the car as found.
