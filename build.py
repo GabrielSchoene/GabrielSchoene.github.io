@@ -121,19 +121,26 @@ def page(path, title, desc, main, cls=""):
 
 # ------------------------------------------------------------------ drawings
 def board_gestalt():
-    """All the boards in one picture, lumped by where they are used. Each one opens its page."""
+    """All the boards in one picture. A project's boards are lumped into one panel that opens its page;
+    boards in the untitled group stand alone."""
     by_n = {x["n"]: x for x in C.BOARDS}
     panels = ""
     for i, (title, note, tiles_) in enumerate(C.BOARD_GROUPS):
-        cards = ""
-        pages_ = set()
+        cards, pages_ = "", set()
         for n, name, label, line in tiles_:
             x = by_n[n]
             slug, spot = C.BOARD_HOME.get(n, (x.get("slug"), ""))
             pages_.add(slug)
-            cards += (f'<li><a href="projects/{slug}.html{"#" + spot if spot else ""}"><i><img src="{stamp(f"photos/boards/{name}.webp")}" width="520" height="390" loading="lazy" alt=""></i>'
-                      f'<b>{label}</b><span>{line or x["purpose"]}</span></a></li>')
-        panels += (f'<div class="lump{" main" if i == 0 else ""}{" one" if len(pages_) == 1 else ""}" role="group" aria-labelledby="lump{i}"><h4 id="lump{i}">{title}</h4>'
+            card = (f'<i><img src="{stamp(f"photos/boards/{name}.webp")}" width="520" height="390" loading="lazy" alt=""></i>'
+                    f'<b>{label}</b><span>{line or x["purpose"]}</span>')
+            if not title:
+                card = f'<a href="projects/{slug}.html{"#" + spot if spot else ""}">{card}</a>'
+            cards += f'<li>{card}</li>' if not title else f'<li><div class="card">{card}</div></li>'
+        if not title:  # the empty heading keeps these cards level with the rows in the panels
+            panels += f'<div class="loose"><div class="spacer" aria-hidden="true"><h4>&nbsp;</h4><p></p></div><ul>{cards}</ul></div>'
+            continue
+        assert len(pages_) == 1, f"{title}: a panel is one link, so its boards must share a page"
+        panels += (f'<div class="lump{" main" if i == 0 else ""}"><h4><a href="projects/{pages_.pop()}.html">{title}</a></h4>'
                    f'<p>{note}</p><ul>{cards}</ul></div>')
     return f'<div class="lumps">{panels}</div>'
 
@@ -571,7 +578,7 @@ def home():
 
     virtus = chapter("virtus", block("Actuation", tile("actuator-control-box", True))
                      + block("Circuit boards", board_gestalt(),
-                             "Fifteen KiCad layouts between September and November 2026, ~370 components in total. Select a board to open it.")
+                             "Fifteen KiCad layouts between September and November 2026, ~370 components in total. Select a project to open it.")
                      + block("Manufacturing and test", tiles(["sheet-metal-enclosures", "burn-in-tool"], "two"))
                      + block("Assembly and validation", f'<div class="split">{defs(C.VIRTUS_MAKING)}{pic(*C.VIRTUS_MAKING_PIC, "index.html")}</div>')
                      + block("Parts library and inventory", f'<div class="split"><p>{C.VIRTUS_INVENTORY}</p>{pic(*C.VIRTUS_INVENTORY_PIC, "index.html")}</div>'))

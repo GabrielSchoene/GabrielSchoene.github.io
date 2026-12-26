@@ -793,7 +793,8 @@ PROJECTS = [
 # n, slug, title, one-line purpose, layers, [(w, h) in mm], parts, lede, bullets, extra section or None, pics
 # The picture of all the boards on the Virtus chapter, one entry per panel: (heading, note, [tiles]).
 # A tile is (board number, picture in photos/boards, label, line under it or None for the board's purpose).
-# When every tile in a panel opens the same page, hovering one highlights the panel.
+# A panel is one project: hovering any of it highlights all of it and opens the project page.
+# The group with no heading is boards that stand alone, each opening its own page.
 BOARD_GROUPS = [
     ("Flight controller", "In design order. The module at the end merged the four before it.", [
         (12, "rs", "RS-232 converter v1", None),
@@ -813,7 +814,7 @@ BOARD_GROUPS = [
         (3, "fuse6", "6 ports", "216 × 97 mm"),
         (3, "fuse8", "8 ports", "287 × 97 mm"),
     ]),
-    ("Vessel controls", "Actuators, navigation and radio.", [
+    (None, None, [
         (6, "vibe", "Actuator breakout", None),
         (9, "ins", "Navigation breakout", None),
         (13, "tx", "Transmitter splitter", None),
