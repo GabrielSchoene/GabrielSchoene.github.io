@@ -243,6 +243,8 @@ td div.spill span { position: relative; z-index: 1; }
 .shot img { position: relative; display: block; }
 .shot:target { outline: 5px solid #fcc63f; outline-offset: 3px; }
 .note { position: absolute; z-index: 2; font-size: 12px; background: #fff; }
+/* the sheets stay white like the spreadsheet; only the page around them goes dark */
+@media screen and (prefers-color-scheme: dark) { body { background: #10161d; } h2 { color: #84b4ee; } }
 """
 # shrink each sheet to the window, but never past half size
 FIT = """
@@ -278,6 +280,7 @@ def build(name):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <title>{year} Electrical Systems Form | {C.NAME}</title>
 <style>{CSS}</style>
 </head>

@@ -89,6 +89,7 @@ def page(path, title, desc, main, cls=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="icon" href="{ICON}">
