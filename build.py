@@ -444,7 +444,16 @@ def tc_blocks(where):
             '<p class="note">The dashed row shows the stacking: each extra battery adds a balance board and adapter pair in parallel, not another DC-DC converter. Batteries in parallel share the charger\'s 2 A.</p></div>')
 
 
-BLOCKS = {"@tc_blocks": tc_blocks, "@shore_who": shore_who, "@shore_board": shore_board,"@shore_box": shore_box, "@bms_poster": bms_poster,"@sb_swap": sb_swap, "@sb_wires": sb_wires, "@sb_ccm": sb_ccm, "@sb_board": sb_board, "@sb_latch": sb_latch, "@hvb_after": hvb_after, "@hvb_fixes": hvb_fixes, "@hvb_boards": hvb_boards, "@hvb_mods": hvb_mods, "@table": evo_table, "@slide": debrief_slide, "@michigan": michigan,
+def spring(where):
+    """The throttle's spring coupling: why, an animated before and after, and the printed clamp."""
+    s = C.SPRING
+    clamp = step(dict(id="clamp", level=3, title="The clamp", text=s["clamp"], photos=[s["clamp_pic"]], side=True, h=460), where)
+    return (f'<div class="part springs" id="spring-coupling"><h2>The spring coupling</h2>'
+            f'<div class="why"><div><h3>The problem</h3>{body_html(s["problem"])}</div><div><h3>The fix</h3>{body_html(s["fix"])}</div></div>'
+            f'<link rel="stylesheet" href="../{stamp("spring.css")}">{(ROOT / "spring.svg.html").read_text()}{clamp}</div>')
+
+
+BLOCKS = {"@spring": spring, "@tc_blocks": tc_blocks, "@shore_who": shore_who, "@shore_board": shore_board,"@shore_box": shore_box, "@bms_poster": bms_poster,"@sb_swap": sb_swap, "@sb_wires": sb_wires, "@sb_ccm": sb_ccm, "@sb_board": sb_board, "@sb_latch": sb_latch, "@hvb_after": hvb_after, "@hvb_fixes": hvb_fixes, "@hvb_boards": hvb_boards, "@hvb_mods": hvb_mods, "@table": evo_table, "@slide": debrief_slide, "@michigan": michigan,
           "@forms": esf_forms, "@schematics": esf_schematics}
 
 

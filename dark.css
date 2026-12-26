@@ -17,3 +17,4 @@
 img[src*="boards/drone"] { filter: drop-shadow(0 0 1px #c3cdd6) drop-shadow(0 0 1px #c3cdd6); } /* black airframe disappears on dark */
 .theme .sun { display: block; }
 .theme .moon { display: none; }
+:root .spring {--metal:#5b6b7a;--metal-2:#47545f;--metal-3:#8495a5;--metal-hi:#728292}
