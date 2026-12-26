@@ -52,7 +52,13 @@ a:hover { text-decoration-thickness: 2px; }
 .top nav { display: flex; gap: clamp(14px, 2vw, 30px); }
 .top nav a { padding: 4px 0 2px; border-bottom: 2px solid transparent; white-space: nowrap; }
 .top nav a:hover, .top nav a[aria-current] { border-color: var(--accent); }
-.top a.btn { justify-self: end; background: var(--btn); color: var(--btn-ink); padding: 11px 26px; border-radius: 6px; }
+.top .end { justify-self: end; display: flex; align-items: center; gap: 12px; }
+.theme { display: none; place-items: center; width: 44px; height: 44px; padding: 0; background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.js .theme { display: grid; }
+.theme:hover { border-color: var(--ink); }
+.theme svg { width: 20px; height: 20px; }
+.theme .sun { display: none; }
+.top a.btn { background: var(--btn); color: var(--btn-ink); padding: 11px 26px; border-radius: 6px; }
 
 /* ---------- photo placeholders */
 .pic { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; object-fit: cover; background-color: var(--panel); }
@@ -385,6 +391,9 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
   .top nav { order: 3; width: 100%; font-size: 15px; justify-content: space-between; gap: 8px; }
   .brand { font-size: 20px; }
   .top a.btn { padding: 6px 16px; font-size: 14px; }
+  .top .end { gap: 8px; }
+  .theme { width: 35px; height: 35px; }
+  .theme svg { width: 17px; height: 17px; }
   .draw { overflow-x: auto; }
   .draw svg { min-width: 600px; }
 }
@@ -447,24 +456,4 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
   .flow .more .wire { background: repeating-linear-gradient(180deg, var(--accent) 0 6px, transparent 6px 11px); }
   .flow .more { margin-top: 12px; }
   .flow .more::before { display: none; }
-}
-
-/* ---------- dark: follows the visitor's system setting. Screen only, so printing stays light.
-   Schematics and slides keep their white backgrounds. */
-@media screen and (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --ink: #eef2f5; --body: #c3cdd6; --quiet: #95a3b0; --line: #2d3a47; --panel: #1a232d; --paper: #10161d;
-    --accent: #eef2f5; --tint: #1a232d; --fill: #24313f;
-    --card: #19222c; --cross: #2d3a47; --hover: #25376e; --foot: #080c11;
-    --btn: #eef2f5; --btn-ink: #10161d;
-    --warn: #f08a4b; --warn-dark: #ffd0ad;
-    --sun: #dcab2c; --sun-light: #e8bb45;
-  }
-  .fsae   { --accent: #84b4ee; --fill: #1f4e85; --tint: #172639; }
-  .field  { --accent: #f0935f; --fill: #a94a20; --tint: #2e1f18; }
-  .virtus { --accent: #8aabff; --fill: #1a43ab; --tint: #182346; }
-  .pev    { --accent: #ee83bd; --fill: #8e1d5e; --tint: #311a29; }
-  .sbswap, .ccm { --me: #82aeff; --team: #62c98c; }
-  img[src*="boards/drone"] { filter: drop-shadow(0 0 1px #c3cdd6) drop-shadow(0 0 1px #c3cdd6); } /* black airframe disappears on dark */
 }

@@ -12,6 +12,7 @@ from html import escape
 from pathlib import Path
 
 import content as C
+from theme_button import THEME_BUTTON
 
 ROOT = Path(__file__).resolve().parent
 FONT = "https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Poppins:wght@400;600&display=swap"
@@ -97,10 +98,12 @@ def page(path, title, desc, main, cls=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONT.replace('&', '&amp;')}">
 <link rel="stylesheet" href="{up}{stamp("style.css")}">
+<link rel="stylesheet" id="dark" href="{up}{stamp("dark.css")}" media="screen and (prefers-color-scheme: dark)">
+<script src="{up}{stamp("theme.js")}"></script>
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><div class="wrap"><a class="brand" href="{up}index.html">{C.NAME}</a><nav aria-label="Chapters">{nav}</nav><a class="btn" href="mailto:{C.EMAIL}">Contact</a></div></div>
+<div class="top"><div class="wrap"><a class="brand" href="{up}index.html">{C.NAME}</a><nav aria-label="Chapters">{nav}</nav><div class="end">{THEME_BUTTON}<a class="btn" href="mailto:{C.EMAIL}">Contact</a></div></div></div>
 <main id="main">
 {main}
 </main>

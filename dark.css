@@ -1,0 +1,19 @@
+/* Dark theme. The page links this with a media query so it follows the system setting; theme.js overrides it.
+   Screen only, so printing stays light. Schematics and slides keep their white backgrounds. */
+:root {
+  color-scheme: dark;
+  --ink: #eef2f5; --body: #c3cdd6; --quiet: #95a3b0; --line: #2d3a47; --panel: #1a232d; --paper: #10161d;
+  --accent: #eef2f5; --tint: #1a232d; --fill: #24313f;
+  --card: #19222c; --cross: #2d3a47; --hover: #25376e; --foot: #080c11;
+  --btn: #eef2f5; --btn-ink: #10161d;
+  --warn: #f08a4b; --warn-dark: #ffd0ad;
+  --sun: #dcab2c; --sun-light: #e8bb45;
+}
+.fsae   { --accent: #84b4ee; --fill: #1f4e85; --tint: #172639; }
+.field  { --accent: #f0935f; --fill: #a94a20; --tint: #2e1f18; }
+.virtus { --accent: #8aabff; --fill: #1a43ab; --tint: #182346; }
+.pev    { --accent: #ee83bd; --fill: #8e1d5e; --tint: #311a29; }
+.sbswap, .ccm { --me: #82aeff; --team: #62c98c; }
+img[src*="boards/drone"] { filter: drop-shadow(0 0 1px #c3cdd6) drop-shadow(0 0 1px #c3cdd6); } /* black airframe disappears on dark */
+.theme .sun { display: block; }
+.theme .moon { display: none; }

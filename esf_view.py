@@ -5,6 +5,7 @@ Run after changing a form:   python3 esf_view.py     (needs openpyxl)
 Charts are not drawn; the download has them.
 """
 import colorsys
+import hashlib
 import posixpath
 import re
 import zipfile
@@ -17,9 +18,11 @@ from openpyxl.styles.colors import COLOR_INDEX
 from openpyxl.utils import get_column_letter
 
 import content as C
+from theme_button import THEME_BUTTON
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "esf"
+stamp = lambda name: f"{name}?v={hashlib.md5((ROOT / name).read_bytes()).hexdigest()[:8]}"
 NS = {"xdr": "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing",
       "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
       "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
@@ -243,9 +246,14 @@ td div.spill span { position: relative; z-index: 1; }
 .shot img { position: relative; display: block; }
 .shot:target { outline: 5px solid #fcc63f; outline-offset: 3px; }
 .note { position: absolute; z-index: 2; font-size: 12px; background: #fff; }
-/* the sheets stay white like the spreadsheet; only the page around them goes dark */
-@media screen and (prefers-color-scheme: dark) { body { background: #10161d; } h2 { color: #84b4ee; } }
+header span { display: flex; gap: 14px; align-items: center; }
+.theme { display: none; place-items: center; width: 30px; height: 30px; padding: 0; background: none; color: #fff; border: 1px solid #ffffff66; border-radius: 4px; cursor: pointer; }
+.js .theme { display: grid; }
+.theme svg { width: 16px; height: 16px; }
+.theme .sun { display: none; }
 """
+# the sheets stay white like the spreadsheet; only the page around them goes dark
+DARK = "body { background: #10161d; } h2 { color: #84b4ee; } .theme .sun { display: block; } .theme .moon { display: none; }"
 # shrink each sheet to the window, but never past half size
 FIT = """
 const sheets = [...document.querySelectorAll('.sheet')];
@@ -283,9 +291,11 @@ def build(name):
 <meta name="color-scheme" content="light dark">
 <title>{year} Electrical Systems Form | {C.NAME}</title>
 <style>{CSS}</style>
+<style id="dark" media="screen and (prefers-color-scheme: dark)">{DARK}</style>
+<script src="../{stamp("theme.js")}"></script>
 </head>
 <body>
-<header><div><h1>{year} Electrical Systems Form</h1><a class="back" href="../projects/esf.html">Back to ESF page</a></div><nav aria-label="Tabs">{tabs}</nav></header>
+<header><div><h1>{year} Electrical Systems Form</h1><span><a class="back" href="../projects/esf.html">Back to ESF page</a>{THEME_BUTTON}</span></div><nav aria-label="Tabs">{tabs}</nav></header>
 <main>{body}</main>
 <script>{FIT}</script>
 </body>
