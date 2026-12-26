@@ -168,7 +168,7 @@ def step(s, where):
     art, kind = "", "plain"
     if renders:
         kind = "row" if len(renders) > 2 else "split"
-        art = '<div class="art">' + "".join(figure(r, "natural cut", len(renders) > 1) for r in renders) + "</div>"
+        art = '<div class="art">' + "".join(figure(r, "natural cut", len(renders) > 1 or s.get("captions")) for r in renders) + "</div>"
     shots_ = "".join(figure(p, "natural") for p in photos)
     if shots_:
         h = f' style="--h: {s["h"]}px"' if "h" in s else ""
@@ -534,7 +534,7 @@ def tile(slug, wide=False):
     text = f'<h4>{p["title"]}</h4><p>{p.get("card", p["lede"])}</p>'
     if wide:
         text += '<dl class="brief">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["facts"]) + "</dl>"
-    return f'<a class="tile{" wide" if wide else ""}" href="projects/{slug}.html">{first_pic(p)}{"<div>" + text + "</div>" if wide else text}</a>'
+    return f'<a class="tile{" wide" if wide else ""}" href="projects/{slug}.html">{first_pic(p, cls=p.get("tile_class", ""))}{"<div>" + text + "</div>" if wide else text}</a>'
 
 
 def tiles(slugs, cls=""):

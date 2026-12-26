@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Local helper: the labeled pictures on the actuator control box page.   Run:  python3 annotate_vibe.py"""
+import numpy as np
 from PIL import Image, ImageDraw
-from annotate_hvb import arrow, layer, merge, save
+from annotate_hvb import S, arrow, layer, merge, save
 from annotate_fc import tag
-from import_photos import SRC, load
+from import_photos import SRC, cutout, load
 
 
 def label(im, code, arrows, tags, big=1.0, ext="jpg"):
@@ -37,35 +38,92 @@ def boards_in_box():
 
 
 def coupler():
-    """The two printed halves, with the backdrop cut away and both threads labeled."""
-    im = load(SRC / "Virtus/VIBE/Stainless spring 4992N538 separated.png")
-    left, top = CORNER
-    outline = [(x + left, y + top) for x, y in OUTLINE]
-    mask = Image.new("L", (im.width * 4, im.height * 4), 0)
-    ImageDraw.Draw(mask).polygon([(x * 4, y * 4) for x, y in outline], fill=255)
-    im = im.convert("RGBA")
-    im.putalpha(mask.resize(im.size, Image.LANCZOS))
-    im = im.crop((left + 140, top + 15, left + 890, im.height))
-    out = Image.new("RGBA", (im.width + 180, im.height + 185), (0, 0, 0, 0))
-    out.paste(im, (90, 100))
-    # positions in OUTLINE: the threaded bore is at (670, 262), the spring grooves at (677, 876)
-    label(out, "4.15c", ext="webp", arrows=[((620, 45), (620, 340)), ((640, 1130), (629, 975))],
-          tags=[((620, 45), "Actuator threads in"), ((735, 1135), "Spring coils seat here")])
+    """The clamp opened like a book: each half's inner face, turned flat to the viewer.
+
+    The CAD picture is isometric. An affine map turns the near half's inner face square on, which leaves its depth
+    drawn obliquely. The other half is that view mirrored, with the four keys drawn where the sockets are."""
+    im = load(SRC / "Virtus/VIBE/Stainless spring 4992N538 separated.png").crop((1150, 150, 2000, 1189))
+    im = im.resize((1700, 2078), Image.LANCZOS).convert("RGBA")
+    mask = Image.new("L", (im.width * 2, 2200 * 2), 0)
+    ImageDraw.Draw(mask).polygon([(x * 2, y * 2) for x, y in HALF], fill=255)
+    padded = Image.new("RGBA", (im.width, 2200), (0, 0, 0, 0))
+    padded.paste(im, (0, 0))
+    padded.putalpha(mask.resize(padded.size, Image.LANCZOS))
+    x0, y0, size = -334, -336, (1244, 1556)  # the flat picture, in units along the face from its top left corner
+    near = padded.transform(size, Image.AFFINE, (.866, 0, 738 + .866 * x0, -.5, 1, 885 + y0 - .5 * x0), Image.BICUBIC)
+
+    far = near.transpose(Image.FLIP_LEFT_RIGHT)
+    over, d = layer(far.size)
+    for sx, sy in ((176, 357), (674, 357), (176, 720), (674, 720)):
+        l, t = size[0] - (sx + 55 - x0), sy - y0
+        base = [(l + 4, t + 4), (l + 51, t + 4), (l + 51, t + 123), (l + 4, t + 123)]
+        top = [(x - 30, y + 30) for x, y in base]
+        for face, shade in (([base[0], base[1], top[1], top[0]], 191), ([base[1], base[2], top[2], top[1]], 180),
+                            (top, 214)):
+            pts = [(x * S, y * S) for x, y in face]
+            d.polygon(pts, fill=(shade, shade, shade, 255))
+            d.line(pts + pts[:1], fill=(20, 20, 20, 255), width=3 * S, joint="curve")
+    merge(far, over)
+
+    gap = 70
+    out = Image.new("RGBA", (size[0] * 2 + gap, size[1] + 250), (0, 0, 0, 0))
+    out.alpha_composite(near, (0, 120))
+    out.alpha_composite(far, (size[0] + gap, 120))
+    bore = 453 - x0  # the middle of the bores on the near half
+    label(out, "4.15c", ext="webp", big=1.7,
+          arrows=[((bore, 90), (bore, 355)), ((bore, out.height - 110), (bore, 1600))],
+          tags=[((bore, 70), "Actuator threads in"), ((bore, out.height - 75), "Spring coils seat here")])
 
 
-CORNER = (1038, 149)  # where OUTLINE starts in the CAD picture
-OUTLINE = [(155, 257), (282, 183), (310, 194), (350, 199), (395, 195), (419, 182), (419, 118), (432, 97), (546, 30), (690, 113), (690, 158),
-           (729, 136), (872, 219), (872, 821), (755, 888), (720, 877), (677, 871), (640, 875), (597, 893), (600, 978), (481, 1046), (338, 963),
-           (338, 919), (299, 941), (155, 859)]
+HALF = [(453, 720), (453, 1285), (478, 1300), (453, 1322), (453, 1923), (719, 2076), (757, 2076), (975, 1953), (975, 1785), (1060, 1746),
+        (1130, 1737), (1200, 1746), (1285, 1773), (1521, 1640), (1521, 433), (1234, 268)]
 
 
-def installed():
-    im = load(SRC / "Virtus/VIBE/VIBE Box installed - top, lid off (checklist image116).jpeg")
-    save(im.crop((120, 215, 1010, 600)), "4.15f")
+def relay():
+    """The generic relay module the breakout board replaced, with its white backdrop removed."""
+    im = load(SRC / "pics/VM/generic relay.png")
+    ImageDraw.Draw(im).rectangle((0, 0, 3, im.height), fill=im.getpixel((20, 20)))  # a dark line down the left edge
+    ImageDraw.Draw(im).rectangle((1200, 0, im.width, 45), fill=im.getpixel((1180, 20)))  # a button caught in the screenshot
+    im = cutout(im, tol=5)
+    for hole in HOLES:  # the backdrop seen through the mounting holes
+        ImageDraw.floodfill(im, hole, (255, 255, 255, 0), thresh=40)
+    im.thumbnail((1200, 1200), Image.LANCZOS)
+    save(im, "4.15g", "webp")
+
+
+def old_hatch():
+    """My first hatch enclosure, with its lever connectors."""
+    im = load(SRC / "pics/VM/old hatch top.tiff").crop((269, 471, 1290, 1251))
+    im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS)
+    k = 1400 / 1021
+    at = lambda x, y: (round((x * 1.1217 - 269) * k), round((y * 1.1217 - 471) * k))  # x, y read off a 1200 px wide copy
+    label(im, "4.15h", big=1.2,
+          arrows=[((at(640, 480)[0], at(640, 480)[1]), at(618, 578)), (at(725, 480), at(750, 562))],
+          tags=[(at(683, 470), "Splices")])
+
+
+def on_bench():
+    """One finished box, squared up from an angled photo. Corners are the screw holes of the rim."""
+    im = load(SRC / "pics/VM/vibe image pls reorient.png")
+    width, height, margin = 2100, 800, 110
+    corners = [(113, 726), (864, 194), (460, 1172), (995, 424)]  # near left, far left, near right, far right
+    flat = [(margin, margin), (margin + width, margin), (margin, margin + height), (margin + width, margin + height)]
+    rows, rhs = [], []
+    for (x, y), (u, v) in zip(flat, corners):
+        rows += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
+        rhs += [u, v]
+    im = im.transform((width + 2 * margin, height + 2 * margin), Image.PERSPECTIVE,
+                      tuple(np.linalg.solve(np.array(rows, float), np.array(rhs, float))), Image.BICUBIC)
+    save(im.crop((30, 72, 1640, 985)).convert("RGBA"), "4.15i")  # stops short of the monitor over the far end
+
+
+HOLES = [(75, 708), (412, 1012), (1325, 447)]
 
 
 if __name__ == "__main__":
-    installed()
+    relay()
+    old_hatch()
+    on_bench()
     old_box()
     boards_in_box()
     coupler()

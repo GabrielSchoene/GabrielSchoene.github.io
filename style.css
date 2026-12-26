@@ -464,7 +464,9 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
   .flow .more::before { display: none; }
 }
 
-/* actuator control box: spring coupling */
+/* actuator control box */
+#before .art img { max-width: 440px; margin-inline: auto; }
+#before .art figcaption { text-align: center; }
 .springs { scroll-margin-top: 8px; }
 .springs .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; }
 .springs .why h3 { font-size: 1.25rem; line-height: 1.3; margin-bottom: 10px; }
