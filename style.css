@@ -407,10 +407,10 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 
 /* trickle charger block diagram */
 .blocks h2 { font-size: 1.6rem; margin-bottom: 18px; }
-.flow { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 5fr); gap: 0; align-items: start; }
+.flow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 6fr); gap: 0; align-items: start; }
 .flow .source { display: grid; grid-template-columns: minmax(0, 4fr) minmax(24px, 1.4fr) minmax(0, 6fr); align-items: center; }
 .flow .branches { display: grid; gap: 14px; min-width: 0; }
-.flow .branch { display: grid; grid-template-columns: repeat(3, minmax(56px, 2fr) minmax(0, 3fr)); align-items: center; }
+.flow .branch { display: grid; grid-template-columns: repeat(4, minmax(48px, 2fr) minmax(0, 3fr)); align-items: center; }
 .flow .node { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-width: 0; padding: 10px 8px; border: 2px solid var(--accent); border-radius: 8px; background: #fff; }
 .flow .node img { width: 100%; max-width: 170px; height: auto; }
 .flow .node b { color: var(--ink); font-family: var(--head); font-size: 15px; line-height: 1.25; }

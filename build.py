@@ -430,13 +430,14 @@ def tc_blocks(where):
 
     def branch(n, cls=""):
         return (f'<div class="branch {cls}">{wire("25.2 V")}{board("bms", f"Balance board {n}", "Balances and protects the cells; ideal diode blocks backfeed")}'
-                f'{wire("cell taps B0 to B6")}{board("adapter", "Magnetic adapter", "Snaps the battery onto the lead")}'
-                f'{wire("balance lead")}{box(f"6S battery {n}", "Drone battery")}</div>')
+                f'{wire("cell taps")}{board("adapter", "Male adapter", "On the charger lead")}'
+                f'{wire("magnetic")}{board("adapter", "Female adapter", "On the battery, so it cannot be shorted")}'
+                f'{wire("balance lead")}{board("drone", f"Drone {n}", "Carries the 6S battery")}</div>')
 
     return ('<div class="blocks"><h2>How it works</h2><div class="flow">'
-            f'<div class="source">{box("Power supply", "18 to 32 V")}{wire("")}{board("charger", "Charger board", "One DC-DC converter: constant current, then constant voltage")}</div>'
+            f'<div class="source">{box("Power supply", "18 to 32 V")}{wire("")}{board("charger", "Charger board", "One DC-DC converter: capable of CC/CV charging at 2 A")}</div>'
             f'<div class="branches">{branch(1)}{branch(2, "more")}</div></div>'
-            '<p class="note">The dashed row shows the stacking: each extra battery adds a balance board and adapter in parallel, not another DC-DC converter. Batteries in parallel share the charger\'s 2 A.</p></div>')
+            '<p class="note">The dashed row shows the stacking: each extra battery adds a balance board and adapter pair in parallel, not another DC-DC converter. Batteries in parallel share the charger\'s 2 A.</p></div>')
 
 
 BLOCKS = {"@tc_blocks": tc_blocks, "@shore_who": shore_who, "@shore_board": shore_board,"@shore_box": shore_box, "@bms_poster": bms_poster,"@sb_swap": sb_swap, "@sb_wires": sb_wires, "@sb_ccm": sb_ccm, "@sb_board": sb_board, "@sb_latch": sb_latch, "@hvb_after": hvb_after, "@hvb_fixes": hvb_fixes, "@hvb_boards": hvb_boards, "@hvb_mods": hvb_mods, "@table": evo_table, "@slide": debrief_slide, "@michigan": michigan,
