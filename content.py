@@ -786,8 +786,9 @@ BOARD_GROUPS = [
 
 # Boards that live on a project page: number -> (page, place on the page). The rest get their own page.
 BOARD_HOME = {
-    12: ("flight-controller", "rs232"), 11: ("flight-controller", "rs232-isolated"), 10: ("flight-controller", "can-isolator"),
-    4: ("flight-controller", "power-input"), 8: ("flight-controller", "bulkheads"), 7: ("flight-controller", "input-module"),
+    # no place given: the whole flight controller story reads from the top
+    12: ("flight-controller", ""), 11: ("flight-controller", ""), 10: ("flight-controller", ""),
+    4: ("flight-controller", ""), 8: ("flight-controller", ""), 7: ("flight-controller", ""),
     1: ("trickle-charger", "charger"), 2: ("trickle-charger", "balance-board"), 5: ("trickle-charger", "adapter"),
     3: ("fuse-boards", "board"),
     6: ("actuator-control-box", "control-board"),
