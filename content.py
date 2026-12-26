@@ -84,7 +84,11 @@ CHAPTERS = {
 
 # ------------------------------------------------------------- Formula SAE
 FSAE_ALSO = [
-    ("PCB workflow", "Moved the team from passing zip files over team Slack to GitHub, with KiCad as the single parts list. Ordering errors dropped."),
+    ("PCB workflow", [
+        "Moved the team from passing zip files over team Slack to GitHub as central file repository",
+        "Migrated from separate BOM and design files to design files owning BOM"
+        "<ul><li>Ordering time and missing parts decreased</li></ul>",
+    ]),
 ]
 
 # Ampeater Evo, generation by generation. Gen 0 is the car as found.

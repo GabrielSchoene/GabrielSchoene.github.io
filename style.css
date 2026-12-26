@@ -107,6 +107,9 @@ a:hover { text-decoration-thickness: 2px; }
 .defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 48px; }
 .defs h4 { font-size: 1.08rem; margin-bottom: 6px; }
 .defs p { max-width: 60ch; }
+.defs ul { max-width: 60ch; padding-left: 1.15em; display: grid; gap: 8px; }
+.defs li ul { margin-top: 5px; list-style-type: circle; }
+.defs li::marker { color: var(--accent); }
 .split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 64px); align-items: start; }
 .split .defs { grid-template-columns: 1fr; }
 

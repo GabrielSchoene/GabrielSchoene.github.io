@@ -521,7 +521,7 @@ def tiles(slugs, cls=""):
 
 
 def defs(items):
-    return '<div class="defs">' + "".join(f"<div><h4>{a}</h4><p>{b}</p></div>" for a, b in items) + "</div>"
+    return '<div class="defs">' + "".join(f"<div><h4>{a}</h4>{f'<p>{b}</p>' if isinstance(b, str) else body_html(b)}</div>" for a, b in items) + "</div>"
 
 
 def block(title, html, lead=""):
