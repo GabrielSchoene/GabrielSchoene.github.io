@@ -466,7 +466,7 @@ def boards_as_projects():
             continue
         sizes = b["size"]
         dims = f"{mm(sizes[0][0])} × {mm(sizes[0][1])} mm" if len(sizes) == 1 else " / ".join(mm(w) for w, _ in sizes) + f" × {mm(sizes[0][1])} mm"
-        sections = [("Design", b["bullets"])] + ([b["extra"]] if b["extra"] else [])
+        sections = [("My involvement", b["bullets"])] + ([b["extra"]] if b["extra"] else [])
         out.append(dict(slug=b["slug"], chapter="virtus", code=f'4.{b["n"]}', title=b["title"], lede=b["lede"],
                         facts=b["facts"] + [("Size", dims), ("Layers", str(b["layers"])), ("Components", b["parts"])],
                         pics=b["pics"], sections=sections, header_class="natural cut", captions=True))

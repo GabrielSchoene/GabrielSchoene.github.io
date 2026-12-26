@@ -860,7 +860,9 @@ BOARDS = [
          layers=2, size=[(50.2, 55.8)], parts="46",
          lede="A layout revision for a radio transmitter splitter. It was not deployed.",
          facts=[],
-         bullets=["I revised the layout, working from a colleague's schematic.", "Signal switching, supply supervision and regulation on two layers."],
+         bullets=["I revised the layout for better routing and signal integrity."
+                  "<ul><li>I simplified it from four layers to two for a quicker turnaround, as it was a high-priority item at the time.</li></ul>",
+                  "A colleague supplied the schematic and initial draft."],
          extra=None,
          pics=["3D render of the transmitter splitter", "Top view of the transmitter splitter"]),
 ]
