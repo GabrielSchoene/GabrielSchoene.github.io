@@ -477,11 +477,35 @@ def spring(where):
             f'<link rel="stylesheet" href="../{stamp("spring.css")}">{(ROOT / "spring.svg.html").read_text()}{clamp}</div>')
 
 
+def mount(where):
+    """Barbie scooter: a cut through the printed motor mount, with the screw head too deep and then where it belongs."""
+    figs = ""  # no spaces before V in the paths: page() would take "49 V" for volts
+    for i, (title, top, cls, says, alt) in enumerate((
+            ("What I did", 106, "bad", ("Head pulls", "on infill"), "The screw head sits in a deep hole, below the solid top layers, so only infill is under it"),
+            ("What it needed", 34, "good", ("Head pulls on", "solid plastic"), "The screw head sits on top of the solid top layers"))):
+        deep = top > 50
+        svg = (f'<defs><pattern id="infill{i}" width="16" height="16" patternUnits="userSpaceOnUse"><path class="mesh" d="M0 0 L16 16 M16 0 L0 16"/></pattern></defs>'
+               f'<rect class="body" x="10" y="50" width="250" height="140"/><rect x="10" y="50" width="250" height="140" fill="url(#infill{i})"/>'
+               '<rect class="solid" x="10" y="50" width="250" height="22"/><rect class="solid" x="10" y="168" width="250" height="22"/>'
+               '<rect class="motor" x="10" y="190" width="250" height="52"/><text class="strong" x="24" y="222">Motor</text>'
+               + (f'<path class="hole" d="M109,49V{top + 18}H161V49"/>' if deep else "")
+               + f'<path class="screw" d="M128,{top + 18}V226H142V{top + 18}H155V{top}H115V{top + 18}Z"/>'
+               '<text x="300" y="66">Solid top layers</text><path class="lead" d="M296 61 H268"/><path class="tip" d="M262 61 l9 -5 v10 z"/>'
+               '<text x="300" y="158">Infill</text><path class="lead" d="M296 153 H268"/><path class="tip" d="M262 153 l9 -5 v10 z"/>'
+               + (f'<text class="{cls}" x="300" y="104">{says[0]}</text><text class="{cls}" x="300" y="122">{says[1]}</text>'
+                  f'<path class="lead {cls}" d="M296 115 H168"/><path class="tip {cls}" d="M158 115 l11 -6 v12 z"/>' if deep else
+                  f'<text class="{cls}" x="300" y="22">{says[0]}</text><text class="{cls}" x="300" y="40">{says[1]}</text>'
+                  f'<path class="lead {cls}" d="M296 41 H168"/><path class="tip {cls}" d="M158 41 l11 -6 v12 z"/>'))
+        figs += f'<figure><figcaption>{title}</figcaption><svg viewBox="0 0 420 250" role="img" aria-label="{alt}">{svg}</svg></figure>'
+    return (f'<div class="step plain mount" id="whoops"><div class="say"><h2>Whoops</h2><p>{C.MOUNT_WHOOPS}</p></div>'
+            f'<div class="compare">{figs}</div><p class="note">A cut through the block, not to scale.</p></div>')
+
+
 def lidar(where):
     return lidar_path.lidar_path(stamp("lidar.css"))
 
 
-BLOCKS = {"@lidar": lidar, "@pdb_faults": pdb_faults, "@spring": spring, "@tc_blocks": tc_blocks, "@shore_who": shore_who, "@shore_board": shore_board,"@shore_box": shore_box, "@bms_poster": bms_poster,"@sb_swap": sb_swap, "@sb_wires": sb_wires, "@sb_ccm": sb_ccm, "@sb_board": sb_board, "@sb_latch": sb_latch, "@hvb_after": hvb_after, "@hvb_fixes": hvb_fixes, "@hvb_boards": hvb_boards, "@hvb_mods": hvb_mods, "@table": evo_table, "@slide": debrief_slide, "@michigan": michigan,
+BLOCKS = {"@mount": mount, "@lidar": lidar, "@pdb_faults": pdb_faults, "@spring": spring, "@tc_blocks": tc_blocks, "@shore_who": shore_who, "@shore_board": shore_board,"@shore_box": shore_box, "@bms_poster": bms_poster,"@sb_swap": sb_swap, "@sb_wires": sb_wires, "@sb_ccm": sb_ccm, "@sb_board": sb_board, "@sb_latch": sb_latch, "@hvb_after": hvb_after, "@hvb_fixes": hvb_fixes, "@hvb_boards": hvb_boards, "@hvb_mods": hvb_mods, "@table": evo_table, "@slide": debrief_slide, "@michigan": michigan,
           "@forms": esf_forms, "@schematics": esf_schematics}
 
 
@@ -598,7 +622,7 @@ def home():
                      + block("Projects", tiles(["actuator-control-box", "pcb-library"]))
                      + block("Assembly and validation",f'<div class="split">{defs(C.VIRTUS_MAKING)}{pic(*C.VIRTUS_MAKING_PIC, "index.html")}</div>'))
 
-    pev = chapter("pev", block("Builds", tile("scooter-battery", True)))
+    pev = chapter("pev", block("Builds", tile("barbie-scooter", True)))
 
     page("index.html", f"{C.NAME} | Electrical engineer", C.TAGLINE, opening + fsae + field + virtus + pev, "home")
 

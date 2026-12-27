@@ -78,7 +78,7 @@ CHAPTERS = {
         when="",
         intro=("Off the clock I build and ride small electric vehicles, from a scooter rebuild to the electric "
                "unicycle I rode to graduation photos."),
-        pic=("5a", "The pink scooter stripped to its frame in the garage"),
+        pic=("5a", "The pink scooter in the garage, behind a second frame taken down to bare metal"),
     ),
 }
 
@@ -90,6 +90,10 @@ FSAE_ALSO = [
         "<ul><li>Ordering time and missing parts decreased</li></ul>",
     ]),
 ]
+
+# Barbie scooter: why the printed motor mount broke. Both drawings are the same cut through the print.
+MOUNT_WHOOPS = ("My screw heads sat below the solid top layers of the print. That left them pulling on infill, which is mostly air, "
+                "and that is where the block tore.")
 
 # Ampeater Evo, generation by generation. Gen 0 is the car as found.
 EVO_PACKS = [
@@ -456,17 +460,34 @@ PROJECTS = [
          sections=[("@forms", None), ("@schematics", None)]),
 
     # ---- PEV
-    dict(slug="scooter-battery", chapter="pev", code="5.1", title="Scooter battery build",
-         lede="Stripping down a pink electric scooter and building it a new lithium-ion pack from individual cells.",
+    dict(slug="barbie-scooter", chapter="pev", code="5.1", title="Barbie scooter",
+         lede="A pink Razor scooter, a battery I built from loose cells, and a 3D-printed motor mount that taught me a lesson.",
          facts=[],
-         pics=["Finished battery pack in its holders, insulated and wired",
-               "Cells in their holders joined with copper busbars",
-               "The pack opened out, showing the cells and balance wiring"],
+         pics=["The pink scooter with its battery strapped in the footwell"],
          sections=[
-             ("The pack", ["Cylindrical lithium-ion cells held in black cell holders and joined with copper busbars.",
-                           "Insulated with polyimide tape and insulating sheet.",
-                           "Balance wires brought out from each group.",
-                           "Built in sections that fold together to fit the space."]),
+             ("@step", dict(id="broken-mount", when="December 2024", title="The motor mount snaps",
+                 text="<p>The motor sits on a 3D-printed block, and a chain runs from it to the back wheel. "
+                      "The block split in two, and one of the bolts came out bent.</p>",
+                 photos=[("5.1d", "The crack, with the motor still on it"),
+                         ("5.1e", "The two halves, torn through the infill"),
+                         ("5.1f", "One of the bolts")], h=400)),
+             ("@mount", None),
+             ("@step", dict(id="battery", when="May 9 and 10, 2026", title="A battery in a weekend",
+                 text=["Loaded loose lithium-ion cells into 3D-printed holders on Saturday afternoon.",
+                       "Joined them with spot-welded copper busbars.",
+                       "Insulated it all with polyimide tape and insulating sheet, and brought out a balance wire from each group.",
+                       "Folded the sections together and had the box closed just after midnight on Sunday night."],
+                 photos=[("5.1b", "Cells joined with copper busbars"),
+                         ("5.1c", "The pack opened out, with its balance wires"),
+                         ("5.1h", "Folded together"),
+                         ("5.1i", "In its box")], h=300)),
+             ("@step", dict(id="new-mount", when="May 11, 2026", title="A new motor mount",
+                 text="<p>With the battery done, the motor went onto a new printed mount on Monday afternoon.</p>",
+                 photos=[("5.1g", "The new mount, bolted to the motor")], side=True, h=440)),
+             ("@step", dict(id="together", when="The same night", title="Strapped in and charging",
+                 text="<p>By Monday night the battery was strapped into the footwell and on the charger. "
+                      "Later that month it was loaded in the back of a car.</p>",
+                 photos=[("5.1j", "In the car, next to an electric unicycle and a second battery")], side=True, h=480)),
          ]),
 
     # ---- Field AI
