@@ -187,7 +187,7 @@ def step(s, where):
 def group(s, where):
     """Several steps that are one story, under a shared heading."""
     head = f'<header><p class="when">{s["when"]}</p><h2>{s["title"]}</h2></header>'
-    return f'<div class="part group" id="{s["id"]}">{head}{"".join(step(x, where) for x in s["steps"])}</div>'
+    return f'<div class="part group" id="{s["id"]}">{head}{"".join(BLOCKS[x](where) if isinstance(x, str) else step(x, where) for x in s["steps"])}</div>'
 
 
 def timeline(stops):
@@ -497,7 +497,7 @@ def mount(where):
                   f'<text class="{cls}" x="300" y="22">{says[0]}</text><text class="{cls}" x="300" y="40">{says[1]}</text>'
                   f'<path class="lead {cls}" d="M296 41 H168"/><path class="tip {cls}" d="M158 41 l11 -6 v12 z"/>'))
         figs += f'<figure><figcaption>{title}</figcaption><svg viewBox="0 0 420 250" role="img" aria-label="{alt}">{svg}</svg></figure>'
-    return (f'<div class="step plain mount" id="whoops"><div class="say"><h2>Whoops</h2><p>{C.MOUNT_WHOOPS}</p></div>'
+    return (f'<div class="step plain mount" id="whoops"><div class="say"><h3>Whoops</h3><p>{C.MOUNT_WHOOPS}</p></div>'
             f'<div class="compare">{figs}</div><p class="note">A cut through the block, not to scale.</p></div>')
 
 

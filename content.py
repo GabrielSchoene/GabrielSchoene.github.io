@@ -78,7 +78,7 @@ CHAPTERS = {
         when="",
         intro=("Off the clock I build and ride small electric vehicles, from a scooter rebuild to the electric "
                "unicycle I rode to graduation photos."),
-        pic=("5a", "The pink scooter in the garage, behind a second frame taken down to bare metal"),
+        pic=("5a", "The pink scooter in the garage, behind the bare frame of the purple one it replaced"),
     ),
 }
 
@@ -461,33 +461,58 @@ PROJECTS = [
 
     # ---- PEV
     dict(slug="barbie-scooter", chapter="pev", code="5.1", title="Barbie scooter",
-         lede="A pink Razor scooter, a battery I built from loose cells, and a 3D-printed motor mount that taught me a lesson.",
+         lede="V1 was a purple Razor with its motor on a 2x4 and a battery out of a Chevy Volt. Then it got crashed, so I built V2.",
          facts=[],
-         pics=["The pink scooter with its battery strapped in the footwell"],
+         pics=["V2, the pink scooter, with its battery strapped in the footwell"],
          sections=[
-             ("@step", dict(id="broken-mount", when="December 2024", title="The motor mount snaps",
-                 text="<p>The motor sits on a 3D-printed block, and a chain runs from it to the back wheel. "
-                      "The block split in two, and one of the bolts came out bent.</p>",
-                 photos=[("5.1d", "The crack, with the motor still on it"),
-                         ("5.1e", "The two halves, torn through the infill"),
-                         ("5.1f", "One of the bolts")], h=400)),
-             ("@mount", None),
-             ("@step", dict(id="battery", when="May 9 and 10, 2026", title="A battery in a weekend",
-                 text=["Loaded loose lithium-ion cells into 3D-printed holders on Saturday afternoon.",
-                       "Joined them with spot-welded copper busbars.",
-                       "Insulated it all with polyimide tape and insulating sheet, and brought out a balance wire from each group.",
-                       "Folded the sections together and had the box closed just after midnight on Sunday night."],
-                 photos=[("5.1b", "Cells joined with copper busbars"),
-                         ("5.1c", "The pack opened out, with its balance wires"),
-                         ("5.1h", "Folded together"),
-                         ("5.1i", "In its box")], h=300)),
-             ("@step", dict(id="new-mount", when="May 11, 2026", title="A new motor mount",
-                 text="<p>With the battery done, the motor went onto a new printed mount on Monday afternoon.</p>",
-                 photos=[("5.1g", "The new mount, bolted to the motor")], side=True, h=440)),
-             ("@step", dict(id="together", when="The same night", title="Strapped in and charging",
-                 text="<p>By Monday night the battery was strapped into the footwell and on the charger. "
-                      "Later that month it was loaded in the back of a car.</p>",
-                 photos=[("5.1j", "In the car, next to an electric unicycle and a second battery")], side=True, h=480)),
+             ("@group", dict(id="v1", when="July 2024 to March 2025", title="V1: the purple one", steps=[
+                 dict(id="v1-mount", level=3, title="A motor on a 2x4",
+                      text="<p>The first motor mount was a block of 2x4 with a plate on top that I drilled holes in. "
+                           "It was a bit crooked, but it worked fine. "
+                           "The chain did slip some, so I had to limit the torque.</p>",
+                      photos=[("5.1k", "V1 in July 2024"),
+                              ("5.1l", "The mount: a teal plate on a block of 2x4")], h=332),
+                 dict(id="v1-battery", level=3, title="A battery out of a Chevy Volt",
+                      text="<p>The pack was a bunch of mixed cells out of a Chevy Volt, with a battery management system on top "
+                           "and duct tape around all of it.</p>",
+                      photos=[("5.1m", "Volt cells, with their balance wires"),
+                              ("5.1n", "Taped up, with the battery management system on top"),
+                              ("5.1o", "In the scooter, next to the motor")], h=380),
+                 dict(id="broken-mount", level=3, when="December 2024", title="The first printed mount snaps",
+                      text="<p>I swapped the 2x4 for a 3D-printed block. It split in two, and one of the bolts came out bent.</p>",
+                      photos=[("5.1d", "The crack, with the motor still on it"),
+                              ("5.1e", "The two halves, torn through the infill"),
+                              ("5.1f", "One of the bolts")], h=380),
+                 "@mount",
+                 dict(id="crash", level=3, when="March 2025", title="The crash",
+                      text="<p>By January the battery had a plaid wrap. In March, V1 got crashed. "
+                           "Body panels came off and wiring behind the front wheel came loose.</p>",
+                      photos=[("5.1p", "January 2025, in plaid"),
+                              ("5.1q", "March 2025, after the crash"),
+                              ("5.1r", "Behind the front wheel")], h=330),
+             ])),
+             ("@group", dict(id="v2", when="April and May 2026", title="V2: the pink one", steps=[
+                 dict(id="transplant", level=3, when="April 26", title="The transplant",
+                      text="<p>V1 came apart on the garage floor, and a pink Razor took its place. "
+                           "That left two things to build: a battery to replace the mixed Volt cells, and another motor mount.</p>",
+                      photos=[("5.1s", "V1’s bare frame in front, V2 behind it")], side=True, h=440),
+                 dict(id="battery", level=3, when="May 9 and 10", title="A new battery in a weekend",
+                      text=["Loaded loose lithium-ion cells into 3D-printed holders on Saturday afternoon.",
+                            "Joined them with spot-welded copper busbars, using a kWeld.",
+                            "Insulated it all with polyimide tape and insulating sheet, and brought out a balance wire from each group.",
+                            "Folded the sections together and had the box closed just after midnight on Sunday night. No duct tape."],
+                      photos=[("5.1b", "Cells joined with copper busbars"),
+                              ("5.1c", "The pack opened out, with its balance wires"),
+                              ("5.1h", "Folded together"),
+                              ("5.1i", "In its box")], h=300),
+                 dict(id="new-mount", level=3, when="May 11", title="Motor mount, third try",
+                      text="<p>After the 2x4 and the print that snapped, the motor went onto a new 3D-printed mount on Monday afternoon.</p>",
+                      photos=[("5.1g", "The new mount, bolted to the motor")], side=True, h=440),
+                 dict(id="together", level=3, when="The same night", title="Strapped in and charging",
+                      text="<p>By Monday night the battery was strapped into the footwell and on the charger. "
+                           "Later that month V2 was loaded in the back of a car.</p>",
+                      photos=[("5.1j", "In the car, next to an electric unicycle and a second battery")], side=True, h=480),
+             ])),
          ]),
 
     # ---- Field AI
