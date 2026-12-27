@@ -200,16 +200,23 @@ def drawers(cols, where):
     return f'<div class="drawers">{out}</div>'
 
 
-def specs(s):
-    """A row of parts that closes a chapter: what it was, and a few words on it."""
-    items = "".join(f'<div><dt>{name}</dt><dd>{part}</dd><dd class="note">{note}</dd></div>' for name, part, note in s["specs"])
-    return f'<div class="step plain" id="{s["id"]}"><div class="say"><h3>{s["title"]}</h3></div><dl class="specs">{items}</dl></div>'
+def sheet(s):
+    """A spec sheet that closes a chapter: a title bar, then one small table per subject."""
+    tables = "".join(f'<table><caption>{subject}</caption><tbody>' + "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
+                     + "</tbody></table>" for subject, rows in s["sheet"])
+    return (f'<div class="step plain" id="{s["id"]}"><div class="sheet"><header><h3>{s["title"]}</h3><p>Spec sheet</p></header>'
+            f'<div class="cols">{tables}</div><p class="note">{s["note"]}</p></div></div>')
+
+
+def full(s, where):
+    """One photo at the full width of the page, with no words."""
+    return f'<div class="step plain full" id="{s["id"]}">{full_size(pic(*s["full"], where, "../", "natural"), s["full"][0])}</div>'
 
 
 def group(s, where):
     """Several steps that are one story, under a shared heading."""
     when = f'<p class="when">{s["when"]}</p>' if "when" in s else ""
-    inner = "".join(BLOCKS[x](where) if isinstance(x, str) else specs(x) if "specs" in x else step(x, where) for x in s["steps"])
+    inner = "".join(BLOCKS[x](where) if isinstance(x, str) else sheet(x) if "sheet" in x else full(x, where) if "full" in x else step(x, where) for x in s["steps"])
     return f'<div class="part group" id="{s["id"]}"><header>{when}<h2>{s["title"]}</h2></header>{inner}</div>'
 
 
@@ -501,32 +508,27 @@ def spring(where):
 
 
 def mount(where):
-    """Barbie scooter: a cut through the printed motor mount, without solid walls around the screw head and then with them."""
+    """Barbie scooter: a cut through the printed motor mount. It had walls around the hole but infill everywhere else; it needed to be solid."""
     def label(y, lines, tip, cls=""):
         """Words on the right and an arrow whose tip stops at the part."""
         words = "".join(f'<text class="{cls}" x="300" y="{y + 5 + (i - (len(lines) - 1) / 2) * 17:g}">{w}</text>' for i, w in enumerate(lines))
         return words + f'<path class="lead {cls}" d="M296,{y}H{tip + 8}"/><path class="tip {cls}" d="M{tip},{y}l10,-5v10z"/>'
 
-    figs = ""  # commas in the paths: page() would take "49 V" for volts
-    pocket = "M89,72V162H181V72H161V138H109V72Z"  # the walls around the hole, and the floor under the head
-    for i, (title, alt) in enumerate((
-            ("What I did", "The screw head sits in a deep hole with no solid walls around it, so it pulls on infill. The crack started where the hole meets the top layers"),
-            ("What it needed", "The same hole with solid walls around it and solid plastic under the screw head"))):
-        bad = i == 0
-        svg = (f'<defs><pattern id="infill{i}" width="16" height="16" patternUnits="userSpaceOnUse"><path class="mesh" d="M0 0 L16 16 M16 0 L0 16"/></pattern></defs>'
-               f'<rect class="body" x="10" y="50" width="250" height="180"/><rect x="10" y="50" width="250" height="180" fill="url(#infill{i})"/>'
-               '<rect class="solid" x="10" y="50" width="250" height="22"/><rect class="solid" x="10" y="208" width="250" height="22"/>'
-               '<rect class="motor" x="10" y="230" width="250" height="52"/><text class="strong" x="24" y="262">Motor</text>'
-               + (f'<path class="missing" d="{pocket}"/>' if bad else f'<path class="solid" d="{pocket}"/>')
-               + '<path class="hole" d="M109,49V138H161V49"/><path class="screw" d="M128,138V266H142V138H155V120H115V138Z"/>'
-               + label(61, ["Solid top layers"], 262))
-        if bad:
-            svg += (label(88, ["Cracked here"], 197, "bad") + '<text class="boom" x="181" y="92" text-anchor="middle">💥</text>'
-                    + label(127, ["Head pulls", "on infill"], 158, "bad") + label(160, ["Missing walls"], 184, "bad"))
-        else:
-            svg += label(110, ["Solid walls,", "all around"], 184, "good")
-        svg += label(192, ["Infill"], 262)
-        figs += f'<figure><figcaption>{title}</figcaption><svg viewBox="0 42 420 246" role="img" aria-label="{alt}">{svg}</svg></figure>'
+    # commas in the paths: page() would take "49 V" for volts
+    hole = '<path class="hole" d="M109,49V138H161V49"/><path class="screw" d="M128,138V266H142V138H155V120H115V138Z"/>'
+    motor = '<rect class="motor" x="10" y="230" width="250" height="52"/><text class="strong" x="24" y="262">Motor</text>'
+    was = ('<defs><pattern id="infill" width="16" height="16" patternUnits="userSpaceOnUse"><path class="mesh" d="M0 0 L16 16 M16 0 L0 16"/></pattern></defs>'
+           '<rect class="body" x="10" y="50" width="250" height="180"/><rect x="10" y="50" width="250" height="180" fill="url(#infill)"/>'
+           '<rect class="solid" x="10" y="50" width="250" height="22"/><rect class="solid" x="10" y="208" width="250" height="22"/>'
+           '<path class="solid" d="M89,72V162H181V72H161V138H109V72Z"/>' + motor + hole
+           + label(61, ["Solid top layers"], 262) + label(95, ["Walls"], 184)
+           + label(136, ["Cracked here"], 181, "bad") + '<text class="boom" x="163" y="147" text-anchor="middle">💥</text>'
+           + label(186, ["Infill, mostly air"], 262))
+    needed = ('<rect class="solid" x="10" y="50" width="250" height="180"/>' + motor + hole
+              + label(136, ["Solid plastic,", "all the way", "through"], 262, "good"))
+    figs = "".join(f'<figure><figcaption>{title}</figcaption><svg viewBox="0 42 420 246" role="img" aria-label="{alt}">{svg}</svg></figure>' for title, alt, svg in (
+        ("What I did", "The screw head sits in a deep walled hole with infill all around it. The crack started at the screw head", was),
+        ("What it needed", "The same block printed as solid plastic", needed)))
     return (f'<div class="step plain mount" id="whoops"><div class="say"><h3>Whoops</h3><p>{C.MOUNT_WHOOPS}</p></div>'
             f'<div class="compare">{figs}</div><p class="note">A cut through the block, not to scale.</p></div>')
 
@@ -569,6 +571,8 @@ def order(chapter):
 
 
 def first_pic(p, up="", cls=""):
+    if "covers" in p:  # two photos side by side, at one height
+        return '<div class="covers">' + "".join(pic(code, desc, f'projects/{p["slug"]}.html', up, "natural") for code, desc in p["covers"]) + "</div>"
     code, desc = p.get("cover") or (p["code"] + "a", p["pics"][0])
     return pic(code, desc, f'projects/{p["slug"]}.html', up, cls)
 

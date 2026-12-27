@@ -92,8 +92,8 @@ FSAE_ALSO = [
 ]
 
 # Barbie scooter: why the printed motor mount broke. Both drawings are the same cut through the print.
-MOUNT_WHOOPS = ("The screw heads sat in deep holes, and I never gave those holes solid walls. "
-                "That left the bolts pulling on infill, which is mostly air. It cracked right where you would expect.")
+MOUNT_WHOOPS = ("The screw heads sat in deep holes with thin walls, and almost everything around them was infill, which is mostly air. "
+                "All the pull landed at the screw heads, so that’s where it cracked. It needed to be solid.")
 
 # Ampeater Evo, generation by generation. Gen 0 is the car as found.
 EVO_PACKS = [
@@ -453,9 +453,10 @@ PROJECTS = [
 
     # ---- PEV
     dict(slug="barbie-scooter", chapter="pev", code="5.1", title="Barbie scooter",
-         lede="V1 was a purple Razor with its motor on a 2x4 and a battery of mixed Chevy Volt cells. Then it got crashed, so I built V2.",
-         facts=[],
-         pics=["V2, the pink scooter, with its battery strapped in the footwell"],
+         lede="My hotrodded toy.",
+         facts=[], pics=[],
+         covers=[("5.1t", "V1 leaning hard into a corner at night, its rider in a helmet and pads"),
+                 ("5.1a", "V2, the pink scooter, with its battery strapped in the footwell")],
          sections=[
              ("@group", dict(id="v1", title="V1: the purple one", steps=[
                  dict(id="v1-battery", level=3, title="Powered by a Chevy Volt",
@@ -478,7 +479,7 @@ PROJECTS = [
                               ("5.1f", "One of the bolts")], h=380),
                  "@mount",
                  dict(id="mount-three", level=3, title="Motor mount three: another 3D print",
-                      text="<p>I didn’t go back to the 2x4. Mount three is printed too, and it’s the one on V2.</p>",
+                      text="<p>Mount three is printed too, and it’s the one on V2.</p>",
                       photos=[("5.1g", "Mount three, bolted to the motor")], side=True, h=400),
                  dict(id="crash", level=3, title="The crash",
                       text="<p>V1 got a headlight and a very nice plaid wrap for its battery. Then it got crashed. "
@@ -486,12 +487,28 @@ PROJECTS = [
                       photos=[("5.1p", "Looking sharp in plaid"),
                               ("5.1q", "After the crash"),
                               ("5.1r", "Behind the front wheel")], h=330),
-                 dict(id="v1-specs", title="V1 specs", specs=[
-                     ("Motor", "Electro &amp; Co. The One", "It lived up to the name. V2 runs one too."),
-                     ("Controller", "Kelly KLS6022H", "Zip-tied to the frame behind the seat."),
-                     ("Battery", "16s Chevy Volt, 45 Ah", "That’s the rating. The lowest cell had more like 15 Ah."),
-                     ("Held back by", "The battery", "100 A pack limit, plus a chain that liked to slip."),
-                 ]),
+                 dict(id="v1-specs", title="Barbie V1", sheet=[
+                     ("Power", [
+                         ("Battery output", "5.9 kW at 100 A"),
+                         ("Motor rating", "11 kW burst, 19 kW peak"),
+                         ("Limited by", "Battery"),
+                     ]),
+                     ("Battery", [
+                         ("Cells", "Mixed Chevy Volt"),
+                         ("Configuration", "16s"),
+                         ("Voltage", "59 V nominal"),
+                         ("Rated", "45 Ah, 2.7 kWh"),
+                         ("Weakest cell", "~15 Ah, so ~0.9 kWh"),
+                         ("Current limit", "100 A"),
+                     ]),
+                     ("Drivetrain", [
+                         ("Motor", "Electro &amp; Co. The One"),
+                         ("Motor speed", "6,800 rpm at 76 V, no load"),
+                         ("Controller", "Kelly KLS6022H"),
+                         ("Controller rating", "88 A, 220 A for 30 s"),
+                         ("Motor mount", "2x4 and a drilled plate"),
+                     ]),
+                 ], note="Motor and controller figures are the makers’ ratings. Battery output is current times nominal voltage."),
              ])),
              ("@group", dict(id="v2", title="V2: the pink one", steps=[
                  dict(id="transplant", level=3, title="The transplant",
@@ -507,16 +524,29 @@ PROJECTS = [
                               ("5.1c", "The pack opened out"),
                               ("5.1h", "Folded together"),
                               ("5.1i", "In its box")], h=300),
-                 dict(id="sweet-pea", level=3, title="Meet Sweet Pea",
-                      text="<p>Flower decals, a cream seat and 160 cells strapped in the footwell. "
-                           "Here she is catching a ride, snuggled up to an electric unicycle.</p>",
-                      photos=[("5.1j", "Sweet Pea and friends")], side=True, h=480),
-                 dict(id="v2-specs", title="V2 specs", specs=[
-                     ("Motor", "Electro &amp; Co. The One", "Same as V1. Why mess with it?"),
-                     ("Controller", "Flipsky 75450", "Based on the open-source VESC."),
-                     ("Battery", "20s8p Molicel P42A", "72 V, about 34 Ah and 2.4 kWh."),
-                     ("Held back by", "The motor", "The battery finally has more to give than the motor can take."),
-                 ]),
+                 dict(id="sweet-pea", full=("5.1j", "V2 in the back of a car, next to an electric unicycle and a second battery")),
+                 dict(id="v2-specs", title="Barbie V2", sheet=[
+                     ("Power", [
+                         ("Battery output", "26 kW at 360 A"),
+                         ("Motor rating", "11 kW burst, 19 kW peak"),
+                         ("Limited by", "Motor"),
+                     ]),
+                     ("Battery", [
+                         ("Cells", "160 Molicel INR21700-P42A"),
+                         ("Configuration", "20s8p"),
+                         ("Voltage", "72 V nominal, 84 V full"),
+                         ("Capacity", "33.6 Ah"),
+                         ("Energy", "2.4 kWh"),
+                         ("Current rating", "360 A, at 45 A per cell"),
+                     ]),
+                     ("Drivetrain", [
+                         ("Motor", "Electro &amp; Co. The One"),
+                         ("Motor speed", "6,800 rpm at 76 V, no load"),
+                         ("Controller", "Flipsky 75450 (VESC)"),
+                         ("Controller rating", "350 A at 75 V"),
+                         ("Motor mount", "3D printed"),
+                     ]),
+                 ], note="Motor, controller and cell figures are the makers’ ratings. Battery output is current times nominal voltage."),
              ])),
          ]),
 
