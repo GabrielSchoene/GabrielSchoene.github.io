@@ -552,14 +552,16 @@ PROJECTS = [
     dict(slug="board-repair", chapter="field", code="3.5", title="Power board debugging and repair",
          lede="Keeping payloads shipping by repairing power distribution boards (PDBs) when replacements were scarce.",
          facts=[("Boards recovered", "10+"), ("Value", "~$15K")],
-         pics=["Power distribution board, top side", "Tray of boards waiting for test", "Replacement microcontroller or trace repair under magnification"],
+         pics=["Power distribution board, top side"], header_class="natural",
          sections=[
-             ("Why", "<p>Every payload needs a PDB, and during a production ramp we could not get enough of them. I did not design this board, but I became one of the two people at the company who knew it best.</p>"),
-             ("Repairs", ["Replaced a 64-pin microcontroller and reflashed the firmware.",
-                          "Rebuilt connectors that had torn their pads off, wiring straight to the surviving traces. One of those boards later came back from a customer still working.",
-                          "Traced faults to the component, usually fixing them with the first part replaced."]),
-             ("Fan control fault", "<p>A substitute fan stopped responding to speed commands. Its control input drew more current than the microcontroller pin could supply. I drove the line from a spare 5 V output instead, which restored control and protected the microcontroller before units shipped.</p>"),
-             ("Sharing it", "<p>I walked coworkers through the board so repairs did not depend on me.</p>"),
+             ("My scope", ["Debugged faulty boards down to the component, usually fixing them with the first part replaced.",
+                           "Reworked them by hand: microcontrollers, power supply parts and SMD connectors.",
+                           "Reflashed the firmware after replacing a microcontroller.",
+                           "I did not design this board, but I became one of the two people at the company who knew it best."]),
+             ("@pdb_faults", None),
+             ("Results", ["<b>10+ boards recovered</b>, worth about $15K.",
+                          "<b>Payloads kept shipping</b> through a production ramp, when replacement boards were scarce.",
+                          "<b>Repairs held up:</b> a board with rebuilt connector pads later came back from a customer still working."]),
          ]),
 
     # ---- Virtus: boards are 4.1 to 4.13, see BOARDS below
@@ -901,3 +903,18 @@ SB_BOARD = [  # code, label, description
 ]
 
 SB_LATCH_NOTE = "My slide on the first prototype: the IMD fault latch on a breadboard, the soldered version and the wiring diagram."
+
+# ---- PDB repair: the faults, organized under one circled photo (drawn by annotate_pdb.py)
+PDB_SHOT = ("3.5b", "The power distribution board with the microcontroller, power supply IC, Q7 ICs and SMD connectors circled")
+PDB_NOTE = "Circled: the parts I replaced or soldered. The orange connectors are not soldered yet in this photo."
+PDB_FAULTS = [
+    ("Technicians pulling SMD connectors off",
+     "Soldered connectors back on. Where one had torn its pads off, I rebuilt it, wiring straight to the surviving traces."),
+    ("Engineers shorting 12 V into microcontroller GPIO (2×)",
+     "Replaced multiple 64-pin microcontrollers and reflashed the firmware."),
+    ("Power supply driver replacements",
+     "Replaced the power supply IC (U1) and the two ICs at Q7."),
+    ("Fan control overload",
+     "A substitute fan stopped responding to speed commands because its control input drew more current than the microcontroller pin could supply. "
+     "I proposed we drive the line from a spare 5 V output instead, which restored control and protected the microcontroller before units shipped."),
+]

@@ -414,6 +414,13 @@ def labeled_render(code, desc, notes, where, heading=""):
     return f"<figure>{top}{img}<ul>{items}</ul></figure>"
 
 
+def pdb_faults(where):
+    code, d = C.PDB_SHOT
+    img = full_size(pic(code, d, where, "../", "natural"), code)
+    items = "".join(f"<li><b>{fault}</b> {fix}</li>" for fault, fix in C.PDB_FAULTS)
+    return f'<div class="fixes faults"><h2>Faults</h2><figure>{img}<figcaption>{C.PDB_NOTE}</figcaption></figure><ol>{items}</ol></div>'
+
+
 def shore_who(where):
     others = "".join(f"<h3>{who}</h3>{body_html(what)}" for who, what in C.SHORE_OTHERS)
     return (f'<div class="who"><h2>Who did what</h2><div><div class="mine"><h3>My work</h3>{body_html(C.SHORE_MINE)}</div>'
@@ -460,7 +467,7 @@ def spring(where):
             f'<link rel="stylesheet" href="../{stamp("spring.css")}">{(ROOT / "spring.svg.html").read_text()}{clamp}</div>')
 
 
-BLOCKS = {"@spring": spring, "@tc_blocks": tc_blocks, "@shore_who": shore_who, "@shore_board": shore_board,"@shore_box": shore_box, "@bms_poster": bms_poster,"@sb_swap": sb_swap, "@sb_wires": sb_wires, "@sb_ccm": sb_ccm, "@sb_board": sb_board, "@sb_latch": sb_latch, "@hvb_after": hvb_after, "@hvb_fixes": hvb_fixes, "@hvb_boards": hvb_boards, "@hvb_mods": hvb_mods, "@table": evo_table, "@slide": debrief_slide, "@michigan": michigan,
+BLOCKS = {"@pdb_faults": pdb_faults, "@spring": spring, "@tc_blocks": tc_blocks, "@shore_who": shore_who, "@shore_board": shore_board,"@shore_box": shore_box, "@bms_poster": bms_poster,"@sb_swap": sb_swap, "@sb_wires": sb_wires, "@sb_ccm": sb_ccm, "@sb_board": sb_board, "@sb_latch": sb_latch, "@hvb_after": hvb_after, "@hvb_fixes": hvb_fixes, "@hvb_boards": hvb_boards, "@hvb_mods": hvb_mods, "@table": evo_table, "@slide": debrief_slide, "@michigan": michigan,
           "@forms": esf_forms, "@schematics": esf_schematics}
 
 
