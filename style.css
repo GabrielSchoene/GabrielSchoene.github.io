@@ -484,3 +484,7 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 .springs .step { border-top: 1px solid var(--line); padding-top: clamp(28px, 3.4vw, 42px); }
 #spring-coupling + .step { border-top: 2px solid var(--ink); padding-top: clamp(28px, 3.4vw, 42px); }
 @media (max-width: 800px) { .springs .why { grid-template-columns: 1fr; } }
+
+/* burn-in demo video */
+.demo { margin-top: 18px; max-width: 340px; }
+.demo video { display: block; width: 100%; height: auto; border-radius: 6px; }

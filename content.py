@@ -361,7 +361,7 @@ SPRING = dict(
     clamp=["A printed clamp in two halves joins the actuator to the spring.",
            "One end is threaded for the actuator. The other has grooves that match the spring’s coils.",
            "Keys line the halves up, and four screws close them."],
-    clamp_pic=("4.15c", "The two halves of the clamp, opened like a book"))
+    clamp_pic=("4.15c", "The two halves of the clamp"))
 
 PROJECTS = [
     # ---- Formula SAE
@@ -552,8 +552,8 @@ PROJECTS = [
          ]),
 
     # ---- Virtus: boards are 4.1 to 4.13, see BOARDS below
-    dict(slug="actuator-control-box", chapter="virtus", code="4.15", title="Actuator control box",
-         lede="One box that drives the vessel’s controls. I took it from CAD to installation, replacing a hand-spliced box that only ran the throttle.",
+    dict(slug="actuator-control-box", chapter="virtus", code="4.15", title="VIBE box",
+         lede="VIBE, the Vessel Interface Box Enclosure, is one box that drives the vessel’s controls. I took it from CAD to installation, replacing a hand-spliced box that only ran the throttle.",
          card="One box that drives the vessel’s controls, taken from CAD to installation.",
          facts=[("Sheet-metal pieces", "27"), ("Printed parts", "8"), ("Enclosure", "691 × 267 × 123 mm"), ("My part", "CAD to installation")],
          cover=("4.15i", "A finished box on the bench with the lid off, actuators and wiring visible"), pics=[],
@@ -760,19 +760,19 @@ PROJECTS = [
 
     dict(slug="sheet-metal-enclosures", chapter="virtus", code="4.16", title="Sheet-metal enclosures",
          lede="Bent-metal boxes for the vessel's electronics, designed in SolidWorks and formed on the press brake.",
-         facts=[("Actuator box", "691 × 267 × 123 mm"), ("Compute box", "333 × 285 × 98 mm"), ("Navigation box", "133 × 78 × 44 mm")],
+         facts=[("VIBE box", "691 × 267 × 123 mm"), ("Compute box", "333 × 285 × 98 mm"), ("Navigation box", "133 × 78 × 44 mm")],
          pics=["Bending an enclosure part on the press brake", "Compute box with its connector panel fitted", "Exploded CAD view of the navigation box", "Finished boxes installed on the vessel"],
          sections=[
              ("Design", "<p>Each box starts from the board and connectors it has to hold. I model the bends, flanges, mounting points and panel cutouts in SolidWorks, and keep a library of standard connector cutouts so every box uses the same ones.</p>"),
              ("Manufacturing", "<p>I form the parts on the press brake, then assemble and seal the box.</p>"),
-             ("What I have built", ["Actuator control box: three linear actuators, a control board and splash-guarded connectors.",
+             ("What I have built", ["VIBE box: three linear actuators, a control board and splash-guarded connectors.",
                                     "Compute box: a computer, video capture and USB hub on printed carriers inside six sheet-metal parts.",
                                     "Navigation box: a potted breakout board in a sealed enclosure."]),
          ]),
     dict(slug="burn-in-tool", chapter="virtus", code="4.17", title="Burn-in test tool",
          lede="A Python tool that works every actuator and relay over CAN before a box goes on the vessel.",
          facts=[("Language", "Python"), ("Interface", "USB to CAN"), ("Platforms", "Mac and Windows")],
-         pics=["Screenshot of the burn-in tool while a test is running", "Actuator box connected to a laptop on the bench"],
+         pics=["Screenshot of the burn-in tool while a test is running"],
          figure="burnin",
          sections=[
              ("Why", "<p>Faults are far easier to fix on the bench than on the water, so each box works through all of its outputs before it is installed.</p>"),
@@ -780,7 +780,10 @@ PROJECTS = [
                                "Sweeps each actuator, then switches each relay, and repeats until stopped.",
                                "Stops sending commands if the connection drops, and only lets one session control the box at a time.",
                                "Offers a manual mode with a slider for each actuator."]),
-             ("The fun part", "<p>For the final soak test it can play “Never Gonna Give You Up” on three actuators and two relays, in time with the music.</p>"),
+             ("The fun part", "<p>For the final soak test it can play “Never Gonna Give You Up” on three actuators and two relays, in time with the music.</p>"
+             '<figure class="demo"><video controls playsinline preload="none" width="720" height="1280" poster="../files/burn-in-demo.jpg">'
+             '<source src="../files/burn-in-demo.mp4" type="video/mp4"></video>'
+             "<figcaption>Burn-in demo: the actuators playing the song on the bench. Sound on.</figcaption></figure>"),
          ]),
 ]
 
