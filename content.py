@@ -338,14 +338,6 @@ SHORE_OTHERS = [  # who, what
     ("Off the shelf (COTS)", ["The 48 V, 150 W AC/DC supply."]),
 ]
 
-# ------------------------------------------------------------------ Virtus
-VIRTUS_MAKING = [
-    ("PCB assembly", "I solder most prototype boards by hand, including fine-pitch QFN and TSSOP parts, and wrote <a href=\"projects/pcb-library.html#drawers\">build guides</a> that technicians now use to build them."),
-    ("Enclosure assembly", "I crimp and route the harnesses, fit the bulkhead connectors, pot and seal what needs it, and install the finished boxes on the vessel."),
-    ("Validation", "I bring new boards up on the bench, check their waveforms on the oscilloscope against the part ratings, and write the scripts that exercise finished boxes before they go on the vessel."),
-]
-VIRTUS_MAKING_PIC = ("4b", "Assembly bench with a board being hand-soldered")
-
 # ------------------------------------------------------------ project pages
 # code is the page number inside its chapter; pics are lettered from it.
 SPRING = dict(

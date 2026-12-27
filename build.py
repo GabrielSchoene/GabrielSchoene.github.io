@@ -636,8 +636,7 @@ def home():
 
     virtus = chapter("virtus", block("Circuit boards", board_gestalt(),
                                      "Fifteen KiCad layouts between September and November 2026, ~370 components in total. Select a project to open it.")
-                     + block("Projects", tiles(["actuator-control-box", "pcb-library"]))
-                     + block("Assembly and validation",f'<div class="split">{defs(C.VIRTUS_MAKING)}{pic(*C.VIRTUS_MAKING_PIC, "index.html")}</div>'))
+                     + block("Projects", tiles(["actuator-control-box", "pcb-library"])))
 
     pev = chapter("pev", block("Builds", tile("barbie-scooter", True)))
 
