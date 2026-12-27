@@ -521,16 +521,6 @@ PROJECTS = [
          facts=[("Suspected", "Power bus noise"), ("Actual causes", "Walking vibration, close obstructions, dirty lens")],
          pics=["Drawing of a LiDAR scan of a room from above, with orange phantom points in four diagonal directions and thick, noisy walls"],
          sections=[("@lidar", None)]),  # the diagram, words included, is in lidar_path.py
-    dict(slug="robot-shutdowns", chapter="field", code="3.4", title="Robot shutdowns",
-         lede="Robots were shutting down in use, and current spikes were getting the blame.",
-         facts=[("Suspected", "Current spikes"), ("Actual cause", "Overheating internal sensor")],
-         pics=["Electronic load pulling ~140 W from the robot's battery, with battery temperatures on the phone", "Electronic load carried alongside the robot for an outdoor test"],
-         sections=[
-             ("The theory", "<p>Our quadrupeds were shutting down, and the suspicion was that the payload drew more current than the robot's battery could supply.</p>"),
-             ("The test", ["Loaded the battery with an electronic load and measured how far its voltage sagged.", "Took the test outside with the robot as well as on the bench.", "Watched the battery's own temperature readings throughout."]),
-             ("What it was", "<p>The supply could deliver more current than the payload needed. The shutdowns came from a temperature sensor inside the robot that its interface does not show to the user.</p>"),
-             ("Result", "<p>The sensor belongs to the robot, so we could not change it. Knowing the real limit still ended the search for a power fault that was not there.</p>"),
-         ]),
     dict(slug="humanoid-backpack", chapter="field", code="3.6", title="Humanoid backpack payload",
          lede="A stakeholder needed our payload on a humanoid robot. I repackaged the electronics into a backpack and shipped it in under a week.",
          facts=[("Requirements to shipped", "Under 1 week"), ("Worked", "Independently")],
