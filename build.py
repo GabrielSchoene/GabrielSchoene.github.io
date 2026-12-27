@@ -12,6 +12,7 @@ from html import escape
 from pathlib import Path
 
 import content as C
+import lidar_path
 from theme_button import THEME_BUTTON
 
 ROOT = Path(__file__).resolve().parent
@@ -19,6 +20,7 @@ FONT = "https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Pop
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' "
         "fill='%2314202b'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='15' fill='white' "
         "text-anchor='middle'%3EGS%3C/text%3E%3C/svg%3E")
+(ROOT / "photos" / "3.3a.svg").write_text(lidar_path.cover())
 shots = {}
 stamp = lambda name: f"{name}?v={hashlib.md5((ROOT / name).read_bytes()).hexdigest()[:8]}"
 mm = lambda x: str(int(x + .5))  # 20.5 shows as 21
@@ -49,7 +51,7 @@ def pic(code, desc, where, up="", cls=""):
     """A photo if photos/<code> exists, otherwise a labeled placeholder."""
     if shots.setdefault(code, (desc, where))[0] != desc:
         raise SystemExit(f"photo code {code} is used for two different photos")
-    for ext in ("jpg", "jpeg", "png", "webp"):
+    for ext in ("jpg", "jpeg", "png", "webp", "svg"):
         if (ROOT / "photos" / f"{code}.{ext}").exists():
             held = f' style="--ar: {shape(ROOT / "photos" / f"{code}.{ext}"):.4f}"' if "natural" in cls else ""
             cut = " cut" if code.startswith("4.") and ext == "webp" and "cut" not in cls else ""  # Virtus renders are transparent
@@ -467,7 +469,11 @@ def spring(where):
             f'<link rel="stylesheet" href="../{stamp("spring.css")}">{(ROOT / "spring.svg.html").read_text()}{clamp}</div>')
 
 
-BLOCKS = {"@pdb_faults": pdb_faults, "@spring": spring, "@tc_blocks": tc_blocks, "@shore_who": shore_who, "@shore_board": shore_board,"@shore_box": shore_box, "@bms_poster": bms_poster,"@sb_swap": sb_swap, "@sb_wires": sb_wires, "@sb_ccm": sb_ccm, "@sb_board": sb_board, "@sb_latch": sb_latch, "@hvb_after": hvb_after, "@hvb_fixes": hvb_fixes, "@hvb_boards": hvb_boards, "@hvb_mods": hvb_mods, "@table": evo_table, "@slide": debrief_slide, "@michigan": michigan,
+def lidar(where):
+    return lidar_path.lidar_path(stamp("lidar.css"))
+
+
+BLOCKS = {"@lidar": lidar, "@pdb_faults": pdb_faults, "@spring": spring, "@tc_blocks": tc_blocks, "@shore_who": shore_who, "@shore_board": shore_board,"@shore_box": shore_box, "@bms_poster": bms_poster,"@sb_swap": sb_swap, "@sb_wires": sb_wires, "@sb_ccm": sb_ccm, "@sb_board": sb_board, "@sb_latch": sb_latch, "@hvb_after": hvb_after, "@hvb_fixes": hvb_fixes, "@hvb_boards": hvb_boards, "@hvb_mods": hvb_mods, "@table": evo_table, "@slide": debrief_slide, "@michigan": michigan,
           "@forms": esf_forms, "@schematics": esf_schematics}
 
 
@@ -599,7 +605,7 @@ def photo_list():
         print("note: photo-sources.json has codes no longer used:", sorted(unknown))
     key = lambda c: [int(x) for x in re.findall(r"\d+", c)] + [c[-1]] if "." in c else [int(c[0]), 0, c[-1]]
     def status(c):
-        if any((ROOT / "photos" / f"{c}.{e}").exists() for e in ("jpg", "jpeg", "png", "webp")):
+        if any((ROOT / "photos" / f"{c}.{e}").exists() for e in ("jpg", "jpeg", "png", "webp", "svg")):
             return "in place"
         return have.get(c, "**need to take**")
     rows = "".join(f"| {c} | {shots[c][0]} | {status(c)} | {shots[c][1]} |\n" for c in sorted(shots, key=key))

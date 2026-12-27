@@ -1,0 +1,103 @@
+/* The LiDAR noise thought diagram. Orange is me, slate is the software team. */
+.lidar { --gap: 60px; --sw: #4a5a69; --soil: #d9c5b2; --grass: #5f8f4e; color: var(--body); }
+.lidar .node { position: relative; min-width: 0; padding: 30px 20px 20px; border: 2px solid var(--accent); border-radius: 12px; background: var(--card); }
+.lidar .sw { border-color: var(--sw); }
+.lidar .tag { position: absolute; top: -14px; left: 16px; padding: 2px 12px; border-radius: 99px; background: var(--fill); color: #fff; font-size: 14px; font-weight: 600; line-height: 24px; }
+.lidar .sw .tag { background: #4a5a69; }
+.lidar .node h2 { font-size: 1.25rem; line-height: 1.3; }
+.lidar .say h2 { font-size: 1.45rem; }
+.lidar .node p { margin-top: 6px; }
+.lidar svg.scan { display: block; width: 100%; height: auto; background: #10161d; border-radius: 6px; font-family: var(--font); }
+.lidar .grid svg.scan { margin-top: 14px; }
+.lidar .ph-key, .lidar .wall-key { color: var(--ink); white-space: nowrap; }
+.lidar .ph-key::before, .lidar .wall-key::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; background: #ff8a4c; }
+.lidar .wall-key::before { background: #6fa5e0; }
+.lidar .node .verdict { margin-top: 16px; color: var(--ink); font-weight: 600; font-size: 1.1rem; }
+
+/* arrows */
+.lidar .ar { display: grid; place-items: center; color: var(--ink); }
+.lidar .ar svg { display: block; width: 44px; height: 15px; }
+.lidar .back svg { transform: rotate(180deg); }
+.lidar .down { height: var(--gap); }
+.lidar .down svg { transform: rotate(90deg); }
+
+/* opening: right along the top, down the hole, back out to the left */
+.lidar .grid { display: grid; align-items: center; }
+.open3 { grid-template-columns: minmax(0, 1.2fr) var(--gap) minmax(0, 1fr) var(--gap) minmax(0, 1fr); }
+.mid3 { grid-template-columns: minmax(0, 1fr) var(--gap) minmax(0, 1fr) var(--gap) minmax(0, 1fr); }
+.lidar .mid3 > .node { align-self: stretch; }
+.a1 { grid-area: 1 / 1; } .b1 { grid-area: 1 / 2; } .c1 { grid-area: 1 / 3; } .d1 { grid-area: 1 / 4; } .e1 { grid-area: 1 / 5; }
+.e2 { grid-area: 2 / 5; } .e3 { grid-area: 3 / 5; } .d3 { grid-area: 3 / 4; } .c3 { grid-area: 3 / 3; } .b3 { grid-area: 3 / 2; } .a3 { grid-area: 3 / 1; } .a4 { grid-area: 4 / 1; }
+.lidar .think { align-self: stretch; display: grid; align-content: center; border-style: dashed; }
+.lidar .think h2 { font-size: 1.6rem; }
+.lidar .pit { align-self: start; padding: 0; overflow: hidden; border-color: var(--ink); }
+.burrow { display: block; width: 100%; height: auto; font-family: var(--head); font-weight: 700; }
+.burrow .sign { font-size: 22px; fill: #3a2a1c; }
+.burrow .soil { fill: var(--soil); }
+.burrow .grass { stroke: var(--grass); stroke-width: 7; }
+
+/* four tests in a row */
+.lidar .tests ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tests li b { display: block; margin-top: 10px; color: var(--ink); line-height: 1.35; }
+.tests li span { font-size: 15px; }
+
+/* one line into two or three, and back */
+.fork { position: relative; height: 72px; color: var(--ink); --x: calc(25% - 6px); }
+.fork::before { content: ""; position: absolute; left: calc(50% - 1.25px); top: 0; height: 30px; width: 2.5px; background: currentColor; }
+.fork i { position: absolute; }
+.fork i:nth-child(1) { top: 28px; bottom: 10px; left: var(--x); right: var(--x); border: 2.5px solid; border-bottom: 0; border-radius: 12px 12px 0 0; }
+.fork i:nth-child(n + 2) { bottom: 0; border: 6.5px solid transparent; border-bottom: 0; border-top: 12px solid; }
+.fork i:nth-child(2) { left: calc(var(--x) - 5.25px); }
+.fork i:nth-child(3) { right: calc(var(--x) - 5.25px); }
+/* two tracks back into the first card of the next row */
+.fork.join { --j: calc((100% - 2 * var(--gap)) / 6); }
+.fork.join::before { left: var(--x); height: 32px; }
+.fork.join i:nth-child(1) { top: 0; bottom: 40px; left: calc(var(--j) + 14px); right: var(--x); border: 2.5px solid; border-top: 0; border-left: 0; border-radius: 0 0 12px 0; }
+.fork.join i:nth-child(2) { left: calc(var(--j) - 5.25px); }
+.fork.join i:nth-child(3) { top: 29.5px; bottom: 10px; left: var(--j); right: auto; width: 14px; border: 2.5px solid; border-right: 0; border-bottom: 0; border-radius: 12px 0 0 0; }
+.tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.tracks .node { display: flex; flex-direction: column; }
+.tracks .verdict { margin-top: auto; padding-top: 16px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.lidar figcaption { margin-top: 8px; color: var(--ink); font-weight: 600; }
+.solo { margin-top: 16px; }
+.lidar .last { width: calc((100% - 2 * var(--gap)) / 3); margin-left: auto; }
+
+/* the split, with the branch that was missing */
+.lidar .tree { border-color: var(--line); background: var(--tint); padding: 24px; text-align: center; }
+.lidar .tree h2 { font-size: 1.6rem; }
+.root { width: fit-content; margin: 20px auto 0; padding: 10px 22px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); color: var(--ink); font-weight: 600; }
+.leaves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.leaves > div { padding: 14px 16px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); }
+.leaves b { display: block; color: var(--ink); font-size: 1.1rem; }
+.leaves .new { border: 3px dashed var(--accent); }
+.leaves .new b { color: var(--accent); }
+.fork.three { --x: calc(16.667% - 8px); }
+.fork.three::before { height: 60px; }
+.fork.three::after { content: ""; position: absolute; left: calc(50% - 6.5px); bottom: 0; border: 6.5px solid transparent; border-bottom: 0; border-top: 12px solid; }
+.fork.three i:nth-child(1) { right: 50%; border-right: 0; border-radius: 12px 0 0 0; }
+.fork.three i:nth-child(2) { left: calc(var(--x) - 5.25px); }
+.fork.three i:nth-child(3) { top: 28px; bottom: 0; left: 50%; right: var(--x); border: 3px dashed var(--accent); border-left: 0; border-bottom: 0; border-radius: 0 12px 0 0; }
+.lidar .key { margin-top: 18px; color: var(--quiet); font-size: 15px; }
+
+@media (max-width: 860px) {
+  .lidar { --gap: 58px; }
+  .lidar .grid { display: block; }
+  .lidar .ar, .lidar .last { width: auto; height: var(--gap); margin: 0; }
+  .lidar .ar svg { transform: rotate(90deg); }
+  .lidar .tests ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tracks { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .fork.two i:nth-child(1), .fork.two i:nth-child(3), .fork.join i:nth-child(1), .fork.join i:nth-child(3) { display: none; }
+  .fork.two::before, .fork.join::before { left: calc(50% - 1.25px); top: 6px; height: 56px; }
+  .fork.two i:nth-child(2), .fork.join i:nth-child(2) { left: calc(50% - 6.5px); }
+}
+@media (max-width: 620px) {
+  .lidar .node { padding: 28px 16px 16px; }
+  .lidar .pit { padding: 0; }
+  .found .duo { grid-template-columns: minmax(0, 1fr); }
+  .lidar .tree { padding: 20px 12px; }
+  .leaves { gap: 8px; }
+  .leaves > div { padding: 10px 6px; font-size: 14px; line-height: 1.4; }
+  .leaves b { font-size: 15px; margin-bottom: 4px; }
+  .fork.three { --x: calc(16.667% - 2.7px); }
+}
