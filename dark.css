@@ -15,6 +15,8 @@
 .pev    { --accent: #ee83bd; --fill: #8e1d5e; --tint: #311a29; }
 .sbswap, .ccm { --me: #82aeff; --team: #62c98c; }
 img[src*="boards/drone"] { filter: drop-shadow(0 0 1px #c3cdd6) drop-shadow(0 0 1px #c3cdd6); } /* black airframe disappears on dark */
+.on-light { display: none; }
+a.on-dark, img.on-dark { display: revert; }
 .theme .sun { display: block; }
 .theme .moon { display: none; }
 :root .spring {--metal:#5b6b7a;--metal-hi:#8595a4;--metal-3:#74879a;--wall:#263340;--sens:#3b4957;--sens-line:#95a3b0;--lever:#c9d3dc}

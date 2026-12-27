@@ -43,7 +43,7 @@ CHAPTERS = {
         dates="2025 to 2026",
         card_pic=("1c", "Gabe sitting on the lawn with a humanoid and two quadruped robots"),
         hover=("I designed, tested and repaired the electronics that ride on Field AI's robots, and supported them on site. "
-               "I brought GNSS covariance from over 30 m to under 1 m on four payloads, and recovered 10+ boards worth ~$15K."),
+               "I brought reported GPS uncertainty from over 30 m to under 1 m on four payloads, and recovered 10+ boards worth ~$15K."),
         role="Hardware Engineering Intern",
         when="January 2025 to July 2026",
         intro=("I worked on the payloads the robots carry: designing new hardware, finding out why things failed, "
@@ -495,10 +495,11 @@ PROJECTS = [
          ]),
     dict(slug="gps", chapter="field", code="3.2", title="GPS accuracy",
          lede="Our payloads could not hold a usable position. I traced it to the USB cameras, then fixed it with fiber cables and shielding.",
-         facts=[("GNSS covariance", "30+ m to under 1 m"), ("Payloads built", "4"), ("Build rate", "1 to 2 per week")],
+         facts=[("Reported position uncertainty", "30+ m to under 1 m"), ("Payloads built", "4"), ("Build rate", "1 to 2 per week")],
          pics=["Me tuning a GPS payload on an outdoor test bench, with foil shielding over its front camera"],
          sections=[
-             ("Why", "<p>The project called for navigating by GPS waypoints, and reported covariance was above 30 m. Until that was fixed, the software team could not move forward.</p>"),
+             ("Why", "<p>The project called for navigating by GPS waypoints, and reported position uncertainty was above 30 m. Until that was fixed, the software team could not move forward. "
+                     "The success of this project was a legitimate blocker to winning a contract, and they trusted the intern to solve their EMI issues.</p>"),
              ("@step", dict(id="antennas", title="Antennas and ground planes",
                  text=["Specced and experimented with various antennas.",
                        "Fabricated metal ground planes to go under them, and tried different shapes and positions."],
@@ -513,7 +514,12 @@ PROJECTS = [
                        "I now recognize that the connection to electrical ground was not needed. A ground plane works by being a conductive surface under the antenna, whether or not it is wired to the circuit's ground."],
                  photos=[("3.2b", "My grounding sketch from the time. Orange: bolted through paint (weak ground). Pink: bolted with the paint removed (strong ground). "
                                   "Green: ground wire. Magenta: shielded USB cable. Blue: RealSense cameras.")], h=520)),
-             ("Result", "<p>I turned the prototype into a repeatable build, then made and tuned four payloads. All four consistently reported under 1 m.</p>"),
+             ("Empirical, not first principles", "<p>This was an exercise in empirical engineering rather than a first-principles approach. "
+                                                "I had acquired <cite>Grounds for Grounding: A Circuit-to-System Handbook</cite> and intended to read it, "
+                                                "but the nature of the deadlines didn't leave time, so I pivoted to informed empirical engineering.</p>"),
+             ("@step", dict(id="result", title="Result",
+                 text="<p>I turned the prototype into a repeatable build, then made and tuned four payloads. All four consistently reported under 1 m.</p>",
+                 photos=[("3.2e", "A finished GPS payload, with an antenna on its own metal ground plane at each end of the robot")], h=520)),
          ]),
     dict(slug="lidar-noise", chapter="field", code="3.3", title="LiDAR noise",
          lede="Software suspected power noise. This is how I tested that, and the factor I missed.",

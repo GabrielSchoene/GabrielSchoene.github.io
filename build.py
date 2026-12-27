@@ -55,7 +55,11 @@ def pic(code, desc, where, up="", cls=""):
         if (ROOT / "photos" / f"{code}.{ext}").exists():
             held = f' style="--ar: {shape(ROOT / "photos" / f"{code}.{ext}"):.4f}"' if "natural" in cls else ""
             cut = " cut" if code.startswith("4.") and ext == "webp" and "cut" not in cls else ""  # Virtus renders are transparent
-            return f'<img class="pic {cls}{cut}"{held} src="{up}photos/{code}.{ext}" alt="{escape(desc)}"{"" if code.startswith("1") and len(code) == 2 else ' loading="lazy"'}>'
+            img = f'<img class="pic {cls}{cut}"{held} src="{up}photos/{code}.{ext}" alt="{escape(desc)}"{"" if code.startswith("1") and len(code) == 2 else ' loading="lazy"'}>'
+            if (ROOT / "photos" / f"{code}-dark.webp").exists():  # a drawing with a night-mode copy; CSS shows one of the two
+                dim = img.replace('class="pic ', 'class="on-dark pic ').replace(f'{code}.{ext}"', f'{code}-dark.webp"')
+                img = img.replace('class="pic ', 'class="on-light pic ') + dim
+            return img
     return (f'<div class="pic ph {cls}" role="img" aria-label="Photo placeholder {code}: {escape(desc)}">'
             f"<b>pic {code}</b><span>{escape(desc)}</span></div>")
 
@@ -312,8 +316,12 @@ def full_size(img, code):
     """Wrap a photo in a link to its file, so small labels can be read."""
     if not img.startswith("<img"):
         return img
-    src = img.split('src="', 1)[1].split('"', 1)[0]
-    return f'<a href="{src}">{img}</a>'
+    links = ""
+    for tag in re.findall(r"<img[^>]*>", img):  # two when there is a night-mode copy
+        theme = next((f' class="{t}"' for t in ("on-light", "on-dark") if f'class="{t} ' in tag), "")
+        src = tag.split('src="', 1)[1].split('"', 1)[0]
+        links += f'<a{theme} href="{src}">{tag}</a>'
+    return links
 
 
 def hvb_photo(title, shot, fixes, note, where):

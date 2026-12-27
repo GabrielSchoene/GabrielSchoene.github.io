@@ -288,6 +288,7 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 
 /* ---------- high-voltage board page */
 .pic.natural { aspect-ratio: var(--ar, auto); height: auto; }
+.on-dark { display: none; }
 .pic.cut { background: none; }
 .split .me { max-width: 420px; }
 .ph.natural { aspect-ratio: 16 / 9; }
