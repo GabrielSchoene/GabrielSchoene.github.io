@@ -36,11 +36,12 @@
 .burrow .soil { fill: var(--soil); }
 .burrow .grass { stroke: var(--grass); stroke-width: 7; }
 
-/* the two ends, feeding the same two with their mounts swapped */
+/* the two ends, feeding the same two with their power supplies swapped */
 .tests .duo { gap: 24px; }
 .tests figcaption { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 3px 12px; border-radius: 99px; background: var(--tint); color: var(--ink); font-size: 15px; }
 .chip.power { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
+.chip.swapped { box-shadow: inset 0 0 0 2px var(--accent); }
 .feeds { display: grid; grid-template-columns: 1fr 1fr; padding-inline: 10px; }
 /* one line into two or three, and back */
 .fork { position: relative; height: 72px; color: var(--ink); --x: calc(25% - 6px); }

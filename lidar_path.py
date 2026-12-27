@@ -62,11 +62,12 @@ def rig(cx, cy, k, mount):
     if mount == "pole":
         out = f'<path d="M{cx} {cy}c{-14 * k:.1f} {10 * k:.1f} {-24 * k:.1f} {-8 * k:.1f} {-42 * k:.1f} 0" fill="none" stroke="#95a3b0" stroke-width="{4 * k:.1f}" stroke-linecap="round"/>'
     if mount in ("payload", "bare"):
-        w, h = 58 * k, 46 * k
+        w, h = 72 * k, 60 * k
         out = f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{6 * k:.1f}" fill="#33414f"/>'
-        if mount == "payload":
-            out += f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{6 * k:.1f}" fill="none" stroke="#95a3b0" stroke-width="{2.5 * k:.1f}"/>'
-            out += "".join(f'<circle cx="{cx + sx * w / 2:.1f}" cy="{cy + sy * h / 2:.1f}" r="{5 * k:.1f}" fill="#c3cdd6"/>' for sx in (-1, 1) for sy in (-1, 1))
+        if mount == "payload":  # the roll cage is a ring around the sensor, held up by posts
+            ring = 23 * k
+            out += f'<circle cx="{cx}" cy="{cy}" r="{ring:.1f}" fill="none" stroke="#95a3b0" stroke-width="{3.5 * k:.1f}"/>'
+            out += "".join(f'<circle cx="{cx + ring * math.cos(math.radians(a)):.1f}" cy="{cy + ring * math.sin(math.radians(a)):.1f}" r="{4.5 * k:.1f}" fill="#dfe6ec"/>' for a in CAGE)
     return out + (f'<circle cx="{cx}" cy="{cy}" r="{11 * k:.1f}" fill="#10161d" stroke="{L}" stroke-width="{2.5 * k:.1f}"/>'
                   f'<circle cx="{cx}" cy="{cy}" r="{3.5 * k:.1f}" fill="{L}"/>')
 
@@ -78,7 +79,7 @@ def room(seed, w, h, sd, mount, n=16):
     k = w / 480
     pts = (hwall(r, m, m, w - m, int(420 * k), sd) + hwall(r, h - m, m, w * .55, int(210 * k), sd) + hwall(r, h - m, w * .72, w - m, int(110 * k), sd)
            + vwall(r, m, m, h - m, int(240 * k), sd) + vwall(r, w - m, m, h - m, int(240 * k), sd))
-    ghost = rays(r, cx, cy, CAGE if mount == "payload" else CABLE, n if mount == "payload" else 2 * n, 50 * k, 128 * k)
+    ghost = rays(r, cx, cy, CAGE if mount == "payload" else CABLE, n if mount == "payload" else 2 * n, 54 * k, 128 * k)
     ghost = [(x, y) for x, y in ghost if m + 18 < y < h - m - 18]
     return dots(pts, W) + dots(ghost, P, 4) + rig(cx, cy, k, mount)
 
@@ -91,7 +92,7 @@ def cover():
 
 def bad_scan():
     inner = (room(7, 480, 300, 6, "payload")
-             + text(131, 158, "phantom points", size=18) + pointer(126, 140, 150, 116)
+             + text(128, 158, "phantom points", size=18) + pointer(126, 140, 150, 116)
              + text(364, 156, "thick walls", size=18) + pointer(412, 150, 436, 150))
     return svg(480, 300, inner, "Drawing of a room scanned from above. Orange phantom points spread out from the sensor in four diagonal directions, and the walls are smeared into thick bands.")
 
@@ -114,11 +115,11 @@ def hole():
                "The rabbit hole: a tunnel winding down into the ground, with question marks getting smaller as they fall", "burrow")
 
 
-def test_panel(seed, mount, power):
-    where, seen = (("LiDAR on payload", "in all four diagonal directions, towards the roll cage posts") if mount == "payload"
+def test_panel(seed, mount, power, swapped=""):
+    where, seen = (("LiDAR on payload", "in all four diagonal directions, towards the roll cage") if mount == "payload"
                    else ("LiDAR on test pole", "on one side, towards the cable"))
     scan = svg(480, 270, room(seed, 480, 270, 5, mount), f"Drawing of the scan from above. Phantom points appear {seen}. The walls are about as thick as in the other tests.")
-    return (f'<figure>{scan}<figcaption><span class="chip {mount}">{where}</span><span class="chip power">{power}</span></figcaption></figure>')
+    return (f'<figure>{scan}<figcaption><span class="chip {mount}">{where}</span><span class="chip power {swapped}">{power}</span></figcaption></figure>')
 
 
 def puck(x, y):
@@ -132,9 +133,9 @@ def cage(fixed):
     if fixed:
         pts = [(62, 40), (243, 58), (222, 158)]
         return svg(300, 190, dots(pts, P, 4.6) + rig(150, 95, 1.25, "bare"), "Drawing of the payload from above with the roll cage gone. Only a few phantom points remain.")
-    pts = [(x, y) for x, y in rays(r, 150, 95, CAGE, 20, 58, 138) if 8 < y < 182]
+    pts = [(x, y) for x, y in rays(r, 150, 95, CAGE, 20, 66, 142) if 8 < y < 182]
     return svg(300, 190, dots(pts, P, 4.6) + rig(150, 95, 1.25, "payload"),
-               "Drawing of the payload from above, with the sensor inside its roll cage. Phantom points spread out in the direction of each of the four posts.")
+               "Drawing of the payload from above, with the sensor inside its roll cage. Phantom points spread out in the direction of each of the four roll cage posts.")
 
 
 def in_spec():
@@ -192,9 +193,9 @@ def lidar_path(css):
 <div class="node me tests"><span class="tag">Me</span><h2>Start from both ends</h2><p>The simplest setup on one side, the full system on the other.</p>
 <div class="duo">{test_panel(1, "pole", "OEM PSU")}{test_panel(2, "payload", "Payload power")}</div></div>
 <div class="feeds">{arrow("down")}{arrow("down")}</div>
-<div class="node me tests"><span class="tag">Me</span><h2>Swap the mounts, keep the power supplies</h2>
-<div class="duo">{test_panel(3, "payload", "OEM PSU")}{test_panel(5, "pole", "Payload power")}</div>
-<p class="verdict">The phantom points followed the mount, not the power supply. Wall thickness stayed similar in all four.</p></div>
+<div class="node me tests"><span class="tag">Me</span><h2>Swap the power supplies, keep the mounts</h2>
+<div class="duo">{test_panel(1, "pole", "Payload power", "swapped")}{test_panel(2, "payload", "OEM PSU", "swapped")}</div>
+<p class="verdict">Same phantom points, similar wall thickness. The power supply is not the cause.</p></div>
 
 {fork("two")}
 <div class="tracks">
