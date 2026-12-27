@@ -577,7 +577,7 @@ def home():
                    + block("Also on the team", defs(C.FSAE_ALSO)))
 
     field = chapter("field", block("Projects", tiles(["shore-power", "gps", "lidar-noise", "robot-shutdowns", "humanoid-backpack", "board-repair"]))
-                    + block("Production and field support",f'<div class="split">{defs(C.FIELD_ALSO)}{pic(*C.FIELD_ALSO_PIC, "index.html")}</div>'))
+                    + block("Production and field support",f'<div class="split">{defs(C.FIELD_ALSO)}<figure class="me">{pic(*C.FIELD_ALSO_PIC, "index.html", cls="natural")}<figcaption>{C.FIELD_ALSO_PIC[1]}</figcaption></figure></div>'))
 
     virtus = chapter("virtus", block("Projects", tiles(["actuator-control-box", "sheet-metal-enclosures", "burn-in-tool"]))
                      + block("Circuit boards", board_gestalt(),
