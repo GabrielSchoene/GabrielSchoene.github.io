@@ -461,6 +461,27 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
   .boxed { grid-template-columns: 1fr; }
 }
 
+/* ---------- no half-empty rows: whatever has a row to itself spans it, or sits in the middle of it */
+.story section { grid-template-columns: 230px minmax(0, 1fr); }
+.project:not(.centered) .story .step:not(.split) > .say, #socal .results { max-width: none; }
+.block > .lead { max-width: none; }
+.draw, .slide, .demo, .team, .mods figure, .faults figure, .fixes.faults ol, .renders figure, .mount .compare,
+.sbswap .pair, .ccmpair, .ccm .note, .sbswap .note, .boardswap table { margin-inline: auto; }
+.draw, .faults figure, .renders figure, .ccmpair { width: 100%; }
+.sbswap .note, .sbswap .say, .ccm .note { max-width: 1000px; margin-inline: auto; } /* stay lined up under their pictures */
+#socal { width: min(100%, 1000px); margin-inline: auto; }
+.shots, .step.row .art { justify-content: center; }
+.step.split > .say + .shots:nth-child(2) { justify-content: flex-end; } /* beside the words: out to the page edge */
+@media (min-width: 961px) { /* bullets run in two columns, so they reach across without very long lines */
+  .story section > div > ul:has(li + li), .story .toc,
+  .project:not(.centered) .step:not(.split) > .say > ul:has(li + li),
+  .defs > div:last-child:nth-child(odd) > ul:has(li + li) { display: block; max-width: none; columns: 2; column-gap: 48px; }
+  .story section > div > ul:has(li + li) > li, .story .toc > li,
+  .project:not(.centered) .step:not(.split) > .say > ul > li,
+  .defs > div:last-child:nth-child(odd) > ul > li { break-inside: avoid; margin-bottom: 8px; }
+  .defs > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 /* ---------- footer */
 .foot { background: var(--foot); color: #d5dde4; font-size: 16px; }
 .foot .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 64px; padding-block: 48px; }
