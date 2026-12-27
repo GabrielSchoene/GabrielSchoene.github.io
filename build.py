@@ -200,10 +200,17 @@ def drawers(cols, where):
     return f'<div class="drawers">{out}</div>'
 
 
+def specs(s):
+    """A row of parts that closes a chapter: what it was, and a few words on it."""
+    items = "".join(f'<div><dt>{name}</dt><dd>{part}</dd><dd class="note">{note}</dd></div>' for name, part, note in s["specs"])
+    return f'<div class="step plain" id="{s["id"]}"><div class="say"><h3>{s["title"]}</h3></div><dl class="specs">{items}</dl></div>'
+
+
 def group(s, where):
     """Several steps that are one story, under a shared heading."""
-    head = f'<header><p class="when">{s["when"]}</p><h2>{s["title"]}</h2></header>'
-    return f'<div class="part group" id="{s["id"]}">{head}{"".join(BLOCKS[x](where) if isinstance(x, str) else step(x, where) for x in s["steps"])}</div>'
+    when = f'<p class="when">{s["when"]}</p>' if "when" in s else ""
+    inner = "".join(BLOCKS[x](where) if isinstance(x, str) else specs(x) if "specs" in x else step(x, where) for x in s["steps"])
+    return f'<div class="part group" id="{s["id"]}"><header>{when}<h2>{s["title"]}</h2></header>{inner}</div>'
 
 
 def timeline(stops):
@@ -494,25 +501,32 @@ def spring(where):
 
 
 def mount(where):
-    """Barbie scooter: a cut through the printed motor mount, with the screw head too deep and then where it belongs."""
-    figs = ""  # no spaces before V in the paths: page() would take "49 V" for volts
-    for i, (title, top, cls, says, alt) in enumerate((
-            ("What I did", 106, "bad", ("Head pulls", "on infill"), "The screw head sits in a deep hole, below the solid top layers, so only infill is under it"),
-            ("What it needed", 34, "good", ("Head pulls on", "solid plastic"), "The screw head sits on top of the solid top layers"))):
-        deep = top > 50
+    """Barbie scooter: a cut through the printed motor mount, without solid walls around the screw head and then with them."""
+    def label(y, lines, tip, cls=""):
+        """Words on the right and an arrow whose tip stops at the part."""
+        words = "".join(f'<text class="{cls}" x="300" y="{y + 5 + (i - (len(lines) - 1) / 2) * 17:g}">{w}</text>' for i, w in enumerate(lines))
+        return words + f'<path class="lead {cls}" d="M296,{y}H{tip + 8}"/><path class="tip {cls}" d="M{tip},{y}l10,-5v10z"/>'
+
+    figs = ""  # commas in the paths: page() would take "49 V" for volts
+    pocket = "M89,72V162H181V72H161V138H109V72Z"  # the walls around the hole, and the floor under the head
+    for i, (title, alt) in enumerate((
+            ("What I did", "The screw head sits in a deep hole with no solid walls around it, so it pulls on infill. The crack started where the hole meets the top layers"),
+            ("What it needed", "The same hole with solid walls around it and solid plastic under the screw head"))):
+        bad = i == 0
         svg = (f'<defs><pattern id="infill{i}" width="16" height="16" patternUnits="userSpaceOnUse"><path class="mesh" d="M0 0 L16 16 M16 0 L0 16"/></pattern></defs>'
-               f'<rect class="body" x="10" y="50" width="250" height="140"/><rect x="10" y="50" width="250" height="140" fill="url(#infill{i})"/>'
-               '<rect class="solid" x="10" y="50" width="250" height="22"/><rect class="solid" x="10" y="168" width="250" height="22"/>'
-               '<rect class="motor" x="10" y="190" width="250" height="52"/><text class="strong" x="24" y="222">Motor</text>'
-               + (f'<path class="hole" d="M109,49V{top + 18}H161V49"/>' if deep else "")
-               + f'<path class="screw" d="M128,{top + 18}V226H142V{top + 18}H155V{top}H115V{top + 18}Z"/>'
-               '<text x="300" y="66">Solid top layers</text><path class="lead" d="M296 61 H268"/><path class="tip" d="M262 61 l9 -5 v10 z"/>'
-               '<text x="300" y="158">Infill</text><path class="lead" d="M296 153 H268"/><path class="tip" d="M262 153 l9 -5 v10 z"/>'
-               + (f'<text class="{cls}" x="300" y="104">{says[0]}</text><text class="{cls}" x="300" y="122">{says[1]}</text>'
-                  f'<path class="lead {cls}" d="M296 115 H168"/><path class="tip {cls}" d="M158 115 l11 -6 v12 z"/>' if deep else
-                  f'<text class="{cls}" x="300" y="22">{says[0]}</text><text class="{cls}" x="300" y="40">{says[1]}</text>'
-                  f'<path class="lead {cls}" d="M296 41 H168"/><path class="tip {cls}" d="M158 41 l11 -6 v12 z"/>'))
-        figs += f'<figure><figcaption>{title}</figcaption><svg viewBox="0 0 420 250" role="img" aria-label="{alt}">{svg}</svg></figure>'
+               f'<rect class="body" x="10" y="50" width="250" height="180"/><rect x="10" y="50" width="250" height="180" fill="url(#infill{i})"/>'
+               '<rect class="solid" x="10" y="50" width="250" height="22"/><rect class="solid" x="10" y="208" width="250" height="22"/>'
+               '<rect class="motor" x="10" y="230" width="250" height="52"/><text class="strong" x="24" y="262">Motor</text>'
+               + (f'<path class="missing" d="{pocket}"/>' if bad else f'<path class="solid" d="{pocket}"/>')
+               + '<path class="hole" d="M109,49V138H161V49"/><path class="screw" d="M128,138V266H142V138H155V120H115V138Z"/>'
+               + label(61, ["Solid top layers"], 262))
+        if bad:
+            svg += (label(88, ["Cracked here"], 197, "bad") + '<text class="boom" x="181" y="92" text-anchor="middle">💥</text>'
+                    + label(127, ["Head pulls", "on infill"], 158, "bad") + label(160, ["Missing walls"], 184, "bad"))
+        else:
+            svg += label(110, ["Solid walls,", "all around"], 184, "good")
+        svg += label(192, ["Infill"], 262)
+        figs += f'<figure><figcaption>{title}</figcaption><svg viewBox="0 42 420 246" role="img" aria-label="{alt}">{svg}</svg></figure>'
     return (f'<div class="step plain mount" id="whoops"><div class="say"><h3>Whoops</h3><p>{C.MOUNT_WHOOPS}</p></div>'
             f'<div class="compare">{figs}</div><p class="note">A cut through the block, not to scale.</p></div>')
 

@@ -92,8 +92,8 @@ FSAE_ALSO = [
 ]
 
 # Barbie scooter: why the printed motor mount broke. Both drawings are the same cut through the print.
-MOUNT_WHOOPS = ("My screw heads sat below the solid top layers of the print. That left them pulling on infill, which is mostly air, "
-                "and that is where the block tore.")
+MOUNT_WHOOPS = ("The screw heads sat in deep holes, and I never gave those holes solid walls. "
+                "That left the bolts pulling on infill, which is mostly air. It cracked right where you would expect.")
 
 # Ampeater Evo, generation by generation. Gen 0 is the car as found.
 EVO_PACKS = [
@@ -453,57 +453,70 @@ PROJECTS = [
 
     # ---- PEV
     dict(slug="barbie-scooter", chapter="pev", code="5.1", title="Barbie scooter",
-         lede="V1 was a purple Razor with its motor on a 2x4 and a battery out of a Chevy Volt. Then it got crashed, so I built V2.",
+         lede="V1 was a purple Razor with its motor on a 2x4 and a battery of mixed Chevy Volt cells. Then it got crashed, so I built V2.",
          facts=[],
          pics=["V2, the pink scooter, with its battery strapped in the footwell"],
          sections=[
-             ("@group", dict(id="v1", when="July 2024 to March 2025", title="V1: the purple one", steps=[
-                 dict(id="v1-mount", level=3, title="A motor on a 2x4",
-                      text="<p>The first motor mount was a block of 2x4 with a plate on top that I drilled holes in. "
-                           "It was a bit crooked, but it worked fine. "
-                           "The chain did slip some, so I had to limit the torque.</p>",
-                      photos=[("5.1k", "V1 in July 2024"),
-                              ("5.1l", "The mount: a teal plate on a block of 2x4")], h=332),
-                 dict(id="v1-battery", level=3, title="A battery out of a Chevy Volt",
-                      text="<p>The pack was a bunch of mixed cells out of a Chevy Volt, with a battery management system on top "
-                           "and duct tape around all of it.</p>",
-                      photos=[("5.1m", "Volt cells, with their balance wires"),
-                              ("5.1n", "Taped up, with the battery management system on top"),
-                              ("5.1o", "In the scooter, next to the motor")], h=380),
-                 dict(id="broken-mount", level=3, when="December 2024", title="The first printed mount snaps",
-                      text="<p>I swapped the 2x4 for a 3D-printed block. It split in two, and one of the bolts came out bent.</p>",
+             ("@group", dict(id="v1", title="V1: the purple one", steps=[
+                 dict(id="v1-battery", level=3, title="Powered by a Chevy Volt",
+                      text="<p>The battery was a mix of Chevy Volt cells pulled from three different packs, with a battery management system on top "
+                           "and duct tape around all of it. A series pack is only as good as its worst cell, and my worst one had about "
+                           "a third of its rated capacity left. I limited the pack to 100 A to go easy on it.</p>",
+                      photos=[("5.1k", "V1, all strapped together"),
+                              ("5.1m", "The Volt cells"),
+                              ("5.1n", "After the duct tape"),
+                              ("5.1o", "In the scooter, next to the motor")], h=280),
+                 dict(id="mount-one", level=3, title="Motor mount one: a 2x4",
+                      text="<p>The first mount was a block of 2x4 with a plate on top that I drilled holes in. "
+                           "It was a bit crooked, but it worked fine. The chain did slip some, so I had to limit the torque.</p>",
+                      photos=[("5.1l", "The teal plate, on its block of 2x4")], side=True, h=300),
+                 dict(id="mount-two", level=3, title="Motor mount two: a 3D print",
+                      text="<p>Next I retired the lumber and printed one. It looked a lot more professional, "
+                           "right up until it split in two and bent one of the bolts.</p>",
                       photos=[("5.1d", "The crack, with the motor still on it"),
                               ("5.1e", "The two halves, torn through the infill"),
                               ("5.1f", "One of the bolts")], h=380),
                  "@mount",
-                 dict(id="crash", level=3, when="March 2025", title="The crash",
-                      text="<p>By January the battery had a plaid wrap. In March, V1 got crashed. "
+                 dict(id="mount-three", level=3, title="Motor mount three: another 3D print",
+                      text="<p>I didn’t go back to the 2x4. Mount three is printed too, and it’s the one on V2.</p>",
+                      photos=[("5.1g", "Mount three, bolted to the motor")], side=True, h=400),
+                 dict(id="crash", level=3, title="The crash",
+                      text="<p>V1 got a headlight and a very nice plaid wrap for its battery. Then it got crashed. "
                            "Body panels came off and wiring behind the front wheel came loose.</p>",
-                      photos=[("5.1p", "January 2025, in plaid"),
-                              ("5.1q", "March 2025, after the crash"),
+                      photos=[("5.1p", "Looking sharp in plaid"),
+                              ("5.1q", "After the crash"),
                               ("5.1r", "Behind the front wheel")], h=330),
+                 dict(id="v1-specs", title="V1 specs", specs=[
+                     ("Motor", "Electro &amp; Co. The One", "It lived up to the name. V2 runs one too."),
+                     ("Controller", "Kelly KLS6022H", "Zip-tied to the frame behind the seat."),
+                     ("Battery", "16s Chevy Volt, 45 Ah", "That’s the rating. The lowest cell had more like 15 Ah."),
+                     ("Held back by", "The battery", "100 A pack limit, plus a chain that liked to slip."),
+                 ]),
              ])),
-             ("@group", dict(id="v2", when="April and May 2026", title="V2: the pink one", steps=[
-                 dict(id="transplant", level=3, when="April 26", title="The transplant",
+             ("@group", dict(id="v2", title="V2: the pink one", steps=[
+                 dict(id="transplant", level=3, title="The transplant",
                       text="<p>V1 came apart on the garage floor, and a pink Razor took its place. "
-                           "That left two things to build: a battery to replace the mixed Volt cells, and another motor mount.</p>",
+                           "The Chevy battery had discharged to 1 V per cell and was deemed totaled.</p>",
                       photos=[("5.1s", "V1’s bare frame in front, V2 behind it")], side=True, h=440),
-                 dict(id="battery", level=3, when="May 9 and 10", title="A new battery in a weekend",
-                      text=["Loaded loose lithium-ion cells into 3D-printed holders on Saturday afternoon.",
+                 dict(id="battery", level=3, title="A new battery in a weekend",
+                      text=["Loaded 160 Molicel P42A cells into 3D-printed holders. All the same cell this time.",
                             "Joined them with spot-welded copper busbars, using a kWeld.",
-                            "Insulated it all with polyimide tape and insulating sheet, and brought out a balance wire from each group.",
-                            "Folded the sections together and had the box closed just after midnight on Sunday night. No duct tape."],
+                            "Insulated it all with polyimide tape and fish paper.",
+                            "Folded the sections together and boxed it up. No duct tape."],
                       photos=[("5.1b", "Cells joined with copper busbars"),
-                              ("5.1c", "The pack opened out, with its balance wires"),
+                              ("5.1c", "The pack opened out"),
                               ("5.1h", "Folded together"),
                               ("5.1i", "In its box")], h=300),
-                 dict(id="new-mount", level=3, when="May 11", title="Motor mount, third try",
-                      text="<p>After the 2x4 and the print that snapped, the motor went onto a new 3D-printed mount on Monday afternoon.</p>",
-                      photos=[("5.1g", "The new mount, bolted to the motor")], side=True, h=440),
-                 dict(id="together", level=3, when="The same night", title="Strapped in and charging",
-                      text="<p>By Monday night the battery was strapped into the footwell and on the charger. "
-                           "Later that month V2 was loaded in the back of a car.</p>",
-                      photos=[("5.1j", "In the car, next to an electric unicycle and a second battery")], side=True, h=480),
+                 dict(id="sweet-pea", level=3, title="Meet Sweet Pea",
+                      text="<p>Flower decals, a cream seat and 160 cells strapped in the footwell. "
+                           "Here she is catching a ride, snuggled up to an electric unicycle.</p>",
+                      photos=[("5.1j", "Sweet Pea and friends")], side=True, h=480),
+                 dict(id="v2-specs", title="V2 specs", specs=[
+                     ("Motor", "Electro &amp; Co. The One", "Same as V1. Why mess with it?"),
+                     ("Controller", "Flipsky 75450", "Based on the open-source VESC."),
+                     ("Battery", "20s8p Molicel P42A", "72 V, about 34 Ah and 2.4 kWh."),
+                     ("Held back by", "The motor", "The battery finally has more to give than the motor can take."),
+                 ]),
              ])),
          ]),
 

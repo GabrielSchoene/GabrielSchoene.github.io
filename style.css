@@ -254,6 +254,8 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 .mount .mesh { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .45; }
 .mount .solid { fill: var(--accent); }
 .mount .motor { fill: var(--panel); stroke: var(--line); }
+.mount .missing { fill: var(--warn); fill-opacity: .16; stroke: var(--warn); stroke-width: 2; stroke-dasharray: 6 4; }
+.mount svg text.boom { font-size: 26px; }
 .mount .hole { fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
 .mount .screw { fill: var(--quiet); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
 .mount .lead { fill: none; stroke: var(--body); stroke-width: 1.5; }
@@ -264,6 +266,11 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 .mount .tip.bad { fill: var(--warn); }
 .mount .lead.good { stroke: var(--ink); stroke-width: 2.5; }
 .mount .tip.good { fill: var(--ink); }
+/* parts that close a chapter */
+.step .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px 32px; }
+.specs dt { font-size: 15px; color: var(--quiet); }
+.specs dd { font-size: 1.2rem; font-weight: 650; color: var(--ink); line-height: 1.3; margin-top: 2px; }
+.specs dd.note { font-size: 15.5px; font-weight: 400; color: var(--body); line-height: 1.5; margin-top: 6px; }
 /* ---------- ESF page */
 .project .band.slim .wrap { display: block; padding-block: 20px 24px; }
 .slim .back { margin-bottom: 8px; }
