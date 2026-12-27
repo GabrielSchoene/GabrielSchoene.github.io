@@ -1,9 +1,9 @@
-/* The LiDAR noise thought diagram. Orange is me, slate is the software team. */
-.lidar { --gap: 60px; --sw: #4a5a69; --soil: #d9c5b2; --grass: #5f8f4e; color: var(--body); }
+/* The LiDAR noise thought diagram. Orange is me, blue is the software team. */
+.lidar { --gap: 60px; --sw: #1b6fa8; --soil: #d9c5b2; --grass: #5f8f4e; color: var(--body); }
 .lidar .node { position: relative; min-width: 0; padding: 30px 20px 20px; border: 2px solid var(--accent); border-radius: 12px; background: var(--card); }
 .lidar .sw { border-color: var(--sw); }
 .lidar .tag { position: absolute; top: -14px; left: 16px; padding: 2px 12px; border-radius: 99px; background: var(--fill); color: #fff; font-size: 14px; font-weight: 600; line-height: 24px; }
-.lidar .sw .tag { background: #4a5a69; }
+.lidar .sw .tag { background: #1b6fa8; }
 .lidar .node h2 { font-size: 1.25rem; line-height: 1.3; }
 .lidar .say h2 { font-size: 1.45rem; }
 .lidar .node p { margin-top: 6px; }
@@ -36,11 +36,12 @@
 .burrow .soil { fill: var(--soil); }
 .burrow .grass { stroke: var(--grass); stroke-width: 7; }
 
-/* four tests in a row */
-.lidar .tests ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.tests li b { display: block; margin-top: 10px; color: var(--ink); line-height: 1.35; }
-.tests li span { font-size: 15px; }
-
+/* the two ends, feeding the same two with their mounts swapped */
+.tests .duo { gap: 24px; }
+.tests figcaption { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 3px 12px; border-radius: 99px; background: var(--tint); color: var(--ink); font-size: 15px; }
+.chip.power { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
+.feeds { display: grid; grid-template-columns: 1fr 1fr; padding-inline: 10px; }
 /* one line into two or three, and back */
 .fork { position: relative; height: 72px; color: var(--ink); --x: calc(25% - 6px); }
 .fork::before { content: ""; position: absolute; left: calc(50% - 1.25px); top: 0; height: 30px; width: 2.5px; background: currentColor; }
@@ -63,21 +64,28 @@
 .solo { margin-top: 16px; }
 .lidar .last { width: calc((100% - 2 * var(--gap)) / 3); margin-left: auto; }
 
-/* the split, with the branch that was missing */
-.lidar .tree { border-color: var(--line); background: var(--tint); padding: 24px; text-align: center; }
-.lidar .tree h2 { font-size: 1.6rem; }
-.root { width: fit-content; margin: 20px auto 0; padding: 10px 22px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); color: var(--ink); font-weight: 600; }
-.leaves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.leaves > div { padding: 14px 16px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); }
-.leaves b { display: block; color: var(--ink); font-size: 1.1rem; }
-.leaves .new { border: 3px dashed var(--accent); }
-.leaves .new b { color: var(--accent); }
-.fork.three { --x: calc(16.667% - 8px); }
-.fork.three::before { height: 60px; }
-.fork.three::after { content: ""; position: absolute; left: calc(50% - 6.5px); bottom: 0; border: 6.5px solid transparent; border-bottom: 0; border-top: 12px solid; }
-.fork.three i:nth-child(1) { right: 50%; border-right: 0; border-radius: 12px 0 0 0; }
-.fork.three i:nth-child(2) { left: calc(var(--x) - 5.25px); }
-.fork.three i:nth-child(3) { top: 28px; bottom: 0; left: 50%; right: var(--x); border: 3px dashed var(--accent); border-left: 0; border-bottom: 0; border-radius: 0 12px 0 0; }
+/* the two ends of the split, and the end that should have been there */
+.lidar .ends { padding: 28px 24px; border-color: var(--line); background: var(--tint); }
+.lidar .ends h2 { font-size: 1.6rem; }
+.lidar .ends > p { max-width: 80ch; }
+.axis { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); margin-top: 26px; }
+.zone h3 { font-size: 1.05rem; padding-bottom: 10px; border-bottom: 2.5px solid var(--ink); }
+.zone.missed { padding-left: 16px; margin-left: 0; }
+.missed h3 { color: var(--accent); border-bottom: 3px dashed var(--accent); }
+.line { display: flex; align-items: stretch; margin-top: 18px; min-height: 124px; }
+.line > div { flex: 1 1 0; min-width: 0; text-align: center; line-height: 1.35; }
+.line b { display: block; color: var(--ink); }
+.line span { font-size: 15px; }
+.line .end { flex: 1.35 1 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 10px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); }
+.missed .end { border: 3px dashed var(--accent); }
+.missed .line b { color: var(--accent); }
+.factor { position: relative; display: grid; grid-template-rows: 1fr 1fr; padding-inline: 4px; }
+.factor b { align-self: end; padding-bottom: 14px; }
+.factor span { padding-top: 14px; }
+.factor::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1.25px); border-top: 2.5px solid var(--ink); }
+.factor::after { content: ""; position: absolute; left: calc(50% - 7px); top: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.missed .factor::before { left: -16px; top: calc(50% - 1.5px); border-top: 3px dashed var(--accent); }
+.missed .factor::after { background: var(--accent); }
 .lidar .key { margin-top: 18px; color: var(--quiet); font-size: 15px; }
 
 @media (max-width: 860px) {
@@ -85,7 +93,6 @@
   .lidar .grid { display: block; }
   .lidar .ar, .lidar .last { width: auto; height: var(--gap); margin: 0; }
   .lidar .ar svg { transform: rotate(90deg); }
-  .lidar .tests ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tracks { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .fork.two i:nth-child(1), .fork.two i:nth-child(3), .fork.join i:nth-child(1), .fork.join i:nth-child(3) { display: none; }
   .fork.two::before, .fork.join::before { left: calc(50% - 1.25px); top: 6px; height: 56px; }
@@ -95,9 +102,20 @@
   .lidar .node { padding: 28px 16px 16px; }
   .lidar .pit { padding: 0; }
   .found .duo { grid-template-columns: minmax(0, 1fr); }
-  .lidar .tree { padding: 20px 12px; }
-  .leaves { gap: 8px; }
-  .leaves > div { padding: 10px 6px; font-size: 14px; line-height: 1.4; }
-  .leaves b { font-size: 15px; margin-bottom: 4px; }
-  .fork.three { --x: calc(16.667% - 2.7px); }
+  .tests .duo { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .feeds { display: block; }
+  .feeds .ar:last-child { display: none; }
+}
+@media (max-width: 1100px) {
+  /* the same line, running down the page */
+  .axis { grid-template-columns: minmax(0, 1fr); }
+  .zone.missed { padding: 0; }
+  .line { flex-direction: column; margin-top: 14px; min-height: 0; }
+  .line .end { flex: none; }
+  .line > .factor { flex: none; display: block; padding: 11px 0 11px 52px; text-align: left; }
+  .factor b, .factor span { padding: 0; }
+  .factor::before, .missed .factor::before { left: 24px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2.5px solid var(--ink); }
+  .missed .factor::before { border-left: 3px dashed var(--accent); }
+  .factor::after { left: 18.5px; }
+  .missed h3 { margin-top: 28px; }
 }

@@ -3,6 +3,7 @@
 Every point cloud here is an illustration made from a fixed random seed, not recorded data.
 Pale blue points are walls, orange points are phantoms, on every drawing.
 """
+import math
 import random
 
 W = "#9cc4f2"   # wall points
@@ -41,33 +42,58 @@ def pointer(x1, y1, x2, y2, color=L):
             f'<path d="M{x2} {y2}L{bx - 5 * uy:.1f} {by + 5 * ux:.1f}L{bx + 5 * uy:.1f} {by - 5 * ux:.1f}z" fill="{color}"/>')
 
 
-def room(seed, w, h, sd, phantoms):
-    """A room scanned from the middle: four walls and a doorway."""
+CAGE = (38, 142, 218, 322)  # degrees: the four roll cage posts, seen from above
+CABLE = (180,)              # the cable leaves the test pole to the left
+
+
+def rays(r, cx, cy, towards, n, near, far, spread=11):
+    """Phantom points: scattered at any range, roughly in the direction of whatever is close to the sensor."""
+    out = []
+    for deg in towards:
+        for _ in range(n):
+            a, d = math.radians(r.gauss(deg, spread)), r.uniform(near, far)
+            out.append((cx + d * math.cos(a), cy + d * math.sin(a)))
+    return out
+
+
+def rig(cx, cy, k, mount):
+    """The sensor from above, on the test pole with its cable or on the payload inside its roll cage."""
+    out = ""
+    if mount == "pole":
+        out = f'<path d="M{cx} {cy}c{-14 * k:.1f} {10 * k:.1f} {-24 * k:.1f} {-8 * k:.1f} {-42 * k:.1f} 0" fill="none" stroke="#95a3b0" stroke-width="{4 * k:.1f}" stroke-linecap="round"/>'
+    if mount in ("payload", "bare"):
+        w, h = 58 * k, 46 * k
+        out = f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{6 * k:.1f}" fill="#33414f"/>'
+        if mount == "payload":
+            out += f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{6 * k:.1f}" fill="none" stroke="#95a3b0" stroke-width="{2.5 * k:.1f}"/>'
+            out += "".join(f'<circle cx="{cx + sx * w / 2:.1f}" cy="{cy + sy * h / 2:.1f}" r="{5 * k:.1f}" fill="#c3cdd6"/>' for sx in (-1, 1) for sy in (-1, 1))
+    return out + (f'<circle cx="{cx}" cy="{cy}" r="{11 * k:.1f}" fill="#10161d" stroke="{L}" stroke-width="{2.5 * k:.1f}"/>'
+                  f'<circle cx="{cx}" cy="{cy}" r="{3.5 * k:.1f}" fill="{L}"/>')
+
+
+def room(seed, w, h, sd, mount, n=16):
+    """A room scanned from the middle: four walls and a doorway, with phantom points towards the close obstructions."""
     r = random.Random(seed)
     m, cx, cy = 30, w / 2, h / 2
     k = w / 480
     pts = (hwall(r, m, m, w - m, int(420 * k), sd) + hwall(r, h - m, m, w * .55, int(210 * k), sd) + hwall(r, h - m, w * .72, w - m, int(110 * k), sd)
            + vwall(r, m, m, h - m, int(240 * k), sd) + vwall(r, w - m, m, h - m, int(240 * k), sd))
-    ghost = []
-    while len(ghost) < phantoms:
-        x, y = r.gauss(cx, 46 * k), r.gauss(cy, 30 * k)
-        if (x - cx) ** 2 + (y - cy) ** 2 > (19 * k) ** 2 and 3 * m < x < w - 3 * m and 2.2 * m < y < h - 2.2 * m:
-            ghost.append((x, y))
-    sensor = f'<circle cx="{cx}" cy="{cy}" r="{11 * k:.1f}" fill="#10161d" stroke="{L}" stroke-width="2.5"/><circle cx="{cx}" cy="{cy}" r="{3.5 * k:.1f}" fill="{L}"/>'
-    return dots(pts, W) + dots(ghost, P, 3.6) + sensor
+    ghost = rays(r, cx, cy, CAGE if mount == "payload" else CABLE, n if mount == "payload" else 2 * n, 50 * k, 128 * k)
+    ghost = [(x, y) for x, y in ghost if m + 18 < y < h - m - 18]
+    return dots(pts, W) + dots(ghost, P, 4) + rig(cx, cy, k, mount)
 
 
 def cover():
     """The page's header picture and its card on the opening page."""
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="1280" height="800"><rect width="640" height="400" fill="#10161d"/>'
-            + room(4, 640, 400, 5.5, 90) + "</svg>")
+            + room(4, 640, 400, 5.5, "payload", 22) + "</svg>")
 
 
 def bad_scan():
-    inner = (room(7, 480, 300, 6, 60)
-             + text(122, 84, "phantom points", size=18) + pointer(150, 92, 190, 122)
-             + text(368, 216, "thick walls", size=18) + pointer(404, 200, 434, 176))
-    return svg(480, 300, inner, "Drawing of a room scanned from above. Orange phantom points float around the sensor, and the walls are smeared into thick bands.")
+    inner = (room(7, 480, 300, 6, "payload")
+             + text(131, 158, "phantom points", size=18) + pointer(126, 140, 150, 116)
+             + text(364, 156, "thick walls", size=18) + pointer(412, 150, 436, 150))
+    return svg(480, 300, inner, "Drawing of a room scanned from above. Orange phantom points spread out from the sensor in four diagonal directions, and the walls are smeared into thick bands.")
 
 
 def scope():
@@ -88,11 +114,11 @@ def hole():
                "The rabbit hole: a tunnel winding down into the ground, with question marks getting smaller as they fall", "burrow")
 
 
-def test_panel(seed):
-    r = random.Random(seed)
-    inner = (dots(vwall(r, 110, 12, 118, 330, 7), W)
-             + f'<path d="M93 128v14M127 128v14" stroke="{L}" stroke-width="2"/>' + pointer(62, 135, 91, 135) + pointer(158, 135, 129, 135))
-    return svg(220, 152, inner, "Drawing of a wall in the scan, with its thickness marked. It is about the same in all four tests.")
+def test_panel(seed, mount, power):
+    where, seen = (("LiDAR on payload", "in all four diagonal directions, towards the roll cage posts") if mount == "payload"
+                   else ("LiDAR on test pole", "on one side, towards the cable"))
+    scan = svg(480, 270, room(seed, 480, 270, 5, mount), f"Drawing of the scan from above. Phantom points appear {seen}. The walls are about as thick as in the other tests.")
+    return (f'<figure>{scan}<figcaption><span class="chip {mount}">{where}</span><span class="chip power">{power}</span></figcaption></figure>')
 
 
 def puck(x, y):
@@ -103,15 +129,12 @@ def puck(x, y):
 
 def cage(fixed):
     r = random.Random(11)
-    base = '<rect x="30" y="150" width="240" height="26" rx="4" fill="#3b4957"/>' + puck(150, 150)
     if fixed:
-        pts = [(62, 58), (236, 84), (206, 40), (88, 104)]
-        return svg(300, 190, base + dots(pts, P, 4.6), "Drawing of the sensor with the roll cage and wires gone. Only a few phantom points remain.")
-    bars = '<path d="M84 150V66Q84 44 106 44H194Q216 44 216 66V150" fill="none" stroke="#95a3b0" stroke-width="9"/>'
-    wires = ('<path d="M96 150C100 118 92 96 100 58" fill="none" stroke="#e25555" stroke-width="4"/>'
-             '<path d="M204 150C198 122 210 98 202 58" fill="none" stroke="#e25555" stroke-width="4"/>')
-    pts = [(r.gauss(cx, 11), r.uniform(34, 140)) for cx in (90, 104, 196, 210) for _ in range(17)]
-    return svg(300, 190, bars + wires + base + dots(pts, P, 4.6), "Drawing of the sensor inside its roll cage with wires running close by. Phantom points cluster around the wires.")
+        pts = [(62, 40), (243, 58), (222, 158)]
+        return svg(300, 190, dots(pts, P, 4.6) + rig(150, 95, 1.25, "bare"), "Drawing of the payload from above with the roll cage gone. Only a few phantom points remain.")
+    pts = [(x, y) for x, y in rays(r, 150, 95, CAGE, 20, 58, 138) if 8 < y < 182]
+    return svg(300, 190, dots(pts, P, 4.6) + rig(150, 95, 1.25, "payload"),
+               "Drawing of the payload from above, with the sensor inside its roll cage. Phantom points spread out in the direction of each of the four posts.")
 
 
 def in_spec():
@@ -148,16 +171,13 @@ def node(who, title, body="", art="", cls=""):
 
 
 def lidar_path(css):
-    tests = "".join(f'<li>{test_panel(s)}<b>{a}</b><span>{b}</span></li>' for s, a, b in (
-        (1, "Stock LiDAR", "Baseline"), (2, "Payload LiDAR", "My own baseline"),
-        (3, "Add payload power", "Noise similar"), (5, "Add benchtop power", "Noise similar")))
     pair = lambda a, at, b, bt: f'<div class="duo"><figure>{a}<figcaption>{at}</figcaption></figure><figure>{b}<figcaption>{bt}</figcaption></figure></div>'
     return f"""<link rel="stylesheet" href="../{css}">
 <div class="lidar">
 <div class="grid open3">
 {node("sw", "“It’s a power noise issue.”", cls="a1 say")}
 {arrow("b1")}
-{node("me", "Check the DC power bus", "There is some noise on it.", scope(), "c1")}
+{node("me", "Check the DC power bus", "Some noise is present.", scope(), "c1")}
 {arrow("d1")}
 {node("me", "How much noise is acceptable?", cls="e1 think")}
 {arrow("down e2")}
@@ -165,42 +185,53 @@ def lidar_path(css):
 {arrow("back d3")}
 {node("me", "“Okay, back to first principles. Show me bad LiDAR noise.”", cls="c3 say")}
 {arrow("back b3")}
-{node("sw", "“Look at these.”", '<b class="ph-key">Phantom points</b> are a problem in themselves. <b class="wall-key">Thick walls</b> are the metric for depth noise.', bad_scan(), "a3")}
+{node("sw", "“Look at these.”", '<b class="ph-key">Phantom points</b> are a problem in themselves. <b class="wall-key">Thick walls</b> show the depth noise.', bad_scan(), "a3")}
 {arrow("down a4")}
 </div>
 
-<div class="node me tests"><span class="tag">Me</span><h2>Does power change the noise?</h2><ol>{tests}</ol>
-<p class="verdict">Changing the power did not change the noise.</p></div>
+<div class="node me tests"><span class="tag">Me</span><h2>Start from both ends</h2><p>The simplest setup on one side, the full system on the other.</p>
+<div class="duo">{test_panel(1, "pole", "OEM PSU")}{test_panel(2, "payload", "Payload power")}</div></div>
+<div class="feeds">{arrow("down")}{arrow("down")}</div>
+<div class="node me tests"><span class="tag">Me</span><h2>Swap the mounts, keep the power supplies</h2>
+<div class="duo">{test_panel(3, "payload", "OEM PSU")}{test_panel(5, "pole", "Payload power")}</div>
+<p class="verdict">The phantom points followed the mount, not the power supply. Wall thickness stayed similar in all four.</p></div>
 
 {fork("two")}
 <div class="tracks">
-<div class="node me"><span class="tag">Me</span><h2>Phantom points</h2><p>They come from wires close to the sensor. I removed the LiDAR roll cage and cleaned the lens.</p>
+<div class="node me"><span class="tag">Me</span><h2>Phantom points</h2><p>They appear in the direction of close obstructions: the cable on the test pole, the roll cage on the payload. I removed the roll cage and cleaned the lens.</p>
 {pair(cage(False), "Before", cage(True), "After")}<p class="verdict">Phantom points significantly reduced.</p></div>
-<div class="node me"><span class="tag">Me</span><h2>Thick walls</h2><p>I measured the wall thickness in the scan and compared it with the sensor’s spec.</p>
+<div class="node me"><span class="tag">Me</span><h2>Thick walls</h2><p>I measured the wall thickness in the scan and compared the point variation with the LiDAR’s spec.</p>
 <figure class="solo">{in_spec()}<figcaption>Dashed lines: the spec</figcaption></figure><p class="verdict">Point variation is within spec.</p></div>
 </div>
 {fork("join")}
 
 <div class="grid mid3">
-{node("me", "Report my findings", "Power makes no difference, the phantom points have a cause, and the walls are within spec.")}
+{node("me", "Report my findings", "Power is not the cause. The phantom points come from close obstructions and a dirty lens. Depth noise is within spec.")}
 {arrow()}
 {node("sw", "“Here are the bad points in our data.”", cls="say")}
 {arrow()}
-{node("me", "Back to experimenting", "What else could cause them?")}
+{node("me", "Back to experimenting", "I had explained every difference between my two ends, and noise was still left over.")}
 </div>
 {arrow("down last")}
 
-<div class="node me found"><span class="tag">Me</span><h2>I stumble across it: extra noise when the robot walks</h2>
+<div class="node me found"><span class="tag">Me</span><h2>I stumble across it: walking adds noise</h2>
 {pair(robot(False), "Standing still", robot(True), "Walking")}</div>
 {arrow("down mid")}
 
-<div class="node tree"><h2>The branch I missed</h2><p>Walking was not a factor in my first split of the problem.</p>
-<div class="root">Noisy LiDAR data</div>
-{fork("three")}
-<div class="leaves">
-<div><b>Phantom points</b><span>Close wires and a dirty lens</span></div>
-<div><b>Thick walls</b><span>Not power, and within spec</span></div>
-<div class="new"><b>Robot walking</b><span>Extra noise, missing from my split</span></div>
+<div class="node ends"><h2>My worst case was not the worst case</h2>
+<p>I bifurcated the problem: the LiDAR on a test pole on one end, the full system on the other. I worked inward until I had explained every difference between them. But the full system I tested was standing still, so walking was never on the list.</p>
+<div class="axis">
+<div class="zone"><h3>What I split: every difference explained</h3><div class="line">
+<div class="end"><b>LiDAR on test pole</b><span>Simplest case</span></div>
+<div class="factor"><b>Power supply</b><span>No effect</span></div>
+<div class="factor"><b>Obstructions</b><span>Phantom points</span></div>
+<div class="factor"><b>Dirty lens</b><span>Phantom points</span></div>
+<div class="end"><b>Full system, standing</b><span>My worst case</span></div>
+</div></div>
+<div class="zone missed"><h3>What I left out</h3><div class="line">
+<div class="factor"><b>Walking</b><span>Extra noise</span></div>
+<div class="end"><b>Full system, walking</b><span>True worst case</span></div>
+</div></div>
 </div></div>
 <p class="key">The scans and traces on this page are drawings, not recorded data.</p>
 </div>"""
