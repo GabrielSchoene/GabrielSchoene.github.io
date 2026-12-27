@@ -192,9 +192,15 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 .shots .ph { width: 420px; aspect-ratio: 4 / 3; }
 .shots figcaption { width: 0; min-width: 100%; margin-top: 8px; }
 .project .band .pic.natural { max-width: 560px; justify-self: end; }
+@media (min-width: 961px) { /* two cabinets side by side need the wider half */
+  .project .band .wrap:has(.duo) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
+  .project .band .pic.duo { max-width: none; }
+}
+.story .toc { padding-left: 1.3em; display: grid; gap: 12px; }
+.toc a { display: block; width: fit-content; font-weight: 650; }
 /* project pages told in stages */
 .story .step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 48px; align-items: center; scroll-margin-top: 8px; }
-.story .step + .step { border-top: 1px solid var(--line); padding-top: clamp(28px, 3.4vw, 42px); }
+.story .step + .step, .story section:has(.toc) + .step { border-top: 1px solid var(--line); padding-top: clamp(28px, 3.4vw, 42px); }
 .story .step.split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
 .step .say { max-width: 68ch; }
 .step h2 { font-size: 1.6rem; margin-bottom: 12px; }

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Local helper: the pictures on the PCB library page (4.18). Labels are blurred here, before anything is published.
+"""Local helper: the pictures on the PCB library page (4.18).
 
     python3 annotate_library.py
 
-Sources: pics/VM/*drawer.heic, and Virtus/library (pages of the printed guides and a screenshot of the library app).
+Sources: pics/VM/*drawer.heic, and Virtus/library (a build guide's drawer map and screenshots of the library app).
 """
-from concurrent.futures import ProcessPoolExecutor
-
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
-from annotate_hvb import save
+from PIL import Image, ImageDraw
+from annotate_hvb import S, arrow, font, layer, merge, save, stroke
 from import_photos import SRC, load
 
+LIB = SRC / "Virtus/library"
 W, H = 2000, 1575  # both cabinets are 20 x 15.75 in
+BLACK = dict(src="pics/VM/8x8 drawer.heic", corners=[(297, 208), (1888, 206), (1783, 1390), (362, 1362)])
+RED = dict(src="pics/VM/4x6 drawer.heic", corners=[(60, 6), (1954, 3), (1924, 1482), (62, 1474)])
+PAPER, INK, PICK = (252, 251, 246), (23, 55, 69), (255, 205, 50, 255)
 
 
 def square_up(src, corners):
@@ -26,95 +28,68 @@ def square_up(src, corners):
     return im.transform((W, H), Image.PERSPECTIVE, np.linalg.solve(np.array(rows, float), np.array(rhs, float)), Image.BICUBIC)
 
 
-def smear(im, mask, radius, feather=1.2):
-    """Blur inside the mask, averaging only masked pixels so nothing bleeds in from around it."""
-    a, m = np.asarray(im).astype(float), np.asarray(mask).astype(float) / 255
-    k = np.exp(-0.5 * (np.arange(-3 * radius, 3 * radius + 1) / radius) ** 2)
-
-    def soft(x):
-        for axis in (0, 1):
-            pad = np.pad(x, [(len(k) // 2,) * 2 if i == axis else (0, 0) for i in (0, 1)])
-            x = sum(w * np.take(pad, range(i, i + x.shape[axis]), axis) for i, w in enumerate(k / k.sum()))
-        return x
-
-    weight = np.maximum(soft(m), 1e-3)
-    blurred = np.stack([soft(a[..., i] * m) / weight for i in range(3)], 2)
-    edge = np.asarray(mask.filter(ImageFilter.GaussianBlur(feather))).astype(float)[..., None] / 255
-    return Image.fromarray((blurred * edge + a * (1 - edge)).clip(0, 255).astype("uint8"))
+def cabinets(red, black):
+    """Both cabinets side by side, large drawers on the left like the map."""
+    im = Image.new("RGB", (2400, 940))
+    for i, c in enumerate((red, black)):
+        im.paste(c.crop((8, 6, W - 8, H - 12)).resize((1200, 940), Image.LANCZOS), (i * 1200, 0))
+    save(im, "4.18a")
 
 
-def quads(im, shapes):
+def sheet():
+    return Image.open(LIB / "guide fuse 1 drawer map (sharp).png").convert("RGB")
+
+
+def drawer_map():
+    im = sheet()
+    save(im.resize((2200, round(im.height * 2200 / im.width)), Image.LANCZOS), "4.18d")
+
+
+def matched(red):
+    """The large drawers on the map beside the cabinet itself, with the drawers to pick from marked on both."""
+    top, pad, gap, tall = 190, 40, 110, 1040
+    im = sheet()
+    k = im.width / 2059  # the numbers below were read off a 2059 px wide copy
+    part = im.crop([round(v * k) for v in (68, 200, 649, 1054)])
+    m = tall / 854
+    part = part.resize((round(581 * m), tall), Image.LANCZOS)
+    p = tall / H
+    photo = red.resize((round(W * p), tall), Image.LANCZOS)
+    x = pad + part.width + gap
+    out = Image.new("RGBA", (x + photo.width + pad, top + tall + pad), PAPER + (255,))
+    out.paste(part, (pad, top))
+    out.paste(photo, (x, top))
+    over, d = layer(out.size)
+    for x0, y0, x1, y1 in ((526, 64, 991, 301), (998, 66, 1470, 302)):  # DT13-2P, then the clamp
+        box = [v * S for v in (x + x0 * p, top + y0 * p, x + x1 * p, top + y1 * p)]
+        d.rounded_rectangle(box, 12 * S, outline=PICK, width=9 * S)
+    d.text((pad * S, 28 * S), "On the map", font=font(40), fill=INK)
+    d.text((x * S, 28 * S), "In the cabinet", font=font(40), fill=INK)
+    a, b, y = pad + (287 - 68) * m, x + 758 * p, 128  # the middle of the DT13-2P drawer on each side
+    arrow(d, (b, y), (b, top + 60 * p), head=(34, 17))
+    stroke(d, [(a, top + 2), (a, y), (b, y), (b, y + 30)], halo=0)
+    merge(out, over)
+    save(out, "4.18c")
+
+
+def importer():
+    im = Image.open(LIB / "importer DT13-2P.png").convert("RGB").crop((181, 101, 2691, 1893))
     mask = Image.new("L", im.size)
-    for q in shapes:
-        ImageDraw.Draw(mask).polygon(q, fill=255)
-    return mask
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 26, fill=255)
+    im = Image.composite(im, Image.new("RGB", im.size, "white"), mask)  # no blurred backdrop in the corners
+    save(im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS), "4.18b")
 
 
-def black_print(im):
-    mask = Image.new("L", im.size)
-    for row, ((top, bottom), labeled) in enumerate(zip(ROWS, BLACK_LABELS), 1):
-        for c in map(int, labeled):
-            left, right = COLUMNS[c - 1]
-            right = WIDER.get((row, c), right)
-            ImageDraw.Draw(mask).rounded_rectangle((left, top, right, bottom), 12, fill=255)
-    return mask
-
-
-def print_in(im, area):
-    """The lettering inside an area of a printed page, with a little room around it."""
-    a = np.asarray(im).astype(float)
-    ink = (a.mean(2) < 168) & (a[..., 0] - a[..., 2] < 100)  # not the gold outline of a picked drawer
-    ink = Image.fromarray(ink.astype("uint8") * 255).filter(ImageFilter.MaxFilter(11))
-    return ImageChops.multiply(ink, quads(im, [[(area[0], area[1]), (area[2], area[1]), (area[2], area[3]), (area[0], area[3])]]))
-
-
-BLACK = dict(src="pics/VM/8x8 drawer.heic", corners=[(297, 208), (1888, 206), (1783, 1390), (362, 1362)])
-# where the print sits in each column and row, and which columns have a label in each row
-COLUMNS = [(94, 274), (320, 512), (562, 746), (798, 976), (1030, 1211), (1257, 1434), (1494, 1684), (1732, 1910)]
-ROWS = [(98, 213), (256, 394), (448, 577), (624, 753), (806, 936), (990, 1125), (1168, 1296), (1352, 1485)]
-BLACK_LABELS = ["1234", "1234", "12345678", "1234567", "1234567", "125678", "13678", "1234"]
-WIDER = {(3, 2): 517, (4, 2): 517, (5, 2): 518, (3, 6): 1444, (5, 6): 1444, (6, 6): 1444, (7, 6): 1444, (3, 8): 1921}  # (row, column): right edge
-RED = dict(src="pics/VM/4x6 drawer.heic", corners=[(60, 6), (1954, 3), (1924, 1482), (62, 1474)])
-RED_LABELS = [[(648, 112), (863, 111), (863, 258), (648, 260)], [(1113, 124), (1333, 121), (1333, 268), (1113, 273)],
-              [(181, 366), (394, 357), (400, 501), (186, 510)], [(644, 353), (861, 356), (861, 501), (644, 500)],
-              [(1119, 359), (1339, 358), (1336, 505), (1116, 506)], [(1575, 626), (1794, 622), (1793, 767), (1573, 771)],
-              [(1111, 857), (1328, 861), (1327, 1003), (1109, 1000)], [(182, 1078), (395, 1076), (397, 1219), (184, 1223)],
-              [(648, 1107), (866, 1110), (863, 1254), (645, 1250)], [(191, 1322), (407, 1319), (412, 1463), (200, 1468)],
-              [(654, 1354), (872, 1358), (867, 1496), (651, 1489)]]
-
-
-def page(name, code, area=None):
-    """One printed guide page. area: the drawer map, whose labels are blurred."""
-    im = Image.open(SRC / "Virtus/library" / f"{name}.png").convert("RGB")
-    if area:
-        im = smear(im, print_in(im, area), 9)
-    save(im.resize((1700, round(im.height * 1700 / im.width)), Image.LANCZOS), code)
-
-
-def black():
-    im = square_up(**BLACK)
-    cabinet(smear(im, black_print(im), 14, 3), "4.18a")
-
-
-def red():
-    im = square_up(**RED)
-    cabinet(smear(im, quads(im, RED_LABELS), 14), "4.18c")
-
-
-def cabinet(im, code):
-    save(im.crop((8, 6, W - 8, H - 12)).resize((1800, 1416), Image.LANCZOS), code)
-
-
-def app():
-    im = Image.open(SRC / "Virtus/library/library manager record.png").convert("RGB")
-    save(im.crop((380, 462, 2500, 1346)).resize((1700, 709), Image.LANCZOS), "4.18b")
+def catalog():
+    im = Image.open(LIB / "library manager list.png").convert("RGB")
+    ImageDraw.Draw(im).rectangle((1270, 510, 2300, 585), fill="white")  # the folder path on the computer it ran on
+    save(im.resize((1800, 1250), Image.LANCZOS), "4.18e")
 
 
 if __name__ == "__main__":
-    with ProcessPoolExecutor(4) as pool:
-        jobs = [pool.submit(f, *a) for f, *a in (
-            (black,), (red,), (page, "guide fuse 1 drawer map", "4.18d", (66, 200, 1994, 1488)), (app,),
-            (page, "guide vibe steps 1-3", "4.18e"), (page, "guide fuse 3 alignment", "4.18f"),
-            (page, "guide navigation 1 alignment", "4.18g"))]
-        for job in jobs:
-            job.result()
+    red, black = square_up(**RED), square_up(**BLACK)
+    cabinets(red, black)
+    matched(red)
+    drawer_map()
+    importer()
+    catalog()
