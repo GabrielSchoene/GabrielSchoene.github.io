@@ -295,7 +295,9 @@ MICHIGAN_PIC = ("2.3e", "The team with the car at FSAE Michigan")
 # ---------------------------------------------------------------- Field AI
 FIELD_ALSO = [
     ("Deployment support", "Supported the deployment team on site with customers."),
-    ("Off-road test days", "Drove the chase vehicle behind an autonomous side-by-side, recovered it when needed, performed maintenance and repairs on company vehicles, and towed the 39 ft base station/vehicle trailer to demo sites."),
+    ("Off-road test days", ["Drove the chase vehicle behind an autonomous side-by-side, and recovered it when needed.",
+                            "Performed maintenance and repairs on company vehicles.",
+                            "Towed the 39 ft base station/vehicle trailer to demo sites."]),
     ("Manufacturing", "Cable parties: crimped cables all day."),
     ("Bring-up", "Brought up and debugged payloads over SSH on Linux."),
 ]
