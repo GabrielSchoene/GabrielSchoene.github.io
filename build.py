@@ -234,57 +234,30 @@ def timeline(stops):
     return f'<ol class="timeline">{items}</ol>'
 
 
-def burnin_figure():
-    """One cycle of the burn-in test: commanded actuator travel and relay states."""
-    x0, sx, w = 110, 84, 8
-    rows = ["Steering", "Bucket", "Throttle", "Relay 1", "Relay 2"]
-    r = ""
-    for t in range(w + 1):
-        x = x0 + t * sx
-        r += f'<line x1="{x}" x2="{x}" y1="10" y2="300" stroke="var(--line)"/><text x="{x}" y="320" text-anchor="middle">{t} s</text>'
-    for i, name in enumerate(rows):
-        top = 18 + i * 58
-        yy = lambda pct: top + 40 * (1 - pct / 100)
-        r += f'<text class="strong" x="0" y="{top + 25}">{name}</text>'
-        if i < 3:
-            s = i * 2
-            pts = [(0, 50), (s, 50), (s + .4, 10), (s + 1.2, 90), (s + 1.6, 50), (w, 50)]
-        else:
-            s = 6 + (i - 3)
-            pts = [(0, 0), (s, 0), (s, 100), (s + .5, 100), (s + .5, 0), (w, 0)]
-        d = " ".join(f"{x0 + t * sx:.0f},{yy(p):.1f}" for t, p in pts)
-        r += f'<polyline points="{d}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>'
-    return (f'<figure class="draw"><svg viewBox="0 0 800 326" role="img" aria-label="Timing chart of one burn-in cycle">{r}</svg>'
-            "<figcaption>Commands over one cycle. Each actuator goes to 10%, 90%, then back to 50% of its travel. "
-            "Each relay then switches on and off for half a second.</figcaption></figure>")
-
-
-FIGURES = {"burnin": burnin_figure}
-
-
 def evo_table(where):
-    head = "".join(f'<th scope="col">{g} ({when})<span>{nick}</span></th>' for g, when, nick in C.EVO_GENS)
+    # the roles keep it a table for screen readers when phones lay it out as a grid
+    head = "".join(f'<th role="columnheader" scope="col">{g} ({when})<span>{nick}</span></th>' for g, when, nick in C.EVO_GENS)
     rows = ""
     for kind, title, *rest in C.EVO_TABLE:
         if kind == "all":
-            cells = f'<td class="all" colspan="3">{rest[0]}</td>'
+            cells = f'<td role="cell" class="all" colspan="3">{rest[0]}</td>'
         elif kind == "photo":
             shape, shots_in_row = rest
             cells = ""
             for (gen, *_), shot in zip(C.EVO_GENS, shots_in_row):
                 if isinstance(shot, str):
-                    cells += f'<td class="say" data-gen="{gen}">{shot}</td>'
+                    cells += f'<td role="cell" class="say" data-gen="{gen}">{shot}</td>'
                 elif shot:
                     code, d = shot
-                    cells += f'<td data-gen="{gen}"><figure>{pic(code, d, where, "../")}<figcaption>{d}</figcaption></figure></td>'
+                    cells += f'<td role="cell" data-gen="{gen}"><figure>{full_size(pic(code, d, where, "../"), code)}<figcaption>{d}</figcaption></figure></td>'
                 else:
-                    cells += '<td class="none"></td>'
+                    cells += '<td role="cell" class="none"></td>'
             kind = f"photo {shape}"
         else:
-            cells = "".join(f'<td data-gen="{gen}">{body_html(v)}</td>' if v else '<td class="none"></td>'
+            cells = "".join(f'<td role="cell" data-gen="{gen}">{body_html(v)}</td>' if v else '<td role="cell" class="none"></td>'
                             for (gen, *_), v in zip(C.EVO_GENS, rest[0]))
-        rows += f'<tr class="{kind}"><th scope="row">{title}</th>{cells}</tr>'
-    return (f'<div class="evo"><h2>What changed</h2><table><thead><tr><td></td>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+        rows += f'<tr role="row" class="{kind}"><th role="rowheader" scope="row">{title}</th>{cells}</tr>'
+    return (f'<div class="evo"><h2>What changed</h2><table role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td>{head}</tr></thead><tbody role="rowgroup">{rows}</tbody></table></div>')
 
 
 def debrief_slide(where):
@@ -503,7 +476,7 @@ def tc_blocks(where):
     return ('<div class="blocks"><h2>How it works</h2><div class="flow">'
             f'<div class="source">{box("Power supply", "18 to 32 V")}{wire("")}{board("charger", "Charger board", "One DC-DC converter: capable of CC/CV charging at 2 A")}</div>'
             f'<div class="branches">{branch(1)}{branch(2, "more")}</div></div>'
-            '<p class="note">The dashed row shows the stacking: each extra battery adds a balance board and adapter pair in parallel, not another DC-DC converter. Batteries in parallel share the charger\'s 2 A.</p></div>')
+            '<p class="note">The dashed branch shows the stacking: each extra battery adds a balance board and adapter pair in parallel, not another DC-DC converter. Batteries in parallel share the charger\'s 2 A.</p></div>')
 
 
 def spring(where):
@@ -564,7 +537,7 @@ BY = {p["slug"]: p for p in ALL}
 def order(chapter):
     ps = [p for p in ALL if p["chapter"] == chapter]
     if chapter == "virtus":  # same order as the chapter: the boards, then the project cards
-        cards = [p for p in ps if p["code"] in ("4.15", "4.17", "4.18")]
+        cards = [p for p in ps if p["code"] in ("4.15", "4.18")]
         cards.sort(key=lambda p: p["code"])
         return [p for p in ps if p not in cards] + cards
     return ps
@@ -588,8 +561,6 @@ def project_pages():
                 f'<div class="jump"><dt>{a}</dt><dd><a href="#{jump[a]}">{b}</a></dd></div>' if a in jump
                 else f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["facts"])
             secs = [section(h, b, path) for h, b in p["sections"]]
-            if p.get("figure"):
-                secs.insert(1, FIGURES[p["figure"]]())  # after "Why"
             shots_ = [(f'{p["code"]}{"abcdefgh"[k]}', d) for k, d in enumerate(p["pics"]) if k]
             if p.get("captions"):  # nothing cropped: one height, each as wide as its own shape
                 rest = "".join(f'<figure>{full_size(pic(code, d, path, "../", "natural"), code)}<figcaption>{d}</figcaption></figure>' for code, d in shots_)
@@ -611,7 +582,7 @@ def project_pages():
 def tile(slug, wide=False):
     p = BY[slug]
     text = f'<h4>{p["title"]}</h4><p>{p.get("card", p["lede"])}</p>'
-    if wide:
+    if wide and p["facts"]:
         text += '<dl class="brief">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["facts"]) + "</dl>"
     shot = pic(*p["card_cover"], f"projects/{slug}.html") if "card_cover" in p else first_pic(p, cls=p.get("tile_class", ""))
     return f'<a class="tile{" wide" if wide else ""}" href="projects/{slug}.html">{shot}{"<div>" + text + "</div>" if wide else text}</a>'
@@ -631,9 +602,10 @@ def block(title, html, lead=""):
 
 def chapter(ch, html):
     c = C.CHAPTERS[ch]
+    again = "again" if c["pic"] == c["card_pic"] else ""  # already on the chapter card, so phones skip it
     return f"""<section class="chapter {ch}" id="{ch}" aria-labelledby="{ch}-h">
 <div class="band"><div class="wrap"><div><h2 id="{ch}-h">{c["title"]}</h2><p class="role">{c["role"]}{"<br>" + c["when"] if c["when"] else ""}</p><p class="intro">{c["intro"]}</p></div>
-{pic(*c["pic"], "index.html")}</div></div>
+{pic(*c["pic"], "index.html", cls=again)}</div></div>
 <div class="wrap">{html}</div></section>"""
 
 

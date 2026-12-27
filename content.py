@@ -666,7 +666,7 @@ PROJECTS = [
                        "<b>Harness:</b> crimped and installed the Mini-Fit Jr. and Deutsch connectors for 3 units.",
                        "<b>Wiring diagrams:</b> drew them to hand off to technicians.",
                        "<b>Calibration:</b> set the travel limits and calibrated each actuator.",
-                       "<b>Test and install:</b> ran the box through my <a href=\"burn-in-tool.html\">burn-in tool</a>, then installed it on the vessel.",
+                       "<b>Test and install:</b> ran the box through my burn-in tool, then installed it on the vessel.",
                        "<b>Homing limit:</b> the actuator has to home below its active zone. I added a <a href=\"#spring-coupling\">spring coupling</a>, "
                        "so it can home without damaging the throttle sensor, and without revving the engine if the actuator blacks out."],
                  renders=[("4.15b", "Exploded CAD view of the enclosure")])),
@@ -853,22 +853,6 @@ PROJECTS = [
                          ("4.9e", "Version 2: the box, an assembled board and a bare one")], h=400)),
          ]),
 
-    dict(slug="burn-in-tool", chapter="virtus", code="4.17", title="Burn-in test tool",
-         lede="A Python tool that works every actuator and relay over CAN before a box goes on the vessel.",
-         facts=[("Language", "Python"), ("Interface", "USB to CAN"), ("Platforms", "Mac and Windows")],
-         pics=["Screenshot of the burn-in tool while a test is running"],
-         figure="burnin",
-         sections=[
-             ("Why", "<p>Faults are far easier to fix on the bench than on the water, so each box works through all of its outputs before it is installed.</p>"),
-             ("What it does", ["Waits for the hardware, then starts the cycle on its own and prints each step.",
-                               "Sweeps each actuator, then switches each relay, and repeats until stopped.",
-                               "Stops sending commands if the connection drops, and only lets one session control the box at a time.",
-                               "Offers a manual mode with a slider for each actuator."]),
-             ("The fun part", "<p>For the final soak test it can play “Never Gonna Give You Up” on three actuators and two relays, in time with the music.</p>"
-             '<figure class="demo"><video controls playsinline preload="none" width="720" height="1280" poster="../files/burn-in-demo.jpg">'
-             '<source src="../files/burn-in-demo.mp4" type="video/mp4"></video>'
-             "<figcaption>Burn-in demo: the actuators playing the song on the bench. Sound on.</figcaption></figure>"),
-         ]),
     dict(slug="pcb-library", chapter="virtus", code="4.18", title="PCB parts library",
          lede="Two things that make every new board faster: parts that are easy to find on the bench, and a quick importer that gets new ones into KiCad.",
          card="Parts that are easy to find on the bench, and a quick importer that gets new ones into KiCad.",
