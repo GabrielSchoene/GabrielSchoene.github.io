@@ -154,8 +154,10 @@ def board_gestalt():
 def step(s, where):
     """One stage of a project: what it was, its render, and pictures of it."""
     def figure(shot, cls, caption=True):
-        code, d = shot
+        code, d, *bare = shot  # a third value of False: no caption under it
         img = pic(code, d, where, "../", cls)
+        if bare:
+            return f"<figure>{full_size(img, code)}</figure>"
         if caption:
             return f'<figure>{full_size(img, code)}<figcaption>{d}</figcaption></figure>'
         return f"<figure>{img}</figure>"
@@ -179,10 +181,16 @@ def step(s, where):
     shots_ = "".join(figure(p, "natural") for p in photos)
     if shots_:
         h = f' style="--h: {s["h"]}px"' if "h" in s else ""
-        shots_ = f'<div class="shots"{h}>{shots_}</div>'
+        shots_ = f'<div class="shots{" grid" if s.get("grid") else ""}"{h}>{shots_}</div>'
         if s.get("side"):
             kind = "split"
-    return f'<div class="step {kind}" id="{s["id"]}">{say}{art}{pair}{cabs}{shots_}</div>'
+    clip = ""
+    if "video" in s:  # a short silent loop from files/
+        name, d = s["video"]
+        clip = (f'<figure class="clip"><video autoplay muted loop playsinline controls preload="metadata" width="720" height="1280" '
+                f'poster="../{stamp(f"files/{name}.jpg")}"><source src="../{stamp(f"files/{name}.mp4")}" type="video/mp4"></video>'
+                f'<figcaption>{d}</figcaption></figure>')
+    return f'<div class="step {kind}" id="{s["id"]}">{say}{art}{pair}{cabs}{clip}{shots_}</div>'
 
 
 def drawers(cols, where):
@@ -509,11 +517,6 @@ def spring(where):
 
 def mount(where):
     """Barbie scooter: a cut through the printed motor mount. It had walls around the hole but infill everywhere else; it needed to be solid."""
-    def label(y, lines, tip, cls=""):
-        """Words on the right and an arrow whose tip stops at the part."""
-        words = "".join(f'<text class="{cls}" x="300" y="{y + 5 + (i - (len(lines) - 1) / 2) * 17:g}">{w}</text>' for i, w in enumerate(lines))
-        return words + f'<path class="lead {cls}" d="M296,{y}H{tip + 8}"/><path class="tip {cls}" d="M{tip},{y}l10,-5v10z"/>'
-
     # commas in the paths: page() would take "49 V" for volts
     hole = '<path class="hole" d="M109,49V138H161V49"/><path class="screw" d="M128,138V266H142V138H155V120H115V138Z"/>'
     motor = '<rect class="motor" x="10" y="230" width="250" height="52"/><text class="strong" x="24" y="262">Motor</text>'
@@ -521,13 +524,10 @@ def mount(where):
            '<rect class="body" x="10" y="50" width="250" height="180"/><rect x="10" y="50" width="250" height="180" fill="url(#infill)"/>'
            '<rect class="solid" x="10" y="50" width="250" height="22"/><rect class="solid" x="10" y="208" width="250" height="22"/>'
            '<path class="solid" d="M89,72V162H181V72H161V138H109V72Z"/>' + motor + hole
-           + label(61, ["Solid top layers"], 262) + label(95, ["Walls"], 184)
-           + label(136, ["Cracked here"], 181, "bad") + '<text class="boom" x="163" y="147" text-anchor="middle">💥</text>'
-           + label(186, ["Infill, mostly air"], 262))
-    needed = ('<rect class="solid" x="10" y="50" width="250" height="180"/>' + motor + hole
-              + label(136, ["Solid plastic,", "all the way", "through"], 262, "good"))
-    figs = "".join(f'<figure><figcaption>{title}</figcaption><svg viewBox="0 42 420 246" role="img" aria-label="{alt}">{svg}</svg></figure>' for title, alt, svg in (
-        ("What I did", "The screw head sits in a deep walled hole with infill all around it. The crack started at the screw head", was),
+           + '<text class="boom" x="163" y="147" text-anchor="middle">💥</text>')
+    needed = '<rect class="solid" x="10" y="50" width="250" height="180"/>' + motor + hole
+    figs = "".join(f'<figure><figcaption>{title}</figcaption><svg viewBox="0 42 270 246" role="img" aria-label="{alt}">{svg}</svg></figure>' for title, alt, svg in (
+        ("What I did", "A screw head in a deep walled hole with infill all around it, cracked at the screw head", was),
         ("What it needed", "The same block printed as solid plastic", needed)))
     return (f'<div class="step plain mount" id="whoops"><div class="say"><h3>Whoops</h3><p>{C.MOUNT_WHOOPS}</p></div>'
             f'<div class="compare">{figs}</div><p class="note">A cut through the block, not to scale.</p></div>')
@@ -604,7 +604,7 @@ def project_pages():
 <div class="wrap">{f'<dl class="facts">{facts}</dl>' if facts else ""}
 <div class="story">{"".join(secs)}{f'<div class="{"shots" if p.get("captions") else "gallery"}">{rest}</div>' if rest else ""}</div></div>
 </article>
-<div class="next"><div class="wrap"><a href="../index.html#{ch}">Back to {c["title"]}</a>{nxt}</div></div>""", f"project {ch}")
+<div class="next"><div class="wrap"><a href="../index.html#{ch}">Back to {c["title"]}</a>{nxt}</div></div>""", f"project {ch}" + (" centered" if p.get("centered") else ""))
 
 
 # ------------------------------------------------------------------ opening page

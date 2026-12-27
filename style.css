@@ -283,6 +283,27 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 .sheet td { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .sheet tr:last-child > * { border-bottom: 0; }
 .sheet .note { padding: 10px 22px 14px; color: var(--quiet); font-size: 14px; }
+/* a page set down the middle: headings, words and pictures centered */
+.centered.project .band .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 28px; }
+.centered .band .intro { margin-inline: auto; }
+.centered .covers { width: min(100%, 940px); }
+.centered .story .group > header, .centered .step .say { text-align: center; }
+.centered .story .step { justify-items: center; }
+.centered .step .say { margin-inline: auto; }
+.centered .step .say ul { width: fit-content; max-width: 68ch; margin-inline: auto; text-align: left; }
+.centered .step > .shots { justify-self: stretch; justify-content: center; }
+.centered .step figcaption { text-align: center; }
+.centered .step .compare { width: 100%; max-width: 660px; }
+.centered .step > .sheet, .centered .step.full > a { justify-self: stretch; }
+.centered .mount .note { text-align: center; }
+.centered .sheet > header { flex-direction: column; align-items: center; gap: 2px; }
+.centered .sheet .note { text-align: center; }
+.story .step > .shots.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-self: center; width: min(100%, 920px); }
+.shots.grid .pic { width: 100%; }
+@media (max-width: 600px) { .story .step > .shots.grid { grid-template-columns: minmax(0, 1fr); } }
+.clip { width: min(100%, 340px); }
+.clip video { display: block; width: 100%; height: auto; border-radius: 6px; }
+.clip figcaption { margin-top: 8px; }
 /* ---------- ESF page */
 .project .band.slim .wrap { display: block; padding-block: 20px 24px; }
 .slim .back { margin-bottom: 8px; }

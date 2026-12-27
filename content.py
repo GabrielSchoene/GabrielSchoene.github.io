@@ -453,68 +453,72 @@ PROJECTS = [
 
     # ---- PEV
     dict(slug="barbie-scooter", chapter="pev", code="5.1", title="Barbie scooter",
-         lede="My hotrodded toy.",
-         facts=[], pics=[],
+         lede="Who knew 20 hp in a kids’ toy could be so much fun?",
+         facts=[], pics=[], centered=True,
          covers=[("5.1t", "V1 leaning hard into a corner at night, its rider in a helmet and pads"),
                  ("5.1a", "V2, the pink scooter, with its battery strapped in the footwell")],
          sections=[
              ("@group", dict(id="v1", title="V1: the purple one", steps=[
                  dict(id="v1-battery", level=3, title="Powered by a Chevy Volt",
-                      text="<p>The battery was a mix of Chevy Volt cells pulled from three different packs, with a battery management system on top "
-                           "and duct tape around all of it. A series pack is only as good as its worst cell, and my worst one had about "
-                           "a third of its rated capacity left. I limited the pack to 100 A to go easy on it.</p>",
-                      photos=[("5.1k", "V1, all strapped together"),
-                              ("5.1m", "The Volt cells"),
-                              ("5.1n", "After the duct tape"),
-                              ("5.1o", "In the scooter, next to the motor")], h=280),
-                 dict(id="mount-one", level=3, title="Motor mount one: a 2x4",
-                      text="<p>The first mount was a block of 2x4 with a plate on top that I drilled holes in. "
-                           "It was a bit crooked, but it worked fine. The chain did slip some, so I had to limit the torque.</p>",
-                      photos=[("5.1l", "The teal plate, on its block of 2x4")], side=True, h=300),
-                 dict(id="mount-two", level=3, title="Motor mount two: a 3D print",
-                      text="<p>Next I retired the lumber and printed one. It looked a lot more professional, "
-                           "right up until it split in two and bent one of the bolts.</p>",
-                      photos=[("5.1d", "The crack, with the motor still on it"),
+                      text="<p>V1 Barbie scooter was jank. I had some old Chevy Volt cells that I duct taped and strapped into a pack. "
+                           "The motor mount was a block of wood and a steel plate I had found. Despite its jank, it could push 6 kW (8 hp), "
+                           "which was disproportionately more fun than my friend’s 2.5 kW (3.3 hp) build.</p>",
+                      photos=[("5.1k", "V1 with its battery strapped in", False),
+                              ("5.1m", "Busbar connections. Voltage taps mounted with springs, replacement cell tabs clamped with a threaded plate. "
+                                       "Yes, it’s jank. This pack is long retired."),
+                              ("5.1n", "The BMS installed"),
+                              ("5.1o", "Early powertrain close-up")], grid=True),
+                 dict(id="mount-one", level=3, title="The 2x4 mount",
+                      text="<p>A plate with holes I drilled, on a block of 2x4. It was a bit crooked, but it worked fine.</p>",
+                      photos=[("5.1l", "The teal plate, on its block of 2x4")], h=300),
+                 dict(id="mount-two", level=3, title="The limiting factor: chain slippage",
+                      text="<p>On the old mount, the motor couldn’t put out full torque without the chain slipping. The motor wasn’t quite "
+                           "parallel to the hub, and the chain got loose as it stretched. It was time to retire the 2x4.</p>"
+                           "<p>After some back-of-the-envelope math, I figured printing a plate was viable with some reasonable margin. "
+                           "A 3D print also has better precision than my hand-drilled holes. Lastly, I could make a shim spacer to tilt "
+                           "the motor as a chain tensioner (shim not shown).</p>"
+                           "<p>The only problem: my math assumed 100% infill, but I tried to get away with less.</p>",
+                      photos=[("5.1g", "A printed mount on the motor"),
+                              ("5.1d", "The crack, with the motor still on it"),
                               ("5.1e", "The two halves, torn through the infill"),
-                              ("5.1f", "One of the bolts")], h=380),
+                              ("5.1f", "One of the bolts")], h=250),
                  "@mount",
-                 dict(id="mount-three", level=3, title="Motor mount three: another 3D print",
-                      text="<p>Mount three is printed too, and it’s the one on V2.</p>",
-                      photos=[("5.1g", "Mount three, bolted to the motor")], side=True, h=400),
-                 dict(id="crash", level=3, title="The crash",
-                      text="<p>V1 got a headlight and a very nice plaid wrap for its battery. Then it got crashed. "
-                           "Body panels came off and wiring behind the front wheel came loose.</p>",
-                      photos=[("5.1p", "Looking sharp in plaid"),
-                              ("5.1q", "After the crash"),
-                              ("5.1r", "Behind the front wheel")], h=330),
                  dict(id="v1-specs", title="Barbie V1", sheet=[
-                     ("Power", [
-                         ("Battery output", "5.9 kW at 100 A"),
-                         ("Motor rating", "11 kW burst, 19 kW peak"),
-                         ("Limited by", "Battery"),
+                     ("Performance", [
+                         ("Top speed", "40 mph"),
+                         ("Peak power", "6 kW (8 hp)"),
+                         ("Limited by", "Battery and chain slip"),
                      ]),
                      ("Battery", [
-                         ("Cells", "Mixed Chevy Volt"),
-                         ("Configuration", "16s"),
-                         ("Voltage", "59 V nominal"),
-                         ("Rated", "45 Ah, 2.7 kWh"),
-                         ("Weakest cell", "~15 Ah, so ~0.9 kWh"),
-                         ("Current limit", "100 A"),
+                         ("Cells", "15 Ah prismatic, Chevy Volt"),
+                         ("Configuration", "16s3p"),
+                         ("Voltage", "59 V nominal, 67 V full"),
+                         ("Capacity", "45 Ah rated, ~15 Ah real"),
+                         ("Energy", "2.7 kWh rated, ~0.9 kWh real"),
+                         ("Max current", "100 A (my limit)"),
                      ]),
                      ("Drivetrain", [
                          ("Motor", "Electro &amp; Co. The One"),
-                         ("Motor speed", "6,800 rpm at 76 V, no load"),
+                         ("Motor rating", "11 kW burst, 19 kW peak"),
                          ("Controller", "Kelly KLS6022H"),
-                         ("Controller rating", "88 A, 220 A for 30 s"),
-                         ("Motor mount", "2x4 and a drilled plate"),
+                         ("Continuous", "88 A"),
+                         ("Peak", "220 A for 30 s"),
+                         ("Motor mount", "2x4, then 3D printed"),
                      ]),
-                 ], note="Motor and controller figures are the makers’ ratings. Battery output is current times nominal voltage."),
+                 ], note="Motor and controller ratings are the makers’."),
+                 dict(id="crash", level=3, title="The end of chapter 1",
+                      text="<p>After the essentials, Barbie got a new headlight and a plaid wrap for the battery. "
+                           "Barbie scooter was a hit. And then it hit a ditch.</p>",
+                      video=("barbie-motion", "V1 in motion"),
+                      photos=[("5.1p", "Looking sharp in plaid"),
+                              ("5.1q", "After the crash"),
+                              ("5.1r", "Hey, that’s not supposed to be bent!")], h=330),
              ])),
-             ("@group", dict(id="v2", title="V2: the pink one", steps=[
+             ("@group", dict(id="v2", title="Barbie V2 “Barbinator”", steps=[
                  dict(id="transplant", level=3, title="The transplant",
                       text="<p>V1 came apart on the garage floor, and a pink Razor took its place. "
                            "The Chevy battery had discharged to 1 V per cell and was deemed totaled.</p>",
-                      photos=[("5.1s", "V1’s bare frame in front, V2 behind it")], side=True, h=440),
+                      photos=[("5.1s", "V1’s bare frame in front, V2 behind it")], h=480),
                  dict(id="battery", level=3, title="A new battery in a weekend",
                       text=["Loaded 160 Molicel P42A cells into 3D-printed holders. All the same cell this time.",
                             "Joined them with spot-welded copper busbars, using a kWeld.",
@@ -524,29 +528,47 @@ PROJECTS = [
                               ("5.1c", "The pack opened out"),
                               ("5.1h", "Folded together"),
                               ("5.1i", "In its box")], h=300),
+                 dict(id="current", level=3, title="How much current can it take?",
+                      text=["<b>Cell limit:</b> 45 A per cell, so 360 A for 8 in parallel, on paper.",
+                            "<b>Copper per cell:</b> 0.1 mm × 21 mm is 2.1 mm², about 14 AWG. A wire table rates that at 32 A in chassis wiring, "
+                            "and it likely does better with the cell as a big heat sink.",
+                            "<b>Busbar:</b> likely the limit. The copper is doubled to 4.2 mm², about 11 AWG (47 A in the same table), "
+                            "but the center joint has to carry 8 cells’ worth.",
+                            "<b>Not so bad:</b> the current builds up one cell at a time, so the strip on either side tops out at 4 cells "
+                            "and averages 2.5. A flat strip also has about 6 times the surface of a round 11 AWG wire, and it can sink heat "
+                            "into the neighboring copper and cells.",
+                            "<b>In practice:</b> the motor is limited to 250 battery amps (E&amp;C’s rating), about 31 A per cell. That is a peak. "
+                            "The joint is still five times over the table figure there, so it’s for bursts, not cruising. The pack probably isn’t "
+                            "good for the full 8 × 45 A, but we don’t need all that."],
+                      photos=[("5.1v", "Copper tinted by current density. The numbers are how many cells’ worth of current flow at that spot.")], h=540),
+                 dict(id="burnouts", level=3, title="Meet the Barbinator",
+                      text="<p>It’s insanely powerful, and does rolling burnouts on anything that isn’t smooth, hot asphalt. "
+                           "I’ve tested it to 45 mph. Field weakening and the higher pack voltage should allow 50+ mph in theory, "
+                           "but I did not have the courage to push it there.</p>"),
                  dict(id="sweet-pea", full=("5.1j", "V2 in the back of a car, next to an electric unicycle and a second battery")),
-                 dict(id="v2-specs", title="Barbie V2", sheet=[
-                     ("Power", [
-                         ("Battery output", "26 kW at 360 A"),
-                         ("Motor rating", "11 kW burst, 19 kW peak"),
+                 dict(id="v2-specs", title="Barbie V2 “Barbinator”", sheet=[
+                     ("Performance", [
+                         ("Top speed", "45 mph (50+ possible)"),
+                         ("Peak power", "15 kW (20 hp)"),
                          ("Limited by", "Motor"),
                      ]),
                      ("Battery", [
-                         ("Cells", "160 Molicel INR21700-P42A"),
+                         ("Cells", "160 Molicel P42A"),
                          ("Configuration", "20s8p"),
                          ("Voltage", "72 V nominal, 84 V full"),
                          ("Capacity", "33.6 Ah"),
                          ("Energy", "2.4 kWh"),
-                         ("Current rating", "360 A, at 45 A per cell"),
+                         ("Max current", "250 A (motor limit)"),
                      ]),
                      ("Drivetrain", [
                          ("Motor", "Electro &amp; Co. The One"),
-                         ("Motor speed", "6,800 rpm at 76 V, no load"),
+                         ("Motor rating", "11 kW burst, 19 kW peak"),
                          ("Controller", "Flipsky 75450 (VESC)"),
-                         ("Controller rating", "350 A at 75 V"),
+                         ("Continuous", "350 A at 75 V"),
+                         ("Peak", "1200 A"),
                          ("Motor mount", "3D printed"),
                      ]),
-                 ], note="Motor, controller and cell figures are the makers’ ratings. Battery output is current times nominal voltage."),
+                 ], note="Motor, controller and cell ratings are the makers’."),
              ])),
          ]),
 
