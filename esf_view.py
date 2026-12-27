@@ -230,7 +230,7 @@ header div { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baselin
 header h1 { margin: 0; font-size: 18px; }
 header a { color: #fff; }
 nav { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; }
-nav a { white-space: nowrap; text-decoration: none; border: 1px solid #ffffff66; border-radius: 4px; padding: 4px 10px; }
+nav a { white-space: nowrap; text-decoration: none; border: 1px solid #ffffff66; border-radius: 6px; padding: 4px 10px; }
 nav a:hover { background: #fff; color: #1f4e85; }
 section { padding: 16px; }
 h2 { margin: 0 0 8px; font: 700 20px/1.3 Manrope, "Helvetica Neue", Arial, sans-serif; color: #1f4e85; }
@@ -247,7 +247,7 @@ td div.spill span { position: relative; z-index: 1; }
 .shot:target { outline: 5px solid #fcc63f; outline-offset: 3px; }
 .note { position: absolute; z-index: 2; font-size: 12px; background: #fff; }
 header span { display: flex; gap: 14px; align-items: center; }
-.theme { display: none; place-items: center; width: 30px; height: 30px; padding: 0; background: none; color: #fff; border: 1px solid #ffffff66; border-radius: 4px; cursor: pointer; }
+.theme { display: none; place-items: center; width: 30px; height: 30px; padding: 0; background: none; color: #fff; border: 1px solid #ffffff66; border-radius: 6px; cursor: pointer; }
 .js .theme { display: grid; }
 .theme svg { width: 16px; height: 16px; }
 .theme .sun { display: none; }
