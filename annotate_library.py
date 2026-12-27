@@ -3,18 +3,22 @@
 
     python3 annotate_library.py
 
-Sources: pics/VM/*drawer.heic, and Virtus/library (a build guide's drawer map and screenshots of the library app).
+Sources: pics/VM/*drawer.heic, and Virtus/library (a build guide's drawer map, screenshots of the library app and the
+3 November photo of the small cabinet, which is the one that matches the map).
 """
 import numpy as np
-from PIL import Image, ImageDraw
-from annotate_hvb import S, arrow, font, layer, merge, save, stroke
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
+from annotate_hvb import S, layer, merge, save
 from import_photos import SRC, load
 
 LIB = SRC / "Virtus/library"
 W, H = 2000, 1575  # both cabinets are 20 x 15.75 in
 BLACK = dict(src="pics/VM/8x8 drawer.heic", corners=[(297, 208), (1888, 206), (1783, 1390), (362, 1362)])
 RED = dict(src="pics/VM/4x6 drawer.heic", corners=[(60, 6), (1954, 3), (1924, 1482), (62, 1474)])
-PAPER, INK, PICK = (252, 251, 246), (23, 55, 69), (255, 205, 50, 255)
+PICK = (255, 205, 50, 255)
+# the 3 November photo, fitted onto the straightened older one (drawer labels as reference points)
+NEWER = [0.9729469, -0.13958046, 149.22583, 0.04967219, 0.77411863, -127.29923, 6.3906393e-05, -0.00015652094]
+ROW_2 = 242  # its top row is out of frame, so above this line comes from the older photo (nothing there had moved)
 
 
 def square_up(src, corners):
@@ -28,6 +32,23 @@ def square_up(src, corners):
     return im.transform((W, H), Image.PERSPECTIVE, np.linalg.solve(np.array(rows, float), np.array(rhs, float)), Image.BICUBIC)
 
 
+def small_cabinet():
+    old = square_up(**BLACK)
+    new = ImageOps.exif_transpose(Image.open(LIB / "small cabinet 2026-11-03.jpg")).convert("RGB")
+    k = new.width / 2000
+    a, b, c, d, e, f, g, h = NEWER
+    coeffs = [a * k, b * k, c * k, d * k, e * k, f * k, g, h]
+    warp = lambda im: im.transform((W, H), Image.PERSPECTIVE, coeffs, Image.BICUBIC)
+    new, inside = warp(new), warp(Image.new("L", new.size, 255))
+    inside = inside.filter(ImageFilter.MinFilter(5))
+    ImageDraw.Draw(inside).rectangle((0, 0, W, ROW_2), fill=0)
+    inside = inside.filter(ImageFilter.GaussianBlur(3))
+    both = (slice(ROW_2, 600), slice(100, 1900))  # match the older photo's color to the newer one
+    gain = np.median(np.asarray(new)[both], (0, 1)) / np.median(np.asarray(old)[both], (0, 1))
+    old = Image.fromarray((np.asarray(old) * gain).clip(0, 255).astype("uint8"))
+    return Image.composite(new, old, inside)
+
+
 def cabinets(red, black):
     """Both cabinets side by side, large drawers on the left like the map."""
     im = Image.new("RGB", (2400, 940))
@@ -36,40 +57,40 @@ def cabinets(red, black):
     save(im, "4.18a")
 
 
-def sheet():
-    return Image.open(LIB / "guide fuse 1 drawer map (sharp).png").convert("RGB")
+def card(red):
+    """The large-drawer cabinet alone, on a clear 16:10 card so none of it is cropped."""
+    im = Image.new("RGBA", (1600, 1000), (0, 0, 0, 0))
+    cab = red.crop((8, 6, W - 8, H - 12))
+    cab = cab.resize((round(cab.width * 1000 / cab.height), 1000), Image.LANCZOS).convert("RGBA")
+    im.paste(cab, ((1600 - cab.width) // 2, 0))
+    save(im, "4.18f", "webp")
 
 
-def drawer_map():
-    im = sheet()
-    save(im.resize((2200, round(im.height * 2200 / im.width)), Image.LANCZOS), "4.18d")
+def picked(cab, drawers):
+    """Yellow outlines around the drawers that are yellow on the map."""
+    cab = cab.convert("RGBA")
+    over, d = layer(cab.size)
+    for box in drawers:
+        d.rounded_rectangle([v * S for v in box], 14 * S, outline=PICK, width=11 * S)
+    merge(cab, over)
+    return cab.convert("RGB")
 
 
-def matched(red):
-    """The large drawers on the map beside the cabinet itself, with the drawers to pick from marked on both."""
-    top, pad, gap, tall = 190, 40, 110, 1040
-    im = sheet()
+def in_the_cabinets(red, black):
+    large = picked(red, [(526, 64, 991, 301), (998, 66, 1470, 302)])
+    save(large.crop((8, 6, W - 8, H - 12)).resize((1400, 1099), Image.LANCZOS), "4.18h")
+    small = picked(black, [(52, 254, 288, 408), (1236, 1150, 1470, 1312), (1470, 1332, 1704, 1496)])
+    save(small.crop((8, 6, 1000, H - 12)), "4.18i")
+    save(small.crop((1000, 6, W - 8, H - 12)), "4.18j")
+
+
+def on_the_map():
+    """The same three pieces cut from the guide's drawer map."""
+    im = Image.open(LIB / "guide fuse 1 drawer map (sharp).png").convert("RGB")
     k = im.width / 2059  # the numbers below were read off a 2059 px wide copy
-    part = im.crop([round(v * k) for v in (68, 200, 649, 1054)])
-    m = tall / 854
-    part = part.resize((round(581 * m), tall), Image.LANCZOS)
-    p = tall / H
-    photo = red.resize((round(W * p), tall), Image.LANCZOS)
-    x = pad + part.width + gap
-    out = Image.new("RGBA", (x + photo.width + pad, top + tall + pad), PAPER + (255,))
-    out.paste(part, (pad, top))
-    out.paste(photo, (x, top))
-    over, d = layer(out.size)
-    for x0, y0, x1, y1 in ((526, 64, 991, 301), (998, 66, 1470, 302)):  # DT13-2P, then the clamp
-        box = [v * S for v in (x + x0 * p, top + y0 * p, x + x1 * p, top + y1 * p)]
-        d.rounded_rectangle(box, 12 * S, outline=PICK, width=9 * S)
-    d.text((pad * S, 28 * S), "On the map", font=font(40), fill=INK)
-    d.text((x * S, 28 * S), "In the cabinet", font=font(40), fill=INK)
-    a, b, y = pad + (287 - 68) * m, x + 758 * p, 128  # the middle of the DT13-2P drawer on each side
-    arrow(d, (b, y), (b, top + 60 * p), head=(34, 17))
-    stroke(d, [(a, top + 2), (a, y), (b, y), (b, y + 30)], halo=0)
-    merge(out, over)
-    save(out, "4.18c")
+    for code, box in (("4.18c", (68, 200, 649, 1054)), ("4.18d", (688.5, 200, 1338.5, 1488)),
+                      ("4.18g", (1338.5, 200, 1988.5, 1488))):
+        save(im.crop([round(v * k) for v in box]), code)
 
 
 def importer():
@@ -87,9 +108,10 @@ def catalog():
 
 
 if __name__ == "__main__":
-    red, black = square_up(**RED), square_up(**BLACK)
+    red, black = square_up(**RED), small_cabinet()
     cabinets(red, black)
-    matched(red)
-    drawer_map()
+    card(red)
+    in_the_cabinets(red, black)
+    on_the_map()
     importer()
     catalog()

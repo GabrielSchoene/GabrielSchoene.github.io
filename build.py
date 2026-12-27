@@ -170,6 +170,7 @@ def step(s, where):
     when = f'<p class="when">{s["when"]}</p>' if "when" in s else ""
     callout = f'<p class="callout"><b>{s["callout"][0]}</b> {s["callout"][1]}</p>' if "callout" in s else ""
     level = s.get("level", 2)
+    cabs = drawers(s["drawers"], where) if "drawers" in s else ""
     say = f'<div class="say">{when}<h{level}>{s["title"]}</h{level}>{body_html(s["text"])}{spec}{callout}</div>'
     art, kind = "", "plain"
     if renders:
@@ -181,7 +182,22 @@ def step(s, where):
         shots_ = f'<div class="shots"{h}>{shots_}</div>'
         if s.get("side"):
             kind = "split"
-    return f'<div class="step {kind}" id="{s["id"]}">{say}{art}{pair}{shots_}</div>'
+    return f'<div class="step {kind}" id="{s["id"]}">{say}{art}{pair}{cabs}{shots_}</div>'
+
+
+def drawers(cols, where):
+    """A drawer map with the real cabinets under it, one column per cabinet. A wide cabinet comes in two halves,
+    side by side on a computer and one after the other on a phone."""
+    def figure(shot):
+        code, d = shot
+        return f'<figure>{full_size(pic(code, d, where, "../", "natural"), code)}</figure>'
+
+    out = ""
+    for kind, title, pairs in cols:
+        names = ["Left half", "Right half"] if len(pairs) > 1 else [""]
+        halves = "".join(f'<div class="pair">{f"<h4>{n}</h4>" if n else ""}{figure(m)}{figure(c)}</div>' for n, (m, c) in zip(names, pairs))
+        out += f'<div class="{kind}"><h3>{title}</h3><div class="halves">{halves}</div></div>'
+    return f'<div class="drawers">{out}</div>'
 
 
 def group(s, where):
@@ -579,7 +595,8 @@ def tile(slug, wide=False):
     text = f'<h4>{p["title"]}</h4><p>{p.get("card", p["lede"])}</p>'
     if wide:
         text += '<dl class="brief">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["facts"]) + "</dl>"
-    return f'<a class="tile{" wide" if wide else ""}" href="projects/{slug}.html">{first_pic(p, cls=p.get("tile_class", ""))}{"<div>" + text + "</div>" if wide else text}</a>'
+    shot = pic(*p["card_cover"], f"projects/{slug}.html") if "card_cover" in p else first_pic(p, cls=p.get("tile_class", ""))
+    return f'<a class="tile{" wide" if wide else ""}" href="projects/{slug}.html">{shot}{"<div>" + text + "</div>" if wide else text}</a>'
 
 
 def tiles(slugs, cls=""):
