@@ -114,7 +114,7 @@ def page(path, title, desc, main, cls=""):
 {main}
 </main>
 <footer class="foot"><div class="wrap">
-<div><h2>{C.NAME}</h2><p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p><p>{C.EDUCATION}</p></div>
+<div><h2>{C.NAME}</h2><p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p><p class="more"><a href="{C.LINKEDIN}">LinkedIn</a><a href="{up}resume.html">Résumé</a></p><p>{C.EDUCATION}</p></div>
 <dl>{tools}</dl>
 </div></footer>
 <script src="{up}{stamp("site.js")}" defer></script>
@@ -142,8 +142,8 @@ def board_gestalt():
             if not title:
                 card = f'<a href="projects/{slug}.html{"#" + spot if spot else ""}">{card}</a>'
             cards += f'<li>{card}</li>' if not title else f'<li><div class="card">{card}</div></li>'
-        if not title:  # the empty heading keeps these cards level with the rows in the panels
-            panels += f'<div class="loose"><div class="spacer" aria-hidden="true"><h4>&nbsp;</h4><p></p></div><ul>{cards}</ul></div>'
+        if not title:  # each of these is its own project, so CSS gives each its own panel
+            panels += f'<div class="loose"><ul>{cards}</ul></div>'
             continue
         assert len(pages_) == 1, f"{title}: a panel is one link, so its boards must share a page"
         panels += (f'<div class="lump{" main" if i == 0 else ""}"><h4><a href="projects/{pages_.pop()}.html">{title}</a></h4>'
@@ -256,6 +256,7 @@ def evo_table(where):
         else:
             cells = "".join(f'<td role="cell" data-gen="{gen}">{body_html(v)}</td>' if v else '<td role="cell" class="none"></td>'
                             for (gen, *_), v in zip(C.EVO_GENS, rest[0]))
+            kind = "prose short" if kind == "short" else kind
         rows += f'<tr role="row" class="{kind}"><th role="rowheader" scope="row">{title}</th>{cells}</tr>'
     return (f'<div class="evo"><h2>What changed</h2><table role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td>{head}</tr></thead><tbody role="rowgroup">{rows}</tbody></table></div>')
 
@@ -476,7 +477,7 @@ def tc_blocks(where):
     return ('<div class="blocks"><h2>How it works</h2><div class="flow">'
             f'<div class="source">{box("Power supply", "18 to 32 V")}{wire("")}{board("charger", "Charger board", "One DC-DC converter: capable of CC/CV charging at 2 A")}</div>'
             f'<div class="branches">{branch(1)}{branch(2, "more")}</div></div>'
-            '<p class="note">The dashed branch shows the stacking: each extra battery adds a balance board and adapter pair in parallel, not another DC-DC converter. Batteries in parallel share the charger\'s 2 A.</p></div>')
+            '<p class="note">Each extra battery adds a balance board and adapter pair in parallel, not another DC-DC converter. Batteries in parallel share the charger\'s 2 A.</p></div>')
 
 
 def spring(where):
@@ -614,8 +615,10 @@ def home():
         f'<a class="card {k}" href="#{k}"><div class="shot">{pic(*c["card_pic"], "index.html")}<p class="sum">{c["hover"]}</p></div>'
         f'<div class="name"><h2>{c["card_title"]}</h2><p>{c["card_sub"]}<br>{c["dates"]}</p></div></a>'
         for k, c in C.CHAPTERS.items())
+    date, pdf, _ = C.RESUMES[0]
+    links = f'<div class="links"><a href="files/{pdf}">Résumé ({date})</a><a href="{C.LINKEDIN}">LinkedIn</a></div>'
     opening = f"""<section class="open">
-<div class="hello wrap"><div><h1>{C.HELLO}</h1><p>{C.INTRO}</p></div>{pic(*C.PORTRAIT, "index.html", cls="portrait")}</div>
+<div class="hello wrap"><div><h1>{C.HELLO}</h1><p>{C.INTRO}</p>{links}</div>{pic(*C.PORTRAIT, "index.html", cls="portrait")}</div>
 <div class="tray"><div class="wrap cards">{cards}</div></div></section>"""
 
     fsae = chapter("fsae", block("Projects", tiles(["ampeater-evo", "safety-board", "high-voltage-board", "competition-debriefs", "custom-bms", "esf"]))
@@ -631,6 +634,16 @@ def home():
     pev = chapter("pev", block("Builds", tile("barbie-scooter", True)))
 
     page("index.html", f"{C.NAME} | Electrical engineer", C.TAGLINE, opening + fsae + field + virtus + pev, "home")
+
+
+def resume_page():
+    """Every version of the résumé, newest first. The files are not opened here, so one that is missing does not stop the build."""
+    cards = "".join(
+        f'<li><a href="files/{pdf}"><img src="photos/{shot_}" width="1000" height="1294" alt="First page of the {date} résumé">'
+        f'<div><h2>{date}</h2><p>{"Earlier version" if i else "Current"}</p></div></a></li>'
+        for i, (date, pdf, shot_) in enumerate(C.RESUMES))
+    page("resume.html", f"Résumé | {C.NAME}", f"{C.NAME}’s résumé, every version by date.", f"""<div class="band slim"><div class="wrap"><a class="back" href="index.html">Back to home</a><h1>Résumé</h1></div></div>
+<div class="wrap"><ul class="resumes">{cards}</ul></div>""", "project")
 
 
 def photo_list():
@@ -657,5 +670,6 @@ for old in (ROOT / "projects").glob("*.html"):
         old.unlink()
 project_pages()
 home()
+resume_page()
 photo_list()
 print(f"{len(ALL)} project pages, {len(shots)} photo placeholders")

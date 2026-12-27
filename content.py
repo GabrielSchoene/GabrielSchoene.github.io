@@ -15,6 +15,14 @@ HELLO = "Hi, I’m Gabe!"
 INTRO = ("I’m an electrical engineer who <a href=\"#virtus\">designs circuit boards</a>, builds the hardware around them "
          "and <a href=\"#field\">tests it</a> all the way to installation. Pick a project below.")
 
+LINKEDIN = "https://www.linkedin.com/in/gabriel-schoene/"
+# (date, PDF in files/, picture of its first page in photos/), newest first: the first one is "current"
+RESUMES = [
+    ("December 2026", "Gabriel-Schoene-Resume-2026-12.pdf", "resume-2026-12.webp"),
+    ("July 2026", "Gabriel-Schoene-Resume-2026-07.pdf", "resume-2026-07.webp"),
+    ("January 2025", "Gabriel-Schoene-Resume-2025-01.pdf", "resume-2025-01.webp"),
+]
+
 PORTRAIT = ("1a", "Gabe in a graduation gown on an electric unicycle in front of UCI’s inflatable anteater")
 
 # ------------------------------------------------------------------ chapters
@@ -23,7 +31,7 @@ CHAPTERS = {
         nav="Formula SAE",
         title="Anteater Electric Racing",
         card_title="Formula SAE",
-        card_sub="Anteater Electric Racing, UC Irvine",
+        card_sub="Chief Electrical Engineer",
         dates="2023 to 2026",
         card_pic=("1b", "Car 94 on the paddock with its driver seated and two team members behind"),
         hover=("I led the electrical team that took UC Irvine's first electric car to Formula SAE Michigan, "
@@ -39,7 +47,7 @@ CHAPTERS = {
         nav="Field AI",
         title="Field AI",
         card_title="Field AI",
-        card_sub="Robotics payload hardware",
+        card_sub="Hardware Engineering Intern",
         dates="2025 to 2026",
         card_pic=("1c", "Gabe sitting on the lawn with a humanoid and two quadruped robots"),
         hover=("I designed, tested and repaired the electronics that ride on Field AI's robots, and supported them on site. "
@@ -54,7 +62,7 @@ CHAPTERS = {
         nav="Virtus",
         title="Virtus Maritime",
         card_title="Virtus Maritime",
-        card_sub="Unmanned surface vessels",
+        card_sub="Electrical Engineer",
         dates="2026 to present",
         card_pic=("1d", "Unmanned surface vessel on open water"),
         hover=("I design and build the electronics for unmanned surface vessels, from circuit boards and sheet-metal "
@@ -67,17 +75,16 @@ CHAPTERS = {
     ),
     "pev": dict(
         nav="PEV",
-        title="Personal electric vehicles",
+        title="Personal Electric Vehicles",
         card_title="PEVs",
-        card_sub="Personal electric vehicles",
-        dates="Personal projects",
+        card_sub="Personal Electric Vehicles",
+        dates="Until I die",
         card_pic=("1e", "Pink electric scooter with its new battery pack mounted and charging"),
         hover=("Off the clock I build and ride small electric vehicles. "
                "That includes rebuilding a pink scooter around a battery pack I assembled from individual cells."),
         role="Personal projects",
         when="",
-        intro=("Off the clock I build and ride small electric vehicles, from a scooter rebuild to the electric "
-               "unicycle I rode to graduation photos."),
+        intro="Off the clock I build and ride small electric vehicles.",
         pic=("5a", "The pink scooter in the garage, behind the bare frame of the purple one it replaced"),
     ),
 }
@@ -110,6 +117,7 @@ EVO_GENS = [  # name, date, nickname
 #   ("photo", title, shape, [(code, description), "a centered note" or None, per generation])
 #   ("text",  title, [short value, per generation])
 #   ("prose", title, [sentences or a list of bullets, per generation])
+#   ("short", title, like prose but short enough to stay side by side on a phone)
 #   ("all",   title, text that applies to every generation)
 EVO_TABLE = [
     ("prose", "What I contributed", [
@@ -135,10 +143,10 @@ EVO_TABLE = [
     ("text", "Peak current", ["300 A", "1200 A", "1200 A"]),
     ("text", "Capacity", ["105 Ah", "48 Ah", "58.8 Ah"]),
     ("text", "Energy", ["~5 kWh",
-                        '3.7 kWh <span class="aside">(one of the packs was bad and caused premature undervoltage protection)</span>',
+                        '3.7 kWh <span class="aside">(one module was weak, limiting usable energy below rated capacity)</span>',
                         "5.05 kWh"]),
     ("text", "Battery weight", ["49 kg",
-                                '~50 kg <span class="aside">(pack weight alone, estimated from the Headway cells)</span>',
+                                '~50 kg <span class="aside">(estimate using cell mass)</span>',
                                 '45 kg <span class="aside">(pack weight alone)</span>']),
     ("text", "BMS", ["Integrated", "JK smart BMS", "Orion BMS 2"]),
     ("all", "Motors", 'Dual Motenergy ME1507 <span class="aside">(each 14.5 kW continuous, 44 kW peak, 134 Nm)</span>'),
@@ -153,7 +161,7 @@ EVO_TABLE = [
         "Gen 2 came before the next Shootout",
         ("2.4j", "The team with Evo at the SoCal Shootout"),
     ]),
-    ("prose", "Competition", [
+    ("short", "Competition", [
         "Dead last",
         "N/A",
         'Passed technical inspection at the SoCal Shootout. Finished second, the program\'s first podium. '
@@ -360,7 +368,8 @@ PROJECTS = [
          pics=["Evo on its second-generation electronics, driving at UCI before the Shootout"],
          sections=[("@table", None)]),
 
-    dict(slug="safety-board", chapter="fsae", code="2.1", title="Safety board",
+    dict(slug="safety-board", chapter="fsae", code="2.1", title="Safety Board",
+         card="After a chassis change meant my team's boards wouldn't fit, I had to repackage the entire LV system onto a single board.",
          lede="Three safety circuits (BSPD, latch and TSSI) and the car's power distribution on one board, consolidated in a single week over winter break.",
          natural=True,  # show the header photo uncropped
          facts=[("Board area", "67% smaller"), ("Components", "170"), ("Layers", "4"), ("Design time", "1 week")],
@@ -402,7 +411,8 @@ PROJECTS = [
                  ("@sb_latch", None),
              ]),
          ]),
-    dict(slug="high-voltage-board", chapter="fsae", code="2.2", title="High-voltage board",
+    dict(slug="high-voltage-board", chapter="fsae", code="2.2", title="High-Voltage Board",
+         card="I owned the consolidation and integration effort to clean up the vehicle's HV systems.",
          lede="I refreshed a teammate's precharge board into the one board inside the battery: precharge, ready-to-move, high-voltage fusing and CAN.",
          facts=[("Footprint", "56% smaller"), ("Voltage sense noise", "60 to 3 Vpp"), ("Sense SNR at 420 V", "17 to 43 dB"), ("Inline fuses", "7 down to 2"), ("Components", "150")],
          pics=["3D render of my refreshed high-voltage board"],
@@ -420,14 +430,14 @@ PROJECTS = [
              ("@hvb_mods", None),
              ("Result", "<p>Passed battery re-inspection at Michigan the next day, after a rework of its voltage dividers. SDC voltage sensing also helped find the fault that was stopping the car from starting: see <a href=\"competition-debriefs.html\">competition debriefs</a>.</p>"),
          ]),
-    dict(slug="competition-debriefs", chapter="fsae", code="2.3", title="Competition debriefs",
+    dict(slug="competition-debriefs", chapter="fsae", code="2.3", title="Competition Debriefs",
          lede="What went wrong at each competition and what fixed it.",
          facts=[("SoCal Shootout 2024", "2nd place"), ("FSAE Michigan 2026", "Battery and mechanical passed")],
          jump={"SoCal Shootout 2024": "socal", "FSAE Michigan 2026": "michigan"},  # header entry -> section it scrolls to
          pics=["The team working on the car at night during competition week"],
          sections=[("@slide", None), ("@michigan", None)]),
 
-    dict(slug="custom-bms", chapter="fsae", code="2.5", title="Custom battery management system",
+    dict(slug="custom-bms", chapter="fsae", code="2.5", title="Custom Battery Management System",
          lede="A distributed battery management system, designed by a team of four to replace the car's off-the-shelf unit.",
          facts=[],
          pics=["The senior design team with its poster and hardware on the table",
@@ -452,7 +462,7 @@ PROJECTS = [
          sections=[("@forms", None), ("@schematics", None)]),
 
     # ---- PEV
-    dict(slug="barbie-scooter", chapter="pev", code="5.1", title="Barbie scooter",
+    dict(slug="barbie-scooter", chapter="pev", code="5.1", title="Barbie Scooter",
          lede="Who knew 20 hp in a kids’ toy could be so much fun?",
          facts=[], pics=[], centered=True,
          covers=[("5.1t", "V1 leaning hard into a corner at night, its rider in a helmet and pads"),
@@ -588,7 +598,7 @@ PROJECTS = [
                                "All eight Ethernet traces are 37.0 mm, matched within 0.05 mm, on one layer with no vias."]),
              ("@shore_box", None),
          ]),
-    dict(slug="gps", chapter="field", code="3.2", title="GPS accuracy",
+    dict(slug="gps", chapter="field", code="3.2", title="GPS Accuracy",
          lede="Our payloads could not hold a usable position. I traced it to the USB cameras, then fixed it with fiber cables and shielding.",
          facts=[("Reported position uncertainty", "30+ m to under 1 m"), ("Payloads built", "4"), ("Build rate", "1 to 2 per week")],
          pics=["Me tuning a GPS payload on an outdoor test bench, with foil shielding over its front camera"],
@@ -616,13 +626,13 @@ PROJECTS = [
                  text="<p>I turned the prototype into a repeatable build, then made and tuned four payloads. All four consistently reported under 1 m.</p>",
                  photos=[("3.2e", "A finished GPS payload, with an antenna on its own metal ground plane at each end of the robot")], h=520)),
          ]),
-    dict(slug="lidar-noise", chapter="field", code="3.3", title="LiDAR noise",
+    dict(slug="lidar-noise", chapter="field", code="3.3", title="LiDAR Noise",
          lede="Software suspected power noise. This is how I tested that, and the factor I missed.",
-         card="Software suspected power noise. The causes were close obstructions, a dirty lens and walking vibration.",
+         card="An exercise in cross-team troubleshooting.",
          facts=[("Suspected", "Power bus noise"), ("Actual causes", "Walking vibration, close obstructions, dirty lens")],
          pics=["Drawing of a LiDAR scan of a room from above, with orange phantom points in four diagonal directions and thick, noisy walls"],
          sections=[("@lidar", None)]),  # the diagram, words included, is in lidar_path.py
-    dict(slug="humanoid-backpack", chapter="field", code="3.6", title="Humanoid backpack payload",
+    dict(slug="humanoid-backpack", chapter="field", code="3.6", title="Humanoid Backpack Payload",
          lede="A stakeholder needed our payload on a humanoid robot. I repackaged the electronics into a backpack and shipped it in under a week.",
          facts=[("Requirements to shipped", "Under 1 week"), ("Worked", "Independently")],
          pics=["A humanoid robot wearing the Field AI backpack, walking across a construction site"],
@@ -631,7 +641,7 @@ PROJECTS = [
                              "Gathered and repackaged the payload electronics into backpack form factor.",
                              "Packaged and shipped finished prototype to stakeholder."]),
          ]),
-    dict(slug="board-repair", chapter="field", code="3.5", title="Power board debugging and repair",
+    dict(slug="board-repair", chapter="field", code="3.5", title="Power Board Debugging and Repair",
          lede="Keeping payloads shipping by repairing power distribution boards (PDBs) when replacements were scarce.",
          facts=[("Boards recovered", "10+"), ("Value", "~$15K")],
          cover=("3.5d", "Fifteen power distribution boards laid out in rows"), pics=[], header_class="natural",
@@ -647,9 +657,9 @@ PROJECTS = [
          ]),
 
     # ---- Virtus: boards are 4.1 to 4.13, see BOARDS below
-    dict(slug="actuator-control-box", chapter="virtus", code="4.15", title="VIBE box",
+    dict(slug="actuator-control-box", chapter="virtus", code="4.15", title="VIBE Box",
          lede="VIBE, the Vessel Interface Box Enclosure, is one box that drives the vessel’s controls. I took it from CAD to installation, replacing a hand-spliced box that only ran the throttle.",
-         card="One box that drives the vessel’s controls, taken from CAD to installation.",
+         card="The system that controls the USV. I owned the project from CAD, assembly and validation to install.",
          facts=[("Sheet-metal pieces", "27"), ("Printed parts", "8"), ("Enclosure", "691 × 267 × 123 mm"), ("My part", "CAD to installation")],
          cover=("4.15i", "A finished box on the bench with the lid off, actuators and wiring visible"), pics=[],
          header_class="natural", tile_class="natural",
@@ -686,7 +696,7 @@ PROJECTS = [
                           ("4.6c", "After: the breakout board in the hatch controller, without its relays")])),
          ]),
 
-    dict(slug="flight-controller", chapter="virtus", code="4.7", title="Flight controller electronics",
+    dict(slug="flight-controller", chapter="virtus", code="4.7", title="Flight Controller Electronics",
          lede="Everything between the vessel and its flight controller. It started as one serial converter and ended as a single module.",
          facts=[("Board designs", "6"), ("Merged into the module", "4"), ("Designed", "September to November 2026")],
          cover=("4.7a", "3D render of the input module"), header_class="natural cut", pics=[],
@@ -753,7 +763,7 @@ PROJECTS = [
                  photos=[("4.7e", "Three input modules built and harnessed on the bench")])),
          ]),
 
-    dict(slug="trickle-charger", chapter="virtus", code="4.1", title="6S trickle charger",
+    dict(slug="trickle-charger", chapter="virtus", code="4.1", title="6S Trickle Charger",
          lede="A charger for the six-cell drone batteries: my own charger, balance and connector boards in place of wired-together modules.",
          facts=[("Input", "18 to 32 V"), ("Output", "25.2 V, 2 A"), ("Boards", "3")],
          cover=("4.1f", "3D render of the balance board stacked on the charger board"), header_class="natural cut", pics=[],
@@ -803,7 +813,7 @@ PROJECTS = [
                          ("4.2c", "The finished charger")])),
          ]),
 
-    dict(slug="fuse-boards", chapter="virtus", code="4.3", title="Fuse boards",
+    dict(slug="fuse-boards", chapter="virtus", code="4.3", title="Fuse Boards",
          lede="Fused power distribution in three sizes: my own board in my own enclosure, replacing a commercial fuse block.",
          facts=[("Ports", "4, 6 or 8"), ("Crimps per box", "32 → 4")],
          cover=("4.3a", "3D render of the eight-port board"), header_class="natural cut", pics=[],
@@ -827,7 +837,7 @@ PROJECTS = [
                  photos=[("4.3g", "The eight-port box, mounted flat"), ("4.3h", "Lid off: the board, its ports and the two power connectors")], h=290)),
          ]),
 
-    dict(slug="navigation-breakout", chapter="virtus", code="4.9", title="Navigation breakout",
+    dict(slug="navigation-breakout", chapter="virtus", code="4.9", title="Navigation Breakout",
          lede="A breakout board for the navigation system, replacing a harness that was spliced by hand.",
          facts=[("Versions", "2"), ("Wire terminals", "24 → 12"), ("Board", "79 × 52 → 72 × 52 mm")],
          cover=("4.9a", "3D render of version 2"), header_class="natural cut", pics=[],
@@ -853,7 +863,7 @@ PROJECTS = [
                          ("4.9e", "Version 2: the box, an assembled board and a bare one")], h=400)),
          ]),
 
-    dict(slug="pcb-library", chapter="virtus", code="4.18", title="PCB parts library",
+    dict(slug="pcb-library", chapter="virtus", code="4.18", title="PCB Parts Library",
          lede="Two things that make every new board faster: parts that are easy to find on the bench, and a quick importer that gets new ones into KiCad.",
          card="Parts that are easy to find on the bench, and a quick importer that gets new ones into KiCad.",
          facts=[],
@@ -893,28 +903,28 @@ PROJECTS = [
 # A panel is one project: hovering any of it highlights all of it and opens the project page.
 # The group with no heading is boards that stand alone, each opening its own page.
 BOARD_GROUPS = [
-    ("Flight controller", "In design order. The module at the end merged the four before it.", [
-        (12, "rs", "RS-232 converter v1", None),
-        (11, "rsiso", "RS-232 converter v2", None),
-        (10, "can", "CAN isolator", None),
-        (4, "power", "Power input", None),
+    ("Flight Controller", "In design order. The module at the end merged the four before it.", [
+        (12, "rs", "RS-232 Converter v1", None),
+        (11, "rsiso", "RS-232 Converter v2", None),
+        (10, "can", "CAN Isolator", None),
+        (4, "power", "Power Input", None),
         (8, "bulk", "Bulkheads", None),
-        (7, "fc", "Input module", None),
+        (7, "fc", "Input Module", None),
     ]),
-    ("Trickle charger", "Charger, balance board and battery adapter.", [
+    ("Trickle Charger", "An end-to-end system for keeping FPVs topped off.", [
         (1, "charger", "Charger", None),
-        (2, "bms", "Balance board", None),
-        (5, "adapter", "Magnetic adapter", None),
+        (2, "bms", "Balance Board", None),
+        (5, "adapter", "Magnetic Adapter", None),
     ]),
-    ("Fuse boards", "One channel design, three sizes.", [
+    ("Fuse Boards", "One channel design, three sizes.", [
         (3, "fuse4", "4 ports", "145 × 97 mm"),
         (3, "fuse6", "6 ports", "216 × 97 mm"),
         (3, "fuse8", "8 ports", "287 × 97 mm"),
     ]),
     (None, None, [
-        (6, "vibe", "Actuator breakout", None),
-        (9, "ins", "Navigation breakout", None),
-        (13, "tx", "Transmitter splitter", None),
+        (6, "vibe", "Actuator Breakout", None),
+        (9, "ins", "Navigation Breakout", None),
+        (13, "tx", "Transmitter Splitter", None),
     ]),
 ]
 
@@ -954,7 +964,7 @@ BOARDS = [
          layers=2, size=[(35.28, 20.8)], parts="13"),
     dict(n=12, title="RS-232 converter", purpose="Basic serial converter, my first board at Virtus",
          layers=2, size=[(31.16, 20.5)], parts="12"),
-    dict(n=13, slug="transmitter-splitter", title="Transmitter splitter", purpose="Splitter for a radio transmitter module",
+    dict(n=13, slug="transmitter-splitter", title="Transmitter Splitter", purpose="Splitter for a radio transmitter module",
          layers=2, size=[(50.2, 55.8)], parts="46",
          lede="A layout revision for a radio transmitter splitter. It was not deployed.",
          facts=[],
@@ -966,10 +976,10 @@ BOARDS = [
 ]
 
 # ------------------------------------------------------------------ footer
-EDUCATION = "B.S. Electrical Engineering, circuit design specialization<br>University of California, Irvine, 2026"
+EDUCATION = "B.S. Electrical Engineering, circuit design specialization<br>University of California, Irvine, 2026<br>U.S. Citizen"
 TOOLS = [
     ("Design", "KiCad, Altium Designer, SolidWorks, Fusion 360"),
-    ("Hardware", "Fine-pitch soldering and rework, oscilloscope, logic analyzer, crimping and harnessing, 3D printing"),
+    ("Hardware", "Fine-pitch soldering and rework, oscilloscope, logic analyzer, DMM, crimping and harnessing, DFM, PCBA (JLCPCB), 3D printing"),
     ("Languages", "English and Portuguese (fluent), German and Spanish (conversational)"),
 ]
 
