@@ -548,10 +548,10 @@ PROJECTS = [
     dict(slug="board-repair", chapter="field", code="3.5", title="Power board debugging and repair",
          lede="Keeping payloads shipping by repairing power distribution boards (PDBs) when replacements were scarce.",
          facts=[("Boards recovered", "10+"), ("Value", "~$15K")],
-         pics=["Power distribution board, top side"], header_class="natural",
+         cover=("3.5d", "Fifteen power distribution boards laid out in rows"), pics=[], header_class="natural",
          sections=[
              ("My scope", ["Debugged faulty boards down to the component, usually fixing them with the first part replaced.",
-                           "Reworked them by hand: microcontrollers, power supply parts and SMD connectors.",
+                           "Reworked them by hand: microcontrollers, power supply parts, MOSFETs and SMD connectors.",
                            "Reflashed the firmware after replacing a microcontroller.",
                            "I did not design this board, but I became one of the two people at the company who knew it best."]),
              ("@pdb_faults", None),
@@ -901,15 +901,16 @@ SB_BOARD = [  # code, label, description
 SB_LATCH_NOTE = "My slide on the first prototype: the IMD fault latch on a breadboard, the soldered version and the wiring diagram."
 
 # ---- PDB repair: the faults, organized under one circled photo (drawn by annotate_pdb.py)
-PDB_SHOT = ("3.5b", "The power distribution board with the microcontroller, power supply IC, Q7 ICs and SMD connectors circled")
-PDB_NOTE = "Circled: the parts I replaced or soldered. The orange connectors are not soldered yet in this photo."
+PDB_SHOT = ("3.5b", "The power distribution board with the microcontroller, power supply IC, MOSFETs and J16 and J17 connectors circled")
+PDB_NOTE = "Circled: the parts I replaced or soldered. J16 and J17 are empty in this photo."
 PDB_FAULTS = [
     ("Technicians pulling SMD connectors off",
-     "Soldered connectors back on. Where one had torn its pads off, I rebuilt it, wiring straight to the surviving traces."),
+     "Soldered the J16 and J17 connectors back on. Where a connector had torn its pads off, I wired it straight to the surviving traces."),
     ("Engineers shorting 12 V into microcontroller GPIO (2×)",
-     "Replaced multiple 64-pin microcontrollers and reflashed the firmware."),
+     "Replaced multiple 64-pin microcontrollers and reflashed the firmware. I knocked off some 0201 passives (0.6 × 0.3 mm) "
+     "doing it and replaced those too, so I have soldered parts as small as 0201."),
     ("Power supply driver replacements",
-     "Replaced the power supply IC (U1) and the two ICs at Q7."),
+     "Replaced the power supply IC (U1) and the MOSFETs."),
     ("Fan control overload",
      "A substitute fan stopped responding to speed commands because its control input drew more current than the microcontroller pin could supply. "
      "I proposed we drive the line from a spare 5 V output instead, which restored control and protected the microcontroller before units shipped."),
