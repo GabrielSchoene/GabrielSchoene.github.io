@@ -507,10 +507,10 @@ BY = {p["slug"]: p for p in ALL}
 
 def order(chapter):
     ps = [p for p in ALL if p["chapter"] == chapter]
-    if chapter == "virtus":  # same order as the chapter: the project cards, then the boards
-        lead = [p for p in ps if p["code"] in ("4.15", "4.16", "4.17")]
-        lead.sort(key=lambda p: p["code"])
-        return lead + [p for p in ps if p not in lead]
+    if chapter == "virtus":  # same order as the chapter: the boards, then the project cards
+        cards = [p for p in ps if p["code"] in ("4.15", "4.17", "4.18")]
+        cards.sort(key=lambda p: p["code"])
+        return [p for p in ps if p not in cards] + cards
     return ps
 
 
@@ -593,11 +593,10 @@ def home():
     field = chapter("field", block("Projects", tiles(["shore-power", "gps", "lidar-noise", "humanoid-backpack", "board-repair"]))
                     + block("Production and field support",f'<div class="split">{defs(C.FIELD_ALSO)}<figure class="me">{pic(*C.FIELD_ALSO_PIC, "index.html", cls="natural")}<figcaption>{C.FIELD_ALSO_PIC[1]}</figcaption></figure></div>'))
 
-    virtus = chapter("virtus", block("Projects", tiles(["actuator-control-box", "sheet-metal-enclosures", "burn-in-tool"]))
-                     + block("Circuit boards", board_gestalt(),
-                             "Fifteen KiCad layouts between September and November 2026, ~370 components in total. Select a project to open it.")
-                     + block("Assembly and validation",f'<div class="split">{defs(C.VIRTUS_MAKING)}{pic(*C.VIRTUS_MAKING_PIC, "index.html")}</div>')
-                     + block("Parts library and inventory", f'<div class="split"><p>{C.VIRTUS_INVENTORY}</p>{pic(*C.VIRTUS_INVENTORY_PIC, "index.html")}</div>'))
+    virtus = chapter("virtus", block("Circuit boards", board_gestalt(),
+                                     "Fifteen KiCad layouts between September and November 2026, ~370 components in total. Select a project to open it.")
+                     + block("Projects", tiles(["actuator-control-box", "pcb-library"]))
+                     + block("Assembly and validation",f'<div class="split">{defs(C.VIRTUS_MAKING)}{pic(*C.VIRTUS_MAKING_PIC, "index.html")}</div>'))
 
     pev = chapter("pev", block("Builds", tile("scooter-battery", True)))
 

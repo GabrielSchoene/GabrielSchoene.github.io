@@ -336,19 +336,11 @@ SHORE_OTHERS = [  # who, what
 
 # ------------------------------------------------------------------ Virtus
 VIRTUS_MAKING = [
-    ("PCB assembly", "I solder most prototype boards by hand, including fine-pitch QFN and TSSOP parts, and wrote illustrated guides that technicians now use to build them."),
+    ("PCB assembly", "I solder most prototype boards by hand, including fine-pitch QFN and TSSOP parts, and wrote <a href=\"projects/pcb-library.html#guides\">illustrated guides</a> that technicians now use to build them."),
     ("Enclosure assembly", "I crimp and route the harnesses, fit the bulkhead connectors, pot and seal what needs it, and install the finished boxes on the vessel."),
     ("Validation", "I bring new boards up on the bench, check their waveforms on the oscilloscope against the part ratings, and write the scripts that exercise finished boxes before they go on the vessel."),
 ]
 VIRTUS_MAKING_PIC = ("4b", "Assembly bench with a board being hand-soldered")
-VIRTUS_INVENTORY = (
-    "I built the company's shared KiCad library: 147 entries, each tying an internal part number to a symbol, footprint and "
-    "aligned 3D model. Choosing a connector also adds its housing and crimps to the parts list, the pieces that used to go "
-    "missing from orders. Stock is tracked down to the drawer, and each assembly guide highlights the drawers a board needs, so a "
-    "technician can go from a bare board to a full kit without asking. The tool that manages the library is "
-    "<a href=\"https://github.com/TheGabem42/kicad-library-manager\">on GitHub</a>."
-)
-VIRTUS_INVENTORY_PIC = ("4c", "Labeled parts drawers beside an assembly guide showing the drawer map")
 
 # ------------------------------------------------------------ project pages
 # code is the page number inside its chapter; pics are lettered from it.
@@ -758,17 +750,6 @@ PROJECTS = [
                          ("4.9e", "Version 2: the box, an assembled board and a bare one")], h=400)),
          ]),
 
-    dict(slug="sheet-metal-enclosures", chapter="virtus", code="4.16", title="Sheet-metal enclosures",
-         lede="Bent-metal boxes for the vessel's electronics, designed in SolidWorks and formed on the press brake.",
-         facts=[("VIBE box", "691 × 267 × 123 mm"), ("Compute box", "333 × 285 × 98 mm"), ("Navigation box", "133 × 78 × 44 mm")],
-         pics=["Bending an enclosure part on the press brake", "Compute box with its connector panel fitted", "Exploded CAD view of the navigation box", "Finished boxes installed on the vessel"],
-         sections=[
-             ("Design", "<p>Each box starts from the board and connectors it has to hold. I model the bends, flanges, mounting points and panel cutouts in SolidWorks, and keep a library of standard connector cutouts so every box uses the same ones.</p>"),
-             ("Manufacturing", "<p>I form the parts on the press brake, then assemble and seal the box.</p>"),
-             ("What I have built", ["VIBE box: three linear actuators, a control board and splash-guarded connectors.",
-                                    "Compute box: a computer, video capture and USB hub on printed carriers inside six sheet-metal parts.",
-                                    "Navigation box: a potted breakout board in a sealed enclosure."]),
-         ]),
     dict(slug="burn-in-tool", chapter="virtus", code="4.17", title="Burn-in test tool",
          lede="A Python tool that works every actuator and relay over CAN before a box goes on the vessel.",
          facts=[("Language", "Python"), ("Interface", "USB to CAN"), ("Platforms", "Mac and Windows")],
@@ -784,6 +765,32 @@ PROJECTS = [
              '<figure class="demo"><video controls playsinline preload="none" width="720" height="1280" poster="../files/burn-in-demo.jpg">'
              '<source src="../files/burn-in-demo.mp4" type="video/mp4"></video>'
              "<figcaption>Burn-in demo: the actuators playing the song on the bench. Sound on.</figcaption></figure>"),
+         ]),
+    dict(slug="pcb-library", chapter="virtus", code="4.18", title="PCB parts library",
+         lede="One shared KiCad library for every board, tied to labeled drawers and printed build guides.",
+         card="A shared KiCad library, tied to labeled drawers and printed build guides.",
+         facts=[("Library entries", "45 → 147"), ("Drawers", "88"), ("Build guides", "7, covering 9 boards")],
+         cover=("4.18a", "The 64-drawer cabinet for small parts, labels blurred"), header_class="natural", pics=[],
+         sections=[
+             ("@step", dict(id="library", title="The library",
+                 text=["Each part is set up once with its symbol, footprint and 3D model. Every board then uses that same copy.",
+                       "It went from 45 entries in September to 147 in November. 116 are parts with a symbol and footprint, nearly all with a 3D model. The rest are mostly housings and crimps.",
+                       "Connectors bring their mating parts with them. Place one 4-pin Mini-Fit header and the order list adds its housing and 4 crimps, the pieces that used to go missing from orders.",
+                       "The app that manages it is <a href=\"https://github.com/TheGabem42/kicad-library-manager\">on GitHub</a>."],
+                 photos=[("4.18b", "One part in the library app: 3D model, footprint and symbol")], h=440)),
+             ("@step", dict(id="drawers", title="The drawers",
+                 text=["Stocked parts have an internal part number, and stock is tracked by it down to the drawer.",
+                       "Labels carry the part number, a plain description and a QR code. They are blurred in these photos.",
+                       "64 small drawers hold chips, passives and small connectors. 24 large ones hold bigger connectors, relays and power supplies."],
+                 photos=[("4.18c", "The 24-drawer cabinet for larger parts, labels blurred")], side=True, h=460)),
+             ("@step", dict(id="guides", title="The build guides",
+                 text=["Seven printed guides cover nine boards, collected in one 15-page bench book.",
+                       "Each has a map of the drawers. The ones that board needs are yellow, with how many to take and where they go.",
+                       "The other pages cover what is easy to get wrong: what to solder first, which way connectors face and what has to line up with the panel."],
+                 compare=[("4.18d", "Drawer map for the fuse boards, part labels blurred. Yellow drawers are the ones to pick from"),
+                          ("4.18e", "An earlier step sheet for the VIBE board: short parts first, because tall ones block the iron"),
+                          ("4.18f", "Fuse boards: line every connector up with the red line before finishing the joints"),
+                          ("4.18g", "Navigation breakout: solder the adjustable connector last, flush with the other two")])),
          ]),
 ]
 

@@ -488,3 +488,6 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 /* burn-in demo video */
 .demo { margin-top: 18px; max-width: 340px; }
 .demo video { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+/* PCB library: screenshots and printed pages have pale edges, so give them an outline */
+#library .pic, #guides .pic { border: 1px solid var(--line); border-radius: 4px; }
