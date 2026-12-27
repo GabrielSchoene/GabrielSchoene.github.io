@@ -3,7 +3,7 @@
 
     python3 annotate_library.py
 
-Sources: pics/VM/*drawer.heic, and Virtus/library (a build guide's drawer map, screenshots of the library app and the
+Sources: pics/VM/*drawer.heic, and Virtus/library (the VIBE board guide's drawer map, screenshots of the library app and the
 3 November photo of the small cabinet, which is the one that matches the map).
 """
 import numpy as np
@@ -77,19 +77,20 @@ def picked(cab, drawers):
 
 
 def in_the_cabinets(red, black):
-    large = picked(red, [(526, 64, 991, 301), (998, 66, 1470, 302)])
+    large = picked(red, [(62, 308, 522, 532), (527, 311, 988, 535), (1000, 314, 1462, 537), (60, 1030, 522, 1250)])
     save(large.crop((8, 6, W - 8, H - 12)).resize((1400, 1099), Image.LANCZOS), "4.18h")
-    small = picked(black, [(52, 254, 288, 408), (1236, 1150, 1470, 1312), (1470, 1332, 1704, 1496)])
+    small = picked(black, [(528, 612, 756, 776), (292, 793, 524, 955),
+                           (1002, 1158, 1228, 1312), (1708, 1152, 1944, 1310), (1472, 1334, 1708, 1500)])
     save(small.crop((8, 6, 1000, H - 12)), "4.18i")
     save(small.crop((1000, 6, W - 8, H - 12)), "4.18j")
 
 
 def on_the_map():
     """The same three pieces cut from the guide's drawer map."""
-    im = Image.open(LIB / "guide fuse 1 drawer map (sharp).png").convert("RGB")
-    k = im.width / 2059  # the numbers below were read off a 2059 px wide copy
-    for code, box in (("4.18c", (68, 200, 649, 1054)), ("4.18d", (688.5, 200, 1338.5, 1488)),
-                      ("4.18g", (1338.5, 200, 1988.5, 1488))):
+    im = Image.open(LIB / "guide vibe drawer map.png").convert("RGB")
+    k = im.width / 2200  # the numbers below were read off a 2200 px wide copy
+    for code, box in (("4.18c", (76, 450, 862, 1518)), ("4.18d", (904, 450, 1513, 1518)),
+                      ("4.18g", (1513, 450, 2122, 1518))):
         save(im.crop([round(v * k) for v in box]), code)
 
 
