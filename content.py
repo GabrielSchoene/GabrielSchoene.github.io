@@ -16,7 +16,7 @@ INTRO = ("I’m an electrical engineer who <a href=\"#virtus\">designs circuit b
          "and <a href=\"#field\">tests it</a> all the way to installation. Pick a project below.")
 
 LINKEDIN = "https://www.linkedin.com/in/gabriel-schoene/"
-# (date, PDF in files/, picture of its first page in photos/), newest first: the first one is "current"
+# (date, PDF in files/, picture of its first page in photos/), newest first: the first one is current, the rest are marked outdated
 RESUMES = [
     ("December 2026", "Gabriel-Schoene-Resume-2026-12.pdf", "resume-2026-12.webp"),
     ("July 2026", "Gabriel-Schoene-Resume-2026-07.pdf", "resume-2026-07.webp"),

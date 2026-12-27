@@ -109,12 +109,12 @@ def page(path, title, desc, main, cls=""):
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><div class="wrap"><a class="brand" href="{up}index.html">{C.NAME}</a><nav aria-label="Chapters">{nav}</nav><div class="end">{THEME_BUTTON}<a class="btn" href="mailto:{C.EMAIL}">Contact</a></div></div></div>
+<div class="top"><div class="wrap"><a class="brand" href="{up}index.html">{C.NAME}</a><nav aria-label="Chapters">{nav}</nav><div class="end"><a href="{up}resume.html"{' aria-current="page"' if path == "resume.html" else ""}>Resume</a><a href="{C.LINKEDIN}">LinkedIn</a>{THEME_BUTTON}<a class="btn" href="mailto:{C.EMAIL}">Contact</a></div></div></div>
 <main id="main">
 {main}
 </main>
 <footer class="foot"><div class="wrap">
-<div><h2>{C.NAME}</h2><p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p><p class="more"><a href="{C.LINKEDIN}">LinkedIn</a><a href="{up}resume.html">Résumé</a></p><p>{C.EDUCATION}</p></div>
+<div><h2>{C.NAME}</h2><p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p><p class="more"><a href="{C.LINKEDIN}">LinkedIn</a><a href="{up}resume.html">Resume</a></p><p>{C.EDUCATION}</p></div>
 <dl>{tools}</dl>
 </div></footer>
 <script src="{up}{stamp("site.js")}" defer></script>
@@ -615,10 +615,8 @@ def home():
         f'<a class="card {k}" href="#{k}"><div class="shot">{pic(*c["card_pic"], "index.html")}<p class="sum">{c["hover"]}</p></div>'
         f'<div class="name"><h2>{c["card_title"]}</h2><p>{c["card_sub"]}<br>{c["dates"]}</p></div></a>'
         for k, c in C.CHAPTERS.items())
-    date, pdf, _ = C.RESUMES[0]
-    links = f'<div class="links"><a href="files/{pdf}">Résumé ({date})</a><a href="{C.LINKEDIN}">LinkedIn</a></div>'
     opening = f"""<section class="open">
-<div class="hello wrap"><div><h1>{C.HELLO}</h1><p>{C.INTRO}</p>{links}</div>{pic(*C.PORTRAIT, "index.html", cls="portrait")}</div>
+<div class="hello wrap"><div><h1>{C.HELLO}</h1><p>{C.INTRO}</p></div>{pic(*C.PORTRAIT, "index.html", cls="portrait")}</div>
 <div class="tray"><div class="wrap cards">{cards}</div></div></section>"""
 
     fsae = chapter("fsae", block("Projects", tiles(["ampeater-evo", "safety-board", "high-voltage-board", "competition-debriefs", "custom-bms", "esf"]))
@@ -637,13 +635,17 @@ def home():
 
 
 def resume_page():
-    """Every version of the résumé, newest first. The files are not opened here, so one that is missing does not stop the build."""
-    cards = "".join(
-        f'<li><a href="files/{pdf}"><img src="photos/{shot_}" width="1000" height="1294" alt="First page of the {date} résumé">'
-        f'<div><h2>{date}</h2><p>{"Earlier version" if i else "Current"}</p></div></a></li>'
-        for i, (date, pdf, shot_) in enumerate(C.RESUMES))
-    page("resume.html", f"Résumé | {C.NAME}", f"{C.NAME}’s résumé, every version by date.", f"""<div class="band slim"><div class="wrap"><a class="back" href="index.html">Back to home</a><h1>Résumé</h1></div></div>
-<div class="wrap"><ul class="resumes">{cards}</ul></div>""", "project")
+    """Every version of the resume, newest first, one under the other."""
+    items = ""
+    for i, (date, pdf, shot_) in enumerate(C.RESUMES):
+        state = "outdated" if i else "current"
+        save_as = f'{C.NAME} Resume {date}{" (outdated)" if i else ""}.pdf'
+        high = round(1700 / shape(ROOT / "photos" / shot_))
+        items += (f'<li><div class="head"><h2>{date} <span>({state})</span></h2>'
+                  f'<a class="dl" href="files/{pdf}" download="{save_as}" aria-label="Download the {date} resume">Download</a></div>'
+                  f'<a class="page" href="files/{pdf}"><img src="{stamp(f"photos/{shot_}")}" width="1700" height="{high}" alt="The {date} resume, opens as a PDF"{" loading=lazy" if i else ""}></a></li>')
+    page("resume.html", f"Resume | {C.NAME}", f"{C.NAME}’s resume, every version by date.", f"""<div class="band slim"><div class="wrap"><a class="back" href="index.html">Back to home</a><h1>Resume</h1></div></div>
+<div class="wrap"><ul class="resumes">{items}</ul></div>""", "project")
 
 
 def photo_list():
