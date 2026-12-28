@@ -12,8 +12,10 @@ TAGLINE = ("Electrical engineer. I design circuit boards, build the hardware aro
            "and test it all the way to installation.")
 HELLO = "Hi, I’m Gabe!"
 # links point at chapters on the opening page
-INTRO = ("I’m an electrical engineer who <a href=\"#virtus\">designs circuit boards</a>, builds the hardware around them "
-         "and <a href=\"#field\">tests it</a> all the way to installation. Pick a project below.")
+INTRO = ("I’m an electrical engineer who builds stuff. I’ve built various <a href=\"#virtus\">circuit boards</a>, "
+         "built <a href=\"projects/actuator-control-box.html\">subsystems end to end</a>, performed "
+         "<a href=\"projects/gps.html\">root cause analysis</a> and solved problems empirically. For fun I like to work on "
+         "<a href=\"#pev\">personal electric vehicles</a>. Follow my journey building things below.")
 
 LINKEDIN = "https://www.linkedin.com/in/gabriel-schoene/"
 # (date, PDF in files/, picture of its first page in photos/), newest first: the first one is current, the rest are marked outdated
