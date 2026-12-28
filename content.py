@@ -401,7 +401,7 @@ PROJECTS = [
                              "No splices inside the enclosure."]),
              ]),
              ("# CCM helper", [
-                 ("Why here?", "<p>A planned revision of the CCM, the car's main computer board, was cut, so the safety board took on its improvements.</p>"),
+                 ("Why here?", "<p>A planned revision of the CCM, the car's main computer board, was descoped, so the safety board took on its improvements.</p>"),
                  ("What we added", ["The sensor connectors.",
                                     "Extra hardware filtering: capacitors and series resistors on both pedal position sensors, both brake pressure sensors, four wheel and shock sensors and the speaker signal.",
                                     "An amp module, since the previous amp design didn't work."]),
