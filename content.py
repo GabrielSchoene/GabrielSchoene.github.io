@@ -694,7 +694,7 @@ PROJECTS = [
              ("@step", dict(id="control-board", title="The breakout board", n=6,
                  text=["Takes commands from a CAN node and carries power and control signals to the actuators.",
                        "Fuses, relays and their drivers are on the board, so nothing is spliced in between.",
-                       "Its relays are rated for 30 A. The old modules melted at 10 A.",
+                       "The relays are correctly specced; the previous relays melted.",
                        "Every harness ends in a latching connector."],
                  renders=[("4.6a", "3D render of the breakout board")],
                  photos=[("4.6b", "CAD of the board in the box, beside the CAN node that commands it")], h=567)),
