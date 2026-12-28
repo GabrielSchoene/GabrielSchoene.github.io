@@ -398,8 +398,7 @@ PROJECTS = [
                  ("Result", ["Fits in the car after the chassis change.",
                              "Board area down 67%, from ~43,900 to 14,500 mm².",
                              "A single connector for each bulkhead.",
-                             "No splices inside the enclosure.",
-                             "Inspectors at Michigan checked that the shutdown circuit could not be bypassed."]),
+                             "No splices inside the enclosure."]),
              ]),
              ("# CCM helper", [
                  ("Why here?", "<p>A planned revision of the CCM, the car's main computer board, was cut, so the safety board took on its improvements.</p>"),
