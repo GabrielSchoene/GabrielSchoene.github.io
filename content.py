@@ -161,7 +161,7 @@ EVO_TABLE = [
         ("2.4f", "Included FSAE-required electronics; significant scope increase"),
     ]),
     ("photo", "At the track", "r32", [
-        ("2.4i", "Evo at the track in October 2023"),
+        ("2.4i", "Evo at the SoCal Shootout in October 2023"),
         "Gen 2 came before the next Shootout",
         ("2.4j", "The team with Evo at the SoCal Shootout, November 2024"),
     ]),
