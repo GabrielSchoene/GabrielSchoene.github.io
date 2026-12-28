@@ -452,6 +452,8 @@ PROJECTS = [
              ("Why", "<p>The car's off-the-shelf Orion BMS 2 took up ~20% of the high-voltage battery's volume, needed more than 400 hand crimps and meant routing over 200 high-voltage wires.</p>"),
              ("What I did", ["Did the 4-layer layout of the BMS board and hand-soldered it.",
                              "Soldered six TI BQ79656-Q1 monitoring ICs by hand, each a 64-pin HTQFP (10\u00a0×\u00a010 mm, 0.5 mm pitch)."]),
+             ("What I didn’t do", ["Parts of the schematic capture and speccing were done by my teammate.",
+                                   "Teammates handled the firmware."]),
              ("Results", ["Got the chip to wake.",
                           "Verified that signals crossed the isolation.",
                           "The chip did not respond. Possible causes: a missing protection resistor or a poor ground tie."]),
