@@ -928,7 +928,7 @@ BOARD_GROUPS = [
         (3, "fuse8", "8 ports", "287 × 97 mm"),
     ]),
     (None, None, [
-        (6, "vibe", "Actuator Breakout", None),
+        (6, "vibe", "Actuator Breakout", "Simplifies harnessing, with integrated relays"),
         (9, "ins", "Navigation Breakout", None),
         (13, "tx", "Transmitter Splitter", None),
     ]),
