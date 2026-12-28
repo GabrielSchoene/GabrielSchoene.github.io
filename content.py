@@ -745,7 +745,6 @@ PROJECTS = [
                  dict(id="can-board", level=3, title="My board", n=10,
                       text=["Replaced that existing enclosure with a board, removing the entire enclosure and its associated harness.",
                             "An isolated CAN repeater based on TI's TIDA-01487 reference design, moved from Altium to a 4-layer KiCad layout.",
-                            "It passes traffic both ways with no electrical connection between the two sides.",
                             "The circuit is now one corner of the input module."],
                       callout=("About $568 saved, 95% less",
                                "About $27 of parts (single-unit list prices) plus a $5 board is $32, against $600 for the old isolator."),
