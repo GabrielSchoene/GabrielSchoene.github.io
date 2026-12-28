@@ -129,9 +129,9 @@ EVO_TABLE = [
          "Designed, printed and installed the BMS enclosures.",
          "Traced the undocumented wiring to understand the system."
          "<ul><li>Found that the precharge sequence was wired in the wrong order, engaging the precharge resistor last instead of first.</li></ul>",
-         "Did not document it&nbsp;:(",
-         "Did the initial design of the latch board that holds the car off after a fault, then passed it to a teammate."],
+         "Did not document it&nbsp;:("],
         ["Led the electrical team of 3 members through a second overhaul.",
+         "Did the initial design of the latch board that holds the car off after a fault, then passed it to a teammate.",
          "Integrated the latch board, insulation monitoring and emergency stop."],
     ]),
     ("photo", "Battery", "r43", [(code, d) for _, code, d in EVO_PACKS]),
