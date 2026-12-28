@@ -550,9 +550,9 @@ PROJECTS = [
                             "and it likely does better with the cell as a big heat sink.",
                             "<b>Busbar:</b> likely the limit. The copper is doubled to 4.2 mm², about 11 AWG (47 A in the same table), "
                             "but the center joint has to carry 8 cells’ worth.",
-                            "<b>Not so bad:</b> the current builds up one cell at a time, so the strip on either side tops out at 4 cells "
-                            "and averages 2.5. A flat strip also has about 6 times the surface of a round 11 AWG wire, and it can sink heat "
-                            "into the neighboring copper and cells.",
+                            "<b>Not so bad:</b> only the center of the busbar sees the current of all 8 cells. Following the busbar out, "
+                            "less current has been collected, so the current density is lower, and the copper can spread some of the heat to those parts. A flat strip also has about 6 times the surface of a round 11 AWG wire, and it can sink heat "
+                            "into the cells.",
                             "<b>In practice:</b> the motor is limited to 250 battery amps (E&amp;C’s rating), about 31 A per cell. That is a peak. "
                             "The joint is still five times over the table figure there, so it’s for bursts, not cruising. The pack probably isn’t "
                             "good for the full 8 × 45 A, but we don’t need all that."],
