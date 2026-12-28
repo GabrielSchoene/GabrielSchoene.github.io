@@ -646,6 +646,13 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
   .flow .branch:first-child::before { left: calc(50% - 1px); right: calc(var(--gap) / -2); }
   .flow .branch.more::before { left: calc(var(--gap) / -2); right: calc(50% - 1px); }
 }
+@media (min-width: 961px) {
+  /* the charger sits halfway between the two batteries, and its output splits both ways */
+  .flow .source { align-self: center; }
+  .flow .branches { position: relative; }
+  .flow .branches::before { content: ""; position: absolute; left: 0; top: calc(50% - 1px); width: 20px; border-top: 2px solid var(--accent); }
+  .flow .branch:first-child > .wire:first-child { margin-left: 20px; }
+}
 /* its photos run in rows on a phone, instead of one screen each */
 @media (max-width: 640px) {
   .story:has(.flow) #before .shots { justify-content: center; }
