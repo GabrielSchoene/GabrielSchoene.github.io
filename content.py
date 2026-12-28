@@ -737,9 +737,6 @@ PROJECTS = [
                             "The BOM got simpler: the new IC needs only 6 passives, all the same 100 nF capacitor, against 7 passives in three values on v1. That was great, since I was hand-assembling v2 for a time."],
                       compare=[("4.11a", "Top of v2"), ("4.11b", "Bottom of v2")]),
              ])),
-             ("@step", dict(id="functions", title="What the input module does",
-                 text="<p>The isolated converter above (v2) and the three boards that follow were merged into one input module at the end of this page. This is where each of them ended up.</p>",
-                 compare=[("4.7c", "Front of the input module"), ("4.7d", "Back of the input module")])),
              ("@group", dict(id="can-isolator", when="Mid October", title="CAN isolator", steps=[
                  dict(id="can-before", level=3, title="What it replaced",
                       text=["An isolator in its own 213 × 118 × 54 mm enclosure, not counting its feet, with its own harness.",
@@ -772,6 +769,9 @@ PROJECTS = [
                        "Removed three boards, the harnesses between them and a separate converter mount."],
                  renders=[("4.7a", "3D render of the input module")],
                  photos=[("4.7e", "Three input modules built and harnessed on the bench")])),
+             ("@step", dict(id="functions", title="What the input module does",
+                 text="<p>The isolated RS-232 converter (v2), CAN isolator, power input and bulkheads all live on the input module. This is where each of them ended up.</p>",
+                 compare=[("4.7c", "Front of the input module"), ("4.7d", "Back of the input module")])),
          ]),
 
     dict(slug="trickle-charger", chapter="virtus", code="4.1", title="6S Trickle Charger",
