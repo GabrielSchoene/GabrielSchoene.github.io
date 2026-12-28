@@ -163,7 +163,7 @@ EVO_TABLE = [
     ("photo", "At the track", "r32", [
         ("2.4i", "Evo at the track in October 2023"),
         "Gen 2 came before the next Shootout",
-        ("2.4j", "The team with Evo at the SoCal Shootout"),
+        ("2.4j", "The team with Evo at the SoCal Shootout, November 2024"),
     ]),
     ("short", "Competition", [
         "Dead last",
@@ -278,7 +278,7 @@ HVB_MODS = dict(
 )
 
 DEBRIEF_SLIDE = ("2.3d", "Team debrief slide after the 2024 SoCal Shootout, listing the problems on track and their fixes")
-DEBRIEF_TEAM_PIC = ("2.4j", "The team with Evo at the SoCal Shootout")  # same photo as on the Evo page
+DEBRIEF_TEAM_PIC = ("2.4j", "The team with Evo at the SoCal Shootout, November 2024")  # same photo as on the Evo page
 # (issue, problem, action, result, (photo code, caption) or None)
 MICHIGAN_ISSUES = [
     ("Contactors would not close",
