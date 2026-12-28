@@ -850,7 +850,7 @@ PROJECTS = [
          facts=[("Versions", "2"), ("Wire terminals", "24 → 12"), ("Board", "79 × 52 → 72 × 52 mm")],
          cover=("4.9a", "3D render of version 2"), header_class="natural cut", pics=[],
          sections=[
-             ("What it does", "<p>The navigation sensor has one cable with 24 loose wires. The board turns the ones we use into three sealed connectors: power, Ethernet and RS-232 to the flight controller. Swapping a cable no longer means cutting and splicing.</p>"),
+             ("What it does", "<p>The navigation sensor’s cable needs connectors. Previously it was hand-spliced, which is unprofessional and error-prone. My board breaks out power and signal into internally standardized connectors, and uses color codes on the PCB so anyone can build the assembly without documentation.</p>"),
              ("@step", dict(id="version-1", when="September", title="Version 1: I forgot power",
                  text=["I rushed it. Every sensor wire got a terminal, but the power wire's terminal went nowhere: there was no connector to bring power in.",
                        "The boards were already made, so I bodged it. I fitted a Deutsch connector between the other two and wired it to the terminals by hand."],
