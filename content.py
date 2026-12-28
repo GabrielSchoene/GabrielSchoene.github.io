@@ -403,7 +403,7 @@ PROJECTS = [
              ("# CCM helper", [
                  ("Why here?", "<p>A planned revision of the CCM, the car's main computer board, was descoped, so the safety board took on its improvements.</p>"),
                  ("What we added", ["The sensor connectors.",
-                                    "Extra hardware filtering: capacitors and series resistors on both pedal position sensors, both brake pressure sensors, four wheel and shock sensors and the speaker signal.",
+                                    "Hardware low-pass filters on both pedal position sensors, both brake pressure sensors, four wheel and shock sensors and the speaker signal.",
                                     "An amp module, since the previous amp design didn't work."]),
                  ("The problem", "<p>The CCM takes its power from the safety board. When a pump or another output switched on, its current dropped voltage along the return wire, which shifted the CCM's ground against the board's and put an error on signals passing between them.</p>"),
                  ("The fix", "<p>A separate local ground on the safety board for the sensors and their filters: a quiet return to the CCM that carries no load current.</p>"),
