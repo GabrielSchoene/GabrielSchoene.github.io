@@ -1019,7 +1019,7 @@ PDB_SHOT = ("3.5b", "The power distribution board with the microcontroller, powe
 PDB_NOTE = "Circled: the parts I replaced or soldered."
 PDB_FAULTS = [
     ("Technicians pulling SMD connectors off",
-     "Soldered the J16 and J17 connectors back on. Where a connector had torn its pads off, I wired it straight to the surviving traces."),
+     "Soldered the J16 and J17 connectors back on. Where a connector had torn its pads off, I soldered it straight to the surviving traces."),
     ("Engineers shorting 12 V into microcontroller GPIO (2×)",
      "Replaced multiple 64-pin microcontrollers and reflashed the firmware. I knocked off some 0201 passives (0.6 × 0.3 mm) "
      "doing it and replaced those too, so I have soldered parts as small as 0201."),
