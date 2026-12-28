@@ -536,7 +536,7 @@ PROJECTS = [
                            "The Chevy battery had discharged to 1 V per cell and was deemed totaled.</p>",
                       photos=[("5.1s", "V1’s bare frame in front, V2 behind it")], h=480),
                  dict(id="battery", level=3, title="A new battery in a weekend",
-                      text=["Loaded 160 Molicel P42A cells into 3D-printed holders. All the same cell this time.",
+                      text=["Loaded 160 Molicel P42A cells into 3D-printed holders.",
                             "Joined them with spot-welded copper busbars, using a kWeld.",
                             "Insulated it all with polyimide tape and fish paper.",
                             "Folded the sections together and boxed it up. No duct tape."],
