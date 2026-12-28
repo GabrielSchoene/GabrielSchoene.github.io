@@ -1016,7 +1016,7 @@ SB_LATCH_NOTE = "My slide on the first prototype: the IMD fault latch on a bread
 
 # ---- PDB repair: the faults, organized under one circled photo (drawn by annotate_pdb.py)
 PDB_SHOT = ("3.5b", "The power distribution board with the microcontroller, power supply IC, MOSFETs and J16 and J17 connectors circled")
-PDB_NOTE = "Circled: the parts I replaced or soldered. J16 and J17 are empty in this photo."
+PDB_NOTE = "Circled: the parts I replaced or soldered."
 PDB_FAULTS = [
     ("Technicians pulling SMD connectors off",
      "Soldered the J16 and J17 connectors back on. Where a connector had torn its pads off, I wired it straight to the surviving traces."),
