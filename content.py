@@ -669,7 +669,7 @@ PROJECTS = [
 
     # ---- Virtus: boards are 4.1 to 4.13, see BOARDS below
     dict(slug="actuator-control-box", chapter="virtus", code="4.15", title="VIBE Box",
-         lede="VIBE, the Vessel Interface Box Enclosure, is one box that drives the vessel’s controls. I took it from CAD to installation, replacing a hand-spliced box that only ran the throttle.",
+         lede="VIBE, the Vessel Interface Box Enclosure, is one box that drives the vessel’s controls. I took it from CAD to installation, replacing several splices and drastically reducing total harness length.",
          card="The system that controls the USV. I owned the project from CAD, assembly and validation to install.",
          facts=[("Sheet-metal pieces", "27"), ("Printed parts", "8"), ("Enclosure", "691 × 267 × 123 mm"), ("My part", "CAD to installation")],
          cover=("4.15i", "A finished box on the bench with the lid off, actuators and wiring visible"), pics=[],
