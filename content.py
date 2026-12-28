@@ -930,7 +930,7 @@ BOARD_GROUPS = [
     (None, None, [
         (6, "vibe", "Actuator Breakout", "Simplifies harnessing, with integrated relays"),
         (9, "ins", "Navigation Breakout", None),
-        (13, "tx", "Transmitter Splitter", None),
+        (13, "tx", "Transmitter Splitter", "Deslopping my coworker’s slop"),
     ]),
 ]
 
