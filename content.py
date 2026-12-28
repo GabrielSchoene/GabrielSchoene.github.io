@@ -318,7 +318,7 @@ SHORE_BOARD = [  # code, render, heading, description, labels, lettering size
          ("XT30 to Unitree payloads: power only", (1540, 775), (1231, 634)),
          ("DB25 to Spot payloads: 48 V and Ethernet", (1000, 950), (850, 826)),
      ], 40),
-    ("3.1d", "Field/shore/04 Shore Power board - rear.png", "From behind: what wires to the power supply",
+    ("3.1d", "Field/shore/04 Shore Power board - rear.png", "Rear: what wires to the power supply",
      "Render of the interface board from the back, with the two headers that wire to the power supply labeled", [
          ("J1: switched mains to the supply", (470, 660), (466, 505)),
          ("J3: 48 V back from the supply", (1085, 850), (1270, 704)),
