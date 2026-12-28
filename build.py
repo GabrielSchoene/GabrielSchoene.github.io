@@ -582,7 +582,8 @@ def project_pages():
 # ------------------------------------------------------------------ opening page
 def tile(slug, wide=False):
     p = BY[slug]
-    text = f'<h4>{p["title"]}</h4><p>{p.get("card", p["lede"])}</p>'
+    blurb = p.get("card", p["lede"])
+    text = f'<h4>{p["title"]}</h4>' + (f"<p>{blurb}</p>" if blurb else "")
     if wide and p["facts"]:
         text += '<dl class="brief">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["facts"]) + "</dl>"
     shot = pic(*p["card_cover"], f"projects/{slug}.html") if "card_cover" in p else first_pic(p, cls=p.get("tile_class", ""))
