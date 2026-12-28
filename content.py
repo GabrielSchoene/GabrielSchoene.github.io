@@ -40,7 +40,7 @@ CHAPTERS = {
         hover=("I led the electrical team that took UC Irvine's first electric car to Formula SAE Michigan, "
                "and designed its safety and high-voltage boards. We passed two technical inspections, and an "
                "inspector called ours the “best Orion-based battery.”"),
-        role="Chief Electrical Engineer, UC Irvine Formula SAE Electric",
+        role="Chief Electrical Engineer",
         when="September 2023 to June 2026",
         intro=("I joined as a general member and finished as Chief Electrical Engineer. Along the way I rebuilt "
                "the electrical team, defined the car's electrical architecture, and designed or led most of its circuit boards."),
