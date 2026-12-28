@@ -428,7 +428,7 @@ PROJECTS = [
              ("@hvb_boards", None),
              ("What I did", ["Consolidated precharge, ready-to-move circuit, high-voltage fusing and the CAN wiring onto one 2-layer board.",
                              "Improved component quality and tighter layout resulted in voltage sense noise dropping from 60 V to 3 V peak to peak.",
-                             "Added TVS, eliminating previous CAN transceiver failures.",
+                             "Added TVS, eliminating previous year's CAN transceiver failures.",
                              "Keyed the connectors so high and low voltage cannot be swapped.",
                              "Added safety daisy chain voltage (SDC) sense.",
                              "We added a low-input-bias-current voltage sense buffer (TLV2372).<ul><li>This allowed us to rework the divider resistance to over 50 MΩ during comp to meet the &gt;50 MΩ contactor leakage requirement and pass tech. (<a href=\"competition-debriefs.html#michigan\">Read about the other competition reworks here</a>.)</li></ul>"]),
