@@ -348,7 +348,7 @@ SHORE_MINE = [
     "Assembled 10 of the 15+ units in circulation.",
 ]
 SHORE_OTHERS = [  # who, what
-    ("Ajinkya Kamat", ["The initial design, which ran the fans from a dedicated DC-DC converter."]),
+    ("Ajinkya Kamat", ["The initial draft, which ran the fans from a dedicated DC-DC converter."]),
     ("Off the shelf (COTS)", ["The 48 V, 150 W AC/DC supply."]),
 ]
 
