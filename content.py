@@ -447,7 +447,7 @@ PROJECTS = [
          facts=[], captions=True,
          pics=["The senior design team with its poster and hardware on the table",
                "I specced a wrong resistance value and lost the pre-regulator BJT, so I made do with other components",
-               "Board on the bench during testing, with a multimeter and test leads"],
+               "Debugging communication with a logic analyzer"],
          sections=[
              ("Why", "<p>The car's off-the-shelf Orion BMS 2 took up ~20% of the high-voltage battery's volume, needed more than 400 hand crimps and meant routing over 200 high-voltage wires.</p>"),
              ("What I did", ["Did the 4-layer layout of the BMS board and hand-soldered it.",
