@@ -444,9 +444,9 @@ PROJECTS = [
 
     dict(slug="custom-bms", chapter="fsae", code="2.5", title="Custom Battery Management System",
          lede="A distributed battery management system, designed by a team of four to replace the car's off-the-shelf unit.",
-         facts=[],
+         facts=[], captions=True,
          pics=["The senior design team with its poster and hardware on the table",
-               "Assembled monitoring board on the bench, two ICs side by side",
+               "I specced a wrong resistance value and lost the pre-regulator BJT, so I made do with other components",
                "Board on the bench during testing, with a multimeter and test leads"],
          sections=[
              ("Why", "<p>The car's off-the-shelf Orion BMS 2 took up ~20% of the high-voltage battery's volume, needed more than 400 hand crimps and meant routing over 200 high-voltage wires.</p>"),
