@@ -597,7 +597,7 @@ PROJECTS = [
          pics=["Render of the Shore Power box: two fan grilles on the lid; Ethernet, DB25, XT30, mains inlet and switch on the front"],
          header_class="natural cut",  # a transparent render: uncropped, with no box behind it
          sections=[
-             ("Why", "<p>Colleagues needed to power a payload and connect it to a network on the bench, and to build more of these units themselves.</p>"),
+             ("Why", "<p>Colleagues needed to power a payload and connect it to a network on the bench.</p>"),
              ("How it works", "<p>A switched inlet feeds a COTS 48 V AC/DC supply inside the box. The interface board supplies 48 V and breaks out Ethernet for Boston Dynamics Spot payloads through one DB25 connector, and Unitree payloads with an XT30 for power only.</p>"),
              ("@shore_who", None),
              ("@shore_board", None),
