@@ -909,7 +909,7 @@ PROJECTS = [
 # A panel is one project: hovering any of it highlights all of it and opens the project page.
 # The group with no heading is boards that stand alone, each opening its own page.
 BOARD_GROUPS = [
-    ("Flight Controller", "In design order. The module at the end merged the four before it.", [
+    ("Flight Controller", "Various modules, ultimately unified.", [
         (12, "rs", "RS-232 Converter v1", None),
         (11, "rsiso", "RS-232 Converter v2", None),
         (10, "can", "CAN Isolator", None),
