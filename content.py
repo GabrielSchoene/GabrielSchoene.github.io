@@ -57,8 +57,8 @@ CHAPTERS = {
                "I brought reported GPS uncertainty from over 30 m to under 1 m on four payloads, and recovered 10+ boards worth ~$15K."),
         role="Hardware Engineering Intern",
         when="January 2025 to July 2026",
-        intro=("I worked on the payloads the robots carry: designing new hardware, finding out why things failed, "
-               "and keeping units moving to customers."),
+        intro=("I worked on robot payload systems, designed internal tooling, solved important problems, "
+               "and did what had to be done to keep units moving."),
         pic=("1c", "Gabe sitting on the lawn with a humanoid and two quadruped robots"),
     ),
     "virtus": dict(
