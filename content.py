@@ -222,7 +222,7 @@ HVB_NEW_FIXES = [
     ("One board in the pack", "Precharge and ready-to-move light.", [(832, 930)], (24, 860, 620)),
     ("High voltage distributed from board", "Devices feed from HVB, so fewer lugs stack on posts.", [(925, 690)], (24, 420, 620)),
     ("Only 2 inline fuses", "Down from 7. The rest are fused on HVB.", [(1415, 290), (2028, 700)], (1750, 24, 626)),
-    ("Standard plugs, no splices", "CAN, 12 V and BMS/bulkhead plug into the board.", [(1090, 1185), (1370, 1195)], (860, 1400, 760)),
+    ("Interchangeable plugs, no splices", "CAN, 12 V and BMS/bulkhead plug into the board.", [(1090, 1185), (1370, 1195)], (860, 1400, 760)),
 ]
 HVB_AFTER = ("2.2f", "This year's battery, with each improvement labeled")
 
