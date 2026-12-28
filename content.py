@@ -32,6 +32,7 @@ CHAPTERS = {
     "fsae": dict(
         nav="Formula SAE",
         title="Anteater Electric Racing",
+        heading="Anteater Electric Racing (UCI FSAE EV)",  # on the opening page only
         card_title="Formula SAE",
         card_sub="Chief Electrical Engineer",
         dates="2023 to 2026",

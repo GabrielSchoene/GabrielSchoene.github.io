@@ -605,7 +605,7 @@ def chapter(ch, html):
     c = C.CHAPTERS[ch]
     again = "again" if c["pic"] == c["card_pic"] else ""  # already on the chapter card, so phones skip it
     return f"""<section class="chapter {ch}" id="{ch}" aria-labelledby="{ch}-h">
-<div class="band"><div class="wrap"><div><h2 id="{ch}-h">{c["title"]}</h2><p class="role">{c["role"]}{"<br>" + c["when"] if c["when"] else ""}</p><p class="intro">{c["intro"]}</p></div>
+<div class="band"><div class="wrap"><div><h2 id="{ch}-h">{c.get("heading", c["title"])}</h2><p class="role">{c["role"]}{"<br>" + c["when"] if c["when"] else ""}</p><p class="intro">{c["intro"]}</p></div>
 {pic(*c["pic"], "index.html", cls=again)}</div></div>
 <div class="wrap">{html}</div></section>"""
 
