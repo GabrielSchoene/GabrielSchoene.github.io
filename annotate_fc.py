@@ -167,7 +167,7 @@ def nav():
     photo("Virtus/INS/IMG_7478.HEIC", (224, 560, 2688, 3248), 1200, "4.9d", big=1.15,
           arrows=[((420, 165), (728, 145))], tags=[((275, 175), "Added by hand: power", 38)])
     photo("Virtus/INS/16 INS Breakout Box V2 installed (photo).jpeg", None, 1080, "4.9b",  # the file name says V2, the box is version 1
-          arrows=[((620, 60), (795, 152)), ((290, 590), (437, 494))], tags=[((600, 60), "Navigation sensor", 28), ((275, 600), "Version 1", 28)], big=.8)
+          arrows=[((290, 590), (437, 494))], tags=[((275, 600), "Version 1", 28)], big=.8)
     im = load(SRC / "pics/VM/INS breakout built.tiff").rotate(165, expand=True, resample=Image.BICUBIC)  # lettering the right way up
     save(im.crop(NAV_BENCH).convert("RGBA"), "4.9e")
     with ThreadPoolExecutor(2) as ex:
