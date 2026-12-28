@@ -102,8 +102,7 @@ FSAE_ALSO = [
 ]
 
 # Barbie scooter: why the printed motor mount broke. Both drawings are the same cut through the print.
-MOUNT_WHOOPS = ("The screw heads sat in deep holes with thin walls, and almost everything around them was infill, which is mostly air. "
-                "All the pull landed at the screw heads, so that’s where it cracked. It needed to be solid.")
+MOUNT_WHOOPS = ("The screw heads sat in deep holes with thin walls, and almost everything around them was infill.")
 
 # Ampeater Evo, generation by generation. Gen 0 is the car as found.
 EVO_PACKS = [
