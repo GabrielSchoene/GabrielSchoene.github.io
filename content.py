@@ -386,7 +386,7 @@ PROJECTS = [
                           "<li>Respecified several components for tighter packaging.</li>"
                           "<li>Its connectors and how they meet the harness.</li>"
                           "<li>The CCM helper: sensor connectors, filtering, a local ground and an amp module.</li></ul>"
-                          "<p>Teammates designed the BSPD and TSSI circuits and the latch that is on the board now.</p>"),
+                          "<p>Teammates designed the BSPD, latch, and TSSI circuits.</p>"),
              ("# Before and after", [
                  ("@sb_swap", None),
                  ("@sb_wires", None),
