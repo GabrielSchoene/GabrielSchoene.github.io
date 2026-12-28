@@ -405,7 +405,7 @@ PROJECTS = [
                  ("What we added", ["The sensor connectors.",
                                     "Hardware low-pass filters on both pedal position sensors, both brake pressure sensors, four wheel and shock sensors and the speaker signal.",
                                     "An amp module, since the previous amp design didn't work."]),
-                 ("The problem", "<p>The CCM takes its power from the safety board. When a pump or another output switches on, its current drops voltage along the return wire, which shifts the CCM's ground against the board's and put an error on signals passing between them.</p>"),
+                 ("The problem", "<p>The CCM takes its power from the safety board. When a pump or another output switches on, its current drops voltage along the return wire, which shifts the CCM's ground against the board's reference.</p>"),
                  ("The fix", "<p>A separate local ground on the safety board for the sensors and their filters: a quiet return to the CCM that carries no load current.</p>"),
                  ("@sb_ccm", None),
              ]),
