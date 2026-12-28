@@ -125,7 +125,7 @@ EVO_GENS = [  # name, date, nickname
 EVO_TABLE = [
     ("prose", "What I contributed", [
         "Joined in September 2023. The car ran dual motors from a golf-cart battery, and nobody had documented how it was wired.",
-        ["Architected changes to the shutdown circuit to integrate the new BMS.",
+        ["Integrated a hobby-grade BMS into the shutdown circuit.",
          "Designed, printed and installed the BMS enclosures.",
          "Traced the undocumented wiring to understand the system. Did not document it&nbsp;:("
          "<ul><li>Found that the precharge sequence was wired in the wrong order, engaging the precharge resistor last instead of first.</li></ul>",
