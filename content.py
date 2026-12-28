@@ -795,7 +795,7 @@ PROJECTS = [
              ("@step", dict(id="balance-board", title="Balance board", n=2,
                  text=["Two BQ77915 protection ICs, stacked to cover six cells. It plugs straight onto the charger.",
                        "Controls charging only, so a protection trip cannot cut power to a drone in use.",
-                       "An ideal-diode charge path wastes far less heat than a standard diode.",
+                       "An ideal-diode charge path allows full charge with minimal loss.",
                        "The ideal-diode driver also makes it stackable: batteries in parallel share one power supply without backfeeding each other.",
                        "Schematic to fabrication files in ~2 days. I hand-soldered the TSSOP-24 parts."],
                  renders=[("4.2a", "3D render of the balance board")])),
