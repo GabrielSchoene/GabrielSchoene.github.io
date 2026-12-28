@@ -776,7 +776,6 @@ PROJECTS = [
          facts=[("Input", "18 to 32 V"), ("Output", "25.2 V, 2 A"), ("Boards", "3")],
          cover=("4.1f", "3D render of the balance board stacked on the charger board"), header_class="natural cut", pics=[],
          sections=[
-             ("@tc_blocks", None),
              ("@step", dict(id="before", title="What it replaced",
                  text=["Off-the-shelf charger and protection modules, wired together by hand.",
                        "Its output voltage was not stable across temperature: we saw 5+ V when heating the PCB.",
@@ -784,6 +783,7 @@ PROJECTS = [
                        "It needed one DC-DC converter per battery, which took up a lot of space."],
                  callout=("Both fixed on my board", "It balances the cells, and the charger's output voltage is rated to ±1.5% (±0.38 V at 25.2 V) over temperature (LT8390 datasheet)."),
                  photos=[("4.1e", "The original trickle charger")], side=True)),
+             ("@tc_blocks", None),
              ("@step", dict(id="charger", title="Charger board", n=1,
                  text=["Built around the LT8390, which can step the input up or down to hold the charge voltage.",
                        "Constant-current, constant-voltage charging at 25.2 V, 2 A.",
