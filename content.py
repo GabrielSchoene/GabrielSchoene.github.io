@@ -657,7 +657,7 @@ PROJECTS = [
          facts=[("Boards recovered", "10+"), ("Value", "~$15K")],
          cover=("3.5d", "Fifteen power distribution boards laid out in rows"), pics=[], header_class="natural",
          sections=[
-             ("My scope", ["Debugged faulty boards down to the component, usually fixing them with the first part replaced.",
+             ("My scope", ["Debugged faulty boards down to the component, performing component-level repairs.",
                            "Reworked them by hand: microcontrollers, power supply parts, MOSFETs and SMD connectors.",
                            "Reflashed the firmware after replacing a microcontroller.",
                            "I did not design this board, but I became one of the two people at the company who knew it best."]),
