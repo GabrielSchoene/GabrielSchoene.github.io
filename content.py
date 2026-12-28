@@ -72,7 +72,7 @@ CHAPTERS = {
                "enclosures through installation on the vessel. I designed 15 PCB layouts in my first 8 weeks of board work."),
         role="Electrical Engineer",
         when="August 2026 to present",
-        intro=("I design the vessel's power, sensing, communication and actuation electronics. The team is small, "
+        intro=("I designed various PCBs to streamline assembly and reduce overall system complexity. The team is small, "
                "so I also do much of the fabrication, assembly and installation."),
         pic=("1d", "Unmanned surface vessel on open water"),
     ),
