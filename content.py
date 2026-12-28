@@ -772,7 +772,7 @@ PROJECTS = [
          ]),
 
     dict(slug="trickle-charger", chapter="virtus", code="4.1", title="6S Trickle Charger",
-         lede="A charger for the six-cell drone batteries: my own charger, balance and connector boards in place of wired-together modules.",
+         lede="An end-to-end system for charging drones pending deployment.",
          facts=[("Input", "18 to 32 V"), ("Output", "25.2 V, 2 A"), ("Boards", "3")],
          cover=("4.1f", "3D render of the balance board stacked on the charger board"), header_class="natural cut", pics=[],
          sections=[
