@@ -525,7 +525,7 @@ PROJECTS = [
                  dict(id="crash", level=3, title="The end of chapter 1",
                       text="<p>After the essentials, Barbie got a new headlight and a plaid wrap for the battery. "
                            "Barbie scooter was a hit. And then it hit a ditch.</p>",
-                      video=("barbie-motion", "V1 in motion"),
+                      video=("barbie-motion", "V1 in motion"), say_below=True,
                       photos=[("5.1p", "Looking sharp in plaid"),
                               ("5.1q", "After the crash"),
                               ("5.1r", "Hey, that’s not supposed to be bent!")], h=330),
