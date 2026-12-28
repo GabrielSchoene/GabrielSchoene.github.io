@@ -345,7 +345,7 @@ SHORE_MINE = [
     "Added an addressable relay port for automated power cycling as teams asked for it.",
     "Designed the 3D-printed enclosure and the harness.",
     "Used plug-in headers throughout, so technicians without specialist training could assemble it.",
-    "Assembled 10 of the 15 units in circulation.",
+    "Assembled 10 of the 15+ units in circulation.",
 ]
 SHORE_OTHERS = [  # who, what
     ("Ajinkya Kamat", ["The initial design, which ran the fans from a dedicated DC-DC converter."]),
@@ -592,8 +592,8 @@ PROJECTS = [
     # ---- Field AI
     dict(slug="shore-power", chapter="field", code="3.1", title="Shore Power",
          card="A bench power supply that powers payloads, breaks out Ethernet, and is compatible across various product lines.",
-         lede="A bench supply that gives a robot payload power and Ethernet from one front panel. I contributed to the board, designed the enclosure and harness, and assembled 10 of the 15 units.",
-         facts=[("Units in use", "15"), ("Assembled by me", "10"), ("Output", "48 V DC, 150 W"), ("Board", "165 × 29 mm, 2-layer"), ("Enclosure", "173 × 114 × 71 mm, printed")],
+         lede="A bench supply that gives a robot payload power and Ethernet from one front panel. I contributed to the board, designed the enclosure and harness, and assembled 10 of the 15+ units.",
+         facts=[("Units in use", "15+"), ("Assembled by me", "10"), ("Output", "48 V DC, 150 W"), ("Board", "165 × 29 mm, 2-layer"), ("Enclosure", "173 × 114 × 71 mm, printed")],
          pics=["Render of the Shore Power box: two fan grilles on the lid; Ethernet, DB25, XT30, mains inlet and switch on the front"],
          header_class="natural cut",  # a transparent render: uncropped, with no box behind it
          sections=[
