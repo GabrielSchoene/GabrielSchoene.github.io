@@ -397,7 +397,7 @@ PROJECTS = [
                                  "Added a speaker amp module, which worked."]),
                  ("Result", ["Fits in the car after the chassis change.",
                              "Board area down 67%, from ~43,900 to 14,500 mm².",
-                             "A single connector for each bulkhead.",
+                             "A single header for each bulkhead.",
                              "No splices inside the enclosure."]),
              ]),
              ("# CCM helper", [
