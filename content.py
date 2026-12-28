@@ -80,7 +80,7 @@ CHAPTERS = {
         title="Personal Electric Vehicles",
         card_title="PEVs",
         card_sub="Personal Electric Vehicles",
-        dates="Until I die",
+        dates="Till I die",
         card_pic=("1e", "Pink electric scooter with its new battery pack mounted and charging"),
         hover=("Off the clock I build and ride small electric vehicles. "
                "That includes rebuilding a pink scooter around a battery pack I assembled from individual cells."),
