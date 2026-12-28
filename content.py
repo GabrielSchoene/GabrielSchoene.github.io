@@ -168,7 +168,7 @@ EVO_TABLE = [
     ("short", "Competition", [
         "Dead last",
         "N/A",
-        'Passed technical inspection at the SoCal Shootout. Finished second, the program\'s first podium. '
+        'Finished second, the program\'s first podium. '
         '<a href="competition-debriefs.html">Read the debrief</a>',
     ]),
 ]
