@@ -234,5 +234,4 @@ def lidar_path(css):
 <div class="end"><b>Full system, walking</b><span>True worst case</span></div>
 </div></div>
 </div></div>
-<p class="key">The scans and traces on this page are drawings, not recorded data.</p>
 </div>"""
