@@ -310,7 +310,7 @@ FIELD_ALSO_PIC = ("3c", "Me at a customer deployment")
 # Shore Power page. Labels are drawn by annotate_shore.py: (text, label center, arrow tip), in the render's own pixels.
 SHORE_HERO = "Field/shore/01 Shore Power enclosure.png"
 SHORE_BOARD = [  # code, render, heading, description, labels, lettering size
-    ("3.1c", "Field/shore/03 Shore Power board.png", "From the front: what faces out of the box",
+    ("3.1c", "Field/shore/03 Shore Power board.png", "Front view: what faces out of the box",
      "Render of the interface board from the front, with each outside connector labeled", [
          ("Ethernet in", (250, 430), (372, 574)),
          ("Mains inlet and switch", (1400, 95), (1420, 262)),
