@@ -823,7 +823,7 @@ PROJECTS = [
          ]),
 
     dict(slug="fuse-boards", chapter="virtus", code="4.3", title="Fuse Boards",
-         lede="Fused power distribution in three sizes: my own board in my own enclosure, replacing a commercial fuse block.",
+         lede="Our previous fuse boards took too long to crimp and came in one size, so I made it all into several PCBs with various sizes and indicator LEDs.",
          facts=[("Ports", "4, 6 or 8"), ("Crimps per box", "32 → 4")],
          cover=("4.3a", "3D render of the eight-port board"), header_class="natural cut", pics=[],
          sections=[
