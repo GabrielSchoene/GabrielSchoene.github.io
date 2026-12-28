@@ -214,7 +214,7 @@ HVB_FIXES = [
     ("Relay connectors could be swapped", "One keyed connector for both coils.", [(1448, 522, 1600)], (1420, 28)),
     ("Many lugs stacked on one post*", "High-voltage devices now feed from HVB.", [(715, 892), (1050, 958)], (690, 1150)),
 ]
-HVB_NOTE = "*No inline fuses is a rules violation"  # footer under the photo
+HVB_NOTE = "*No inline fuses in this pack is a rules violation"  # footer under the photo
 HVB_BEFORE = ("2.2b", "Last year's high-voltage enclosure, with each problem and its fix labeled")
 
 # The new pack, labeled the same way.
