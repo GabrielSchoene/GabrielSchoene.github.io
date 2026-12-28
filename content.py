@@ -340,7 +340,7 @@ SHORE_MINE = [
     "Contributed to schematic capture and layout of the board, and specced a few of its components.",
     "Proposed adding the XT30 after recognizing that our 24 V payloads' input range overlaps this supply. "
     "One box now supplies them too, which halved the number of variants to stock.",
-    "Specced a fan and connector that plug into the supply's existing fan drive, instead of adding board complexity.",
+    "Specced a fan and connector that plug into the supply's existing fan drive, instead of adding board complexity as proposed by my colleague.",
     "Added a USB-C laptop charger output to reduce workspace and outlet clutter.",
     "Added an addressable relay port for automated power cycling as teams asked for it.",
     "Designed the 3D-printed enclosure and the harness.",
