@@ -418,7 +418,7 @@ PROJECTS = [
          ]),
     dict(slug="high-voltage-board", chapter="fsae", code="2.2", title="High-Voltage Board",
          card="I owned the consolidation and integration effort to clean up the vehicle's HV systems.",
-         lede="I refreshed a teammate's precharge board into the one board inside the battery: precharge, ready-to-move, high-voltage fusing and CAN.",
+         lede="I refreshed a teammate's precharge board into the one board inside the battery: precharge, ready-to-move, high-voltage fusing and CAN/power distribution.",
          facts=[("Footprint", "56% smaller"), ("Voltage sense noise", "60 to 3 Vpp"), ("Sense SNR at 420 V", "17 to 43 dB"), ("Inline fuses", "7 down to 2"), ("Components", "150")],
          pics=["3D render of my refreshed high-voltage board"],
          header_class="natural cut",  # a transparent render: uncropped, with no box behind it
