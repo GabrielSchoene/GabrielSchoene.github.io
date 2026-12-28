@@ -777,7 +777,7 @@ PROJECTS = [
          cover=("4.1f", "3D render of the balance board stacked on the charger board"), header_class="natural cut", pics=[],
          sections=[
              ("@step", dict(id="before", title="What it replaced",
-                 text=["Off-the-shelf charger and protection modules, wired together by hand.",
+                 text=["Off-the-shelf DC-DC and protection modules, wired together by hand.",
                        "Its output voltage was not stable across temperature: we saw 5+ V when heating the PCB.",
                        "The off-the-shelf protection board only cut off on individual cell overvoltage. It did no balancing.",
                        "It needed one DC-DC converter per battery, which took up a lot of space."],
