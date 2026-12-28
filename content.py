@@ -589,6 +589,7 @@ PROJECTS = [
 
     # ---- Field AI
     dict(slug="shore-power", chapter="field", code="3.1", title="Shore Power",
+         card="A bench power supply that powers payloads, breaks out Ethernet, and is compatible across various product lines.",
          lede="A bench supply that gives a robot payload power and Ethernet from one front panel. I contributed to the board, designed the enclosure and harness, and assembled 10 of the 15 units.",
          facts=[("Units in use", "15"), ("Assembled by me", "10"), ("Output", "48 V DC, 150 W"), ("Board", "165 × 29 mm, 2-layer"), ("Enclosure", "173 × 114 × 71 mm, printed")],
          pics=["Render of the Shore Power box: two fan grilles on the lid; Ethernet, DB25, XT30, mains inlet and switch on the front"],
