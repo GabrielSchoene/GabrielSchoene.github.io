@@ -176,7 +176,7 @@ EVO_TABLE = [
 # "tabs" are shortcuts into the web copy: (label, tab name in lower case, spaces as dashes)
 ESF_FORMS = [
     dict(year="2025", title="2025: our first one", file="AER-2025-ESF.xlsx",
-         points=["The program’s first ESF, and I wrote it."],
+         points=["The program’s first ESF, and I wrote most of it in an 18-hour sprint."],
          tabs=[("Schematics", "ts-schematics"), ("Battery", "accumulator"), ("Precharge", "prechargedischarge"),
                ("Charging", "charging"), ("Shutdown", "shutdown-circuit"), ("Datasheets", "datasheets")]),
     dict(year="2026", title="2026: the judge liked it", file="AER-2026-ESF.xlsx",
