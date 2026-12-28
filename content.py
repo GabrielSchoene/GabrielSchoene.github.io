@@ -355,7 +355,7 @@ SHORE_OTHERS = [  # who, what
 # ------------------------------------------------------------ project pages
 # code is the page number inside its chapter; pics are lettered from it.
 SPRING = dict(
-    problem=["The actuator can only home by driving into its own internal bump stop, and it cannot run at that stop in normal operation. Its operating zero sits a set offset away.",
+    problem=["The actuator homes by driving into an internal bump stop that sits below its operating range.",
              "With a rigid link, neither setting worked. Closed at operating zero, homing forces the throttle sensor past closed. Closed at the bump stop, the engine idles high."],
     fix=["A spring under tension replaces the rigid link. In normal operation it moves the throttle like a link.",
          "When the actuator homes, the throttle stops at closed and the spring takes up the distance from operating zero to the bump stop.",
