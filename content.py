@@ -922,7 +922,7 @@ BOARD_GROUPS = [
     ("Trickle Charger", "An end-to-end system for keeping FPVs topped off.", [
         (1, "charger", "Charger", None),
         (2, "bms", "Balance Board", None),
-        (5, "adapter", "Magnetic Adapter", "Magnetic breakaway: the drone takes off and rips itself free"),
+        (5, "adapter", "Magnetic Adapter", "Magnetic Breakaway"),
     ]),
     ("Fuse Boards", "One channel design, three sizes.", [
         (3, "fuse4", "4 ports", "145 × 97 mm"),
