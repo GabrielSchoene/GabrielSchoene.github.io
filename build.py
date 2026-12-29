@@ -189,7 +189,9 @@ def step(s, where):
         name, d = s["video"]
         clip = (f'<figure class="clip"><video autoplay muted loop playsinline controls preload="metadata" width="720" height="1280" '
                 f'poster="../{stamp(f"files/{name}.jpg")}"><source src="../{stamp(f"files/{name}.mp4")}" type="video/mp4"></video>'
-                f'<figcaption>{d}</figcaption></figure>')
+                + (f'<figcaption>{d}</figcaption>' if d else "") + '</figure>')
+        if s.get("side"):
+            kind = "split"
     if s.get("say_below"):  # the video first, then the words about it
         clip, say = clip + say, ""
     return f'<div class="step {kind}" id="{s["id"]}">{say}{art}{pair}{cabs}{clip}{shots_}</div>'

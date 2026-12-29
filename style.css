@@ -307,6 +307,8 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 .clip { width: min(100%, 340px); }
 .clip video { display: block; width: 100%; height: auto; border-radius: var(--r-s); }
 .clip figcaption { margin-top: 8px; }
+.step.split > .say + .clip { justify-self: end; } /* beside the words: out to the page edge */
+@media (max-width: 640px) { .step.split > .say + .clip { justify-self: center; } }
 /* ---------- ESF page */
 .project .band.slim .wrap { display: block; padding-block: 20px 24px; }
 .slim .back { margin-bottom: 8px; }
