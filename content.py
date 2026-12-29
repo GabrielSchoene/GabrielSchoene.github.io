@@ -898,7 +898,7 @@ PROJECTS = [
                        "Paste a DigiKey or Mouser link and it picks up the manufacturer (MFG), part number (MPN) and other details.",
                        "Check that the 3D model sits right on its footprint, nudge it if not, and save. The part is then in the shared library for every board.",
                        "Since each part carries its MFG and MPN, any board that uses the in-house library gets its BOM automatically from the design files, housings and crimps included.",
-                       "The library had 121 components in the end. The app is <a href=\"https://github.com/TheGabem42/kicad-library-manager\">on GitHub</a>."],
+                       "The library had 121 components in the end. The app is <a href=\"https://github.com/GabrielSchoene/kicad-library-manager\">on GitHub</a>."],
                  photos=[("4.18b", "Importing the same DT13-2P connector: its files on the left, the 3D check on the right"),
                          ("4.18e", "The library, searched for “molex”. Each part shows its 3D model, footprint and symbol")], h=560)),
          ]),
