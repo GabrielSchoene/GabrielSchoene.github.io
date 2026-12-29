@@ -373,7 +373,7 @@ PROJECTS = [
          sections=[("@table", None)]),
 
     dict(slug="safety-board", chapter="fsae", code="2.1", title="Safety Board",
-         card="",  # no words under its picture on the opening page
+         card="After a chassis change meant my team's boards wouldn't fit, I had to repackage the LV system onto a single board.",
          lede="Three safety circuits (BSPD, latch and TSSI) and the car's power distribution on one board, consolidated in a single week over winter break.",
          natural=True,  # show the header photo uncropped
          facts=[("Board area", "67% smaller"), ("Components", "170"), ("Layers", "4"), ("Design time", "1 week")],
