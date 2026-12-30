@@ -12,9 +12,9 @@ TAGLINE = ("Electrical engineer. I design circuit boards, build the hardware aro
            "and test it all the way to installation.")
 HELLO = "Hi, I’m Gabe!"
 # links point at chapters on the opening page
-INTRO = ("I’m an electrical engineer who builds <a href=\"#virtus\">circuit boards</a>, "
+INTRO = ("I’m an electrical engineer who builds <a href=\"#circuit-boards\">circuit boards</a>, "
          "<a href=\"projects/actuator-control-box.html\">subsystems end to end</a>, performs "
-         "<a href=\"projects/gps.html\">root cause analysis</a> and <a href=\"projects/lidar-noise.html\">solves problems empirically</a>. For fun I like to work on "
+         "<a href=\"projects/lidar-noise.html\">root cause analysis</a> and <a href=\"projects/gps.html\">solves problems empirically</a>. For fun I like to work on "
          "<a href=\"#pev\">personal electric vehicles</a>. Follow my journey building things below. "
          "Please click on any project/board that interests you for more info.")
 

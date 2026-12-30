@@ -404,7 +404,7 @@ figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--q
 /* header entries that scroll to their section: the whole entry is clickable */
 .facts .jump { position: relative; }
 .facts .jump a::after { content: ""; position: absolute; inset: 0; }
-#socal, #michigan { scroll-margin-top: 24px; }
+#socal, #michigan, #circuit-boards { scroll-margin-top: 24px; }
 .story .par { margin-bottom: 26px; }
 .par h3, .results h3 { font-size: 1.1rem; margin-bottom: 8px; }
 #socal .results { max-width: 68ch; margin-top: 24px; }

@@ -602,8 +602,8 @@ def defs(items):
     return '<div class="defs">' + "".join(f"<div><h4>{a}</h4>{f'<p>{b}</p>' if isinstance(b, str) else body_html(b)}</div>" for a, b in items) + "</div>"
 
 
-def block(title, html, lead=""):
-    return f'<section class="block"><h3>{title}</h3>{f"<p class=lead>{lead}</p>" if lead else ""}{html}</section>'
+def block(title, html, lead="", anchor=""):
+    return f'<section class="block"{f' id="{anchor}"' if anchor else ""}><h3>{title}</h3>{f"<p class=lead>{lead}</p>" if lead else ""}{html}</section>'
 
 
 def chapter(ch, html):
@@ -631,7 +631,8 @@ def home():
                     + block("Production and field support",f'<div class="split">{defs(C.FIELD_ALSO)}<figure class="me">{pic(*C.FIELD_ALSO_PIC, "index.html", cls="natural")}<figcaption>{C.FIELD_ALSO_PIC[1]}</figcaption></figure></div>'))
 
     virtus = chapter("virtus", block("Circuit boards", board_gestalt(),
-                                     "Fifteen KiCad layouts between September and November 2026, ~370 components in total. Select a project to open it.")
+                                     "Fifteen KiCad layouts between September and November 2026, ~370 components in total. Select a project to open it.",
+                                     anchor="circuit-boards")
                      + block("Virtus projects", tiles(["actuator-control-box", "pcb-library"])))
 
     pev = chapter("pev", block("Builds", tile("barbie-scooter", True)))
