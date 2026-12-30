@@ -243,7 +243,7 @@ def drawers(cols, where):
 
     out = ""
     for kind, title, pairs in cols:
-        names = ["Left half", "Right half"] if len(pairs) > 1 else [""]
+        names = ["Left Half", "Right Half"] if len(pairs) > 1 else [""]
         halves = "".join(f'<div class="pair">{f"<h4>{n}</h4>" if n else ""}{figure(m)}{figure(c)}</div>' for n, (m, c) in zip(names, pairs))
         out += f'<div class="{kind}"><h3>{title}</h3><div class="halves">{halves}</div></div>'
     return f'<div class="drawers">{out}</div>'
@@ -299,7 +299,7 @@ def evo_table(where):
                             for (gen, *_), v in zip(C.EVO_GENS, rest[0]))
             kind = "prose short" if kind == "short" else kind
         rows += f'<tr role="row" class="{kind}"><th role="rowheader" scope="row">{title}</th>{cells}</tr>'
-    return (f'<div class="evo"><h2>What changed</h2><table role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td>{head}</tr></thead><tbody role="rowgroup">{rows}</tbody></table></div>')
+    return (f'<div class="evo"><h2>What Changed</h2><table role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td>{head}</tr></thead><tbody role="rowgroup">{rows}</tbody></table></div>')
 
 
 def debrief_slide(where):
@@ -310,14 +310,14 @@ def debrief_slide(where):
         img = f'<a href="../photos/{code}.jpg">{img}</a>'
     return (f'<div id="socal"><h2>SoCal Shootout 2024</h2>'
             f'<figure class="slide">{img}<figcaption>{d}. Select it to see it full size.</figcaption></figure>'
-            f'<div class="results"><h3>Competition results</h3><p>{C.SOCAL_OUTCOME}</p></div>'
+            f'<div class="results"><h3>Competition Results</h3><p>{C.SOCAL_OUTCOME}</p></div>'
             f'<figure class="team">{pic(team, caption, where, "../")}<figcaption>{caption}</figcaption></figure></div>')
 
 
 def bms_poster(where):
     code, d = "2.5d", "The poster we presented for senior design"
     img = full_size(pic(code, d, where, "../"), code)
-    return f'<div><h2>Our poster</h2><figure class="slide">{img}<figcaption>{d}. Select it to see it full size.</figcaption></figure></div>'
+    return f'<div><h2>Our Poster</h2><figure class="slide">{img}<figcaption>{d}. Select it to see it full size.</figcaption></figure></div>'
 
 
 def michigan(where):
@@ -329,7 +329,7 @@ def michigan(where):
     for title, *par, shot in C.MICHIGAN_ISSUES:
         rows = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in zip(("Problem", "Action", "Result"), par))
         issues += f'<div class="par"><h3>{title}</h3><dl>{rows}</dl>{figure(shot, "shot-of") if shot else ""}</div>'
-    return (f'<section id="michigan"><h2>FSAE Michigan 2026</h2><div>{issues}<div class="results"><h3>Competition results</h3><p>{C.MICHIGAN_OUTCOME}</p></div>'
+    return (f'<section id="michigan"><h2>FSAE Michigan 2026</h2><div>{issues}<div class="results"><h3>Competition Results</h3><p>{C.MICHIGAN_OUTCOME}</p></div>'
             f'{figure(C.MICHIGAN_PIC, "team")}</div></section>')
 
 
@@ -386,11 +386,11 @@ def hvb_photo(title, shot, fixes, note, where):
 
 
 def hvb_fixes(where):
-    return hvb_photo("KZ Battery pack internals", C.HVB_BEFORE, C.HVB_FIXES, C.HVB_NOTE, where)
+    return hvb_photo("KZ Battery Pack Internals", C.HVB_BEFORE, C.HVB_FIXES, C.HVB_NOTE, where)
 
 
 def hvb_after(where):
-    return hvb_photo("MZ Battery pack internals", C.HVB_AFTER, C.HVB_NEW_FIXES, "", where)
+    return hvb_photo("MZ Battery Pack Internals", C.HVB_AFTER, C.HVB_NEW_FIXES, "", where)
 
 
 def hvb_boards(where):
@@ -403,7 +403,7 @@ def hvb_boards(where):
     # column widths follow each picture's width in mm, so both boards show at the same scale
     cols = " ".join(f'{x["pad"][0] + x["size"][0] + x["pad"][1]:g}fr' for x in C.HVB_BOARDS)
     rows = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in C.HVB_COMPARE)
-    return (f'<div class="boardswap"><h2>The board, before and after</h2><div class="pair" style="--cols: {cols}">{figs}</div>'
+    return (f'<div class="boardswap"><h2>The Board, Before and After</h2><div class="pair" style="--cols: {cols}">{figs}</div>'
             f'<div class="keys">{keys}</div>'
             f'<table><thead><tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
@@ -411,7 +411,7 @@ def hvb_boards(where):
 def hvb_mods(where):
     m = C.HVB_MODS
     img = full_size(pic(m["code"], m["desc"], where, "../", "natural"), m["code"])
-    return f'<section class="mods"><h2>The rework at Michigan</h2><div><p>{m["text"]}</p><figure>{img}</figure></div></section>'
+    return f'<section class="mods"><h2>The Rework at Michigan</h2><div><p>{m["text"]}</p><figure>{img}</figure></div></section>'
 
 
 def sb_swap(where):
@@ -437,8 +437,8 @@ def sb_ccm(where):
     box = lambda x, w, name: f'<rect x="{x}" y="8" width="{w}" height="264" rx="6"/>' + text(x + w / 2, 30, name, "strong")
     figs = ""
     for fixed, title, alt in (
-            (False, "The problem: shared return", "Sensors share the return that carries pump current, so the CCM reads the signal minus the voltage drop along that wire"),
-            (True, "The fix: local ground", "Sensors have their own ground wire to the CCM, so the drop on the pump return is no longer in the signal")):
+            (False, "The Problem: Shared Return", "Sensors share the return that carries pump current, so the CCM reads the signal minus the voltage drop along that wire"),
+            (True, "The Fix: Local Ground", "Sensors have their own ground wire to the CCM, so the drop on the pump return is no longer in the signal")):
         end = 338 if fixed else 318  # where the power return starts, at the CCM
         svg = (box(2, 80, "Sensor") + box(122, 140, "Safety board") + box(318, 100, "CCM")
                + wire("M262 62 H318") + text(290, 54, "power")
@@ -486,19 +486,19 @@ def pdb_faults(where):
 
 def shore_who(where):
     others = "".join(f"<h3>{who}</h3>{body_html(what)}" for who, what in C.SHORE_OTHERS)
-    return (f'<div class="who"><h2>Who did what</h2><div><div class="mine"><h3>My work</h3>{body_html(C.SHORE_MINE)}</div>'
+    return (f'<div class="who"><h2>Who Did What</h2><div><div class="mine"><h3>My Work</h3>{body_html(C.SHORE_MINE)}</div>'
             f"<div>{others}</div></div></div>")
 
 
 def shore_board(where):
     figs = "".join(labeled_render(code, d, notes, where, side) for code, _, side, d, notes, _ in C.SHORE_BOARD)
-    return f'<div class="renders"><h2>The board</h2>{figs}</div>'
+    return f'<div class="renders"><h2>The Board</h2>{figs}</div>'
 
 
 def shore_box(where):
     code, _, d, notes, _ = C.SHORE_EXPLODED
     return (f'<div class="renders boxed">{labeled_render(code, d, notes, where)}'
-            f'<div><h2>Printing the box</h2><p>{C.SHORE_PRINTING}</p>{body_html(C.SHORE_BOX_POINTS)}'
+            f'<div><h2>Printing the Box</h2><p>{C.SHORE_PRINTING}</p>{body_html(C.SHORE_BOX_POINTS)}'
             f'<p class="note">{C.SHORE_RENDER_NOTE}</p></div></div>')
 
 
@@ -515,7 +515,7 @@ def tc_blocks(where):
                 f'{wire("magnetic")}{board("adapter", "Female adapter", "On the battery, so it cannot be shorted")}'
                 f'{wire("balance lead")}{board("drone", f"Drone {n}", "Carries the 6S battery")}</div>')
 
-    return ('<div class="blocks"><h2>How it works</h2><div class="flow">'
+    return ('<div class="blocks"><h2>How It Works</h2><div class="flow">'
             f'<div class="source">{box("Power supply", "18 to 32 V")}{wire("")}{board("charger", "Charger board", "One DC-DC converter: capable of CC/CV charging at 2 A")}</div>'
             f'<div class="branches">{branch(1)}{branch(2, "more")}</div></div>'
             '<p class="note">Each extra battery adds a balance board and adapter pair in parallel, not another DC-DC converter. Batteries in parallel share the charger\'s 2 A.</p></div>')
@@ -524,9 +524,9 @@ def tc_blocks(where):
 def spring(where):
     """The throttle's spring coupling: why, an animated before and after, and the printed clamp."""
     s = C.SPRING
-    clamp = step(dict(id="clamp", level=3, title="The clamp", text=s["clamp"], photos=[s["clamp_pic"]], side=True, h=460), where)
-    return (f'<div class="part springs" id="spring-coupling"><h2>The spring coupling</h2>'
-            f'<div class="why"><div><h3>The problem</h3>{body_html(s["problem"])}</div><div><h3>The fix</h3>{body_html(s["fix"])}</div></div>'
+    clamp = step(dict(id="clamp", level=3, title="The Clamp", text=s["clamp"], photos=[s["clamp_pic"]], side=True, h=460), where)
+    return (f'<div class="part springs" id="spring-coupling"><h2>The Spring Coupling</h2>'
+            f'<div class="why"><div><h3>The Problem</h3>{body_html(s["problem"])}</div><div><h3>The Fix</h3>{body_html(s["fix"])}</div></div>'
             f'<link rel="stylesheet" href="../{stamp("spring.css")}">{(ROOT / "spring.svg.html").read_text()}{clamp}</div>')
 
 
@@ -542,8 +542,8 @@ def mount(where):
            + '<text class="boom" x="163" y="147" text-anchor="middle">💥</text>')
     needed = '<rect class="solid" x="10" y="50" width="250" height="180"/>' + motor + hole
     figs = "".join(f'<figure><figcaption>{title}</figcaption><svg viewBox="0 42 270 246" role="img" aria-label="{alt}">{svg}</svg></figure>' for title, alt, svg in (
-        ("What I did", "A screw head in a deep walled hole with infill all around it, cracked at the screw head", was),
-        ("What it needed", "The same block printed as solid plastic", needed)))
+        ("What I Did", "A screw head in a deep walled hole with infill all around it, cracked at the screw head", was),
+        ("What It Needed", "The same block printed as solid plastic", needed)))
     return (f'<div class="step plain mount" id="whoops"><div class="say"><h3>Whoops</h3><p>{C.MOUNT_WHOOPS}</p></div>'
             f'<div class="compare">{figs}</div><p class="note">A cut through the block, not to scale.</p></div>')
 
@@ -565,7 +565,7 @@ def boards_as_projects():
             continue
         sizes = b["size"]
         dims = f"{mm(sizes[0][0])} × {mm(sizes[0][1])} mm" if len(sizes) == 1 else " / ".join(mm(w) for w, _ in sizes) + f" × {mm(sizes[0][1])} mm"
-        sections = [("My involvement", b["bullets"])] + ([b["extra"]] if b["extra"] else [])
+        sections = [("My Involvement", b["bullets"])] + ([b["extra"]] if b["extra"] else [])
         out.append(dict(slug=b["slug"], chapter="virtus", code=f'4.{b["n"]}', title=b["title"], lede=b["lede"],
                         facts=b["facts"] + [("Size", dims), ("Layers", str(b["layers"])), ("Components", b["parts"])],
                         pics=b["pics"], sections=sections, header_class="natural cut", captions=True))
@@ -668,16 +668,16 @@ def home():
 <div class="hello wrap"><div><h1>{C.HELLO}</h1><p>{C.INTRO}</p></div>{pic(*C.PORTRAIT, "index.html", cls="portrait")}</div>
 <div class="tray"><div class="wrap cards">{cards}</div></div></section>"""
 
-    fsae = chapter("fsae", block("Formula SAE projects", tiles(["ampeater-evo", "safety-board", "high-voltage-board", "competition-debriefs", "custom-bms", "esf"]), f"{count("fsae")}, each with its own page.")
-                   + block("Also on the team", defs(C.FSAE_ALSO)))
+    fsae = chapter("fsae", block("Formula SAE Projects", tiles(["ampeater-evo", "safety-board", "high-voltage-board", "competition-debriefs", "custom-bms", "esf"]), f"{count("fsae")}, each with its own page.")
+                   + block("Also on the Team", defs(C.FSAE_ALSO)))
 
-    field = chapter("field", block("Field AI projects", tiles(["shore-power", "gps", "lidar-noise", "humanoid-backpack", "board-repair"]), f"{count("field")}, each with its own page.")
-                    + block("Production and field support",f'<div class="split">{defs(C.FIELD_ALSO)}<figure class="me">{pic(*C.FIELD_ALSO_PIC, "index.html", cls="natural")}<figcaption>{C.FIELD_ALSO_PIC[1]}</figcaption></figure></div>'))
+    field = chapter("field", block("Field AI Projects", tiles(["shore-power", "gps", "lidar-noise", "humanoid-backpack", "board-repair"]), f"{count("field")}, each with its own page.")
+                    + block("Production and Field Support",f'<div class="split">{defs(C.FIELD_ALSO)}<figure class="me">{pic(*C.FIELD_ALSO_PIC, "index.html", cls="natural")}<figcaption>{C.FIELD_ALSO_PIC[1]}</figcaption></figure></div>'))
 
-    virtus = chapter("virtus", block("Circuit boards", board_gestalt(),
+    virtus = chapter("virtus", block("Circuit Boards", board_gestalt(),
                                      "Fifteen KiCad layouts between September and November 2026, ~370 components in total. Select a project to open it.",
                                      anchor="circuit-boards")
-                     + block("Virtus projects", tiles(["actuator-control-box", "pcb-library"])))
+                     + block("Virtus Projects", tiles(["actuator-control-box", "pcb-library"])))
 
     pev = chapter("pev", block("Builds", tile("barbie-scooter", True)))
 

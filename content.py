@@ -4,6 +4,9 @@ Photos are written as (code, description). Until photos/<code>.jpg exists,
 the site shows a placeholder with that code and description.
 Codes: 1 = opening page, 2 = Formula SAE, 3 = Field AI, 4 = Virtus, 5 = PEV.
 "2a" is on a chapter, "2.1a" is on that chapter's first project page.
+
+Section headings and picture titles are in title case ("PCB Workflow", "What I Did"). Captions,
+table labels, link lines and spoken quotes used as headings stay in sentence case.
 """
 
 NAME = "Gabriel Schoene"
@@ -130,7 +133,7 @@ STRIPS = {
 
 # ------------------------------------------------------------- Formula SAE
 FSAE_ALSO = [
-    ("PCB workflow", [
+    ("PCB Workflow", [
         "Moved the team from passing zip files over team Slack to GitHub as central file repository",
         "Migrated from separate BOM and design files to design files owning BOM"
         "<ul><li>Ordering time and missing parts decreased</li></ul>",
@@ -210,11 +213,11 @@ EVO_TABLE = [
 # The forms on the ESF page. The files are in files/; after changing one, run esf_view.py too.
 # "tabs" are shortcuts into the web copy: (label, tab name in lower case, spaces as dashes)
 ESF_FORMS = [
-    dict(year="2025", title="2025: our first one", file="AER-2025-ESF.xlsx",
+    dict(year="2025", title="2025: Our First One", file="AER-2025-ESF.xlsx",
          points=["The program’s first ESF, and I wrote most of it in an 18-hour sprint."],
          tabs=[("Schematics", "ts-schematics"), ("Battery", "accumulator"), ("Precharge", "prechargedischarge"),
                ("Charging", "charging"), ("Shutdown", "shutdown-circuit"), ("Datasheets", "datasheets")]),
-    dict(year="2026", title="2026: the judge liked it", file="AER-2026-ESF.xlsx",
+    dict(year="2026", title="2026: The Judge Liked It", file="AER-2026-ESF.xlsx",
          points=["The judge on our schematics: “well-executed. They are clear and show that requirements are met.”",
                  "The car we took to Michigan."],
          tabs=[("Schematics", "ts-schematics"), ("Battery", "tractive-battery"), ("Precharge", "prechargedischarge"),
@@ -224,19 +227,19 @@ ESF_FORMS = [
 # Schematics shown on the ESF page: (heading, [(picture name in esf/media, title, the tab it is on)])
 # The first of each group is shown full width, the rest two to a row.
 ESF_SCHEMATICS = [
-    ("Schematics I drew in 2026", [
-        ("2026-image1", "Inside the battery", "TS Schematics"),
-        ("2026-image2", "High voltage outside the battery", "TS Schematics"),
-        ("2026-image24", "Shutdown circuit", "Shutdown Circuit"),
-        ("2026-image20", "Charging, high-voltage side", "Charging"),
-        ("2026-image19", "Charging shutdown circuit", "Charging"),
+    ("Schematics I Drew in 2026", [
+        ("2026-image1", "Inside the Battery", "TS Schematics"),
+        ("2026-image2", "High Voltage Outside the Battery", "TS Schematics"),
+        ("2026-image24", "Shutdown Circuit", "Shutdown Circuit"),
+        ("2026-image20", "Charging, High-Voltage Side", "Charging"),
+        ("2026-image19", "Charging Shutdown Circuit", "Charging"),
     ]),
-    ("Schematics I drew in 2025", [
-        ("2025-image2", "Inside the battery", "TS Schematics"),
-        ("2025-image1", "High voltage outside the battery", "TS Schematics"),
-        ("2025-image10", "Shutdown circuit", "Shutdown Circuit"),
-        ("2025-image7", "Charging, high-voltage side", "Charging"),
-        ("2025-image6", "Charging shutdown circuit", "Charging"),
+    ("Schematics I Drew in 2025", [
+        ("2025-image2", "Inside the Battery", "TS Schematics"),
+        ("2025-image1", "High Voltage Outside the Battery", "TS Schematics"),
+        ("2025-image10", "Shutdown Circuit", "Shutdown Circuit"),
+        ("2025-image7", "Charging, High-Voltage Side", "Charging"),
+        ("2025-image6", "Charging Shutdown Circuit", "Charging"),
     ]),
 ]
 
@@ -265,7 +268,7 @@ HVB_AFTER = ("2.2f", "This year's battery, with each improvement labeled")
 # "pad" is the room left and right of the board for labels. Both pictures use the same scale.
 # "circles" are (center, half width, half height).
 HVB_BOARDS = [
-    dict(code="2.2c", label="Before: my teammate's precharge board", desc="The original precharge board, with its voltage sense and identical IR coil connectors circled",
+    dict(code="2.2c", label="Before: My Teammate's Precharge Board", desc="The original precharge board, with its voltage sense and identical IR coil connectors circled",
          src="pics/AER/KZ:MZ/HVB/PCC old board top.png", size=(170.3, 151.7), pad=(13, 2), height_side="left",
          loops=[
              [(40.4, -0.4), (124.7, -0.4), (124.7, 19.5), (97.6, 19.5), (97.6, 35.6), (40.4, 35.6)],
@@ -273,7 +276,7 @@ HVB_BOARDS = [
          circles=[((11.0, 116.5), 11.5, 7.4), ((11.0, 132.0), 11.5, 7.4)],
          notes=[("Voltage sense", (82.5, -3.0), []),
                 ("Identical IR coil\nconnectors", (52.0, 135.0), [(22.8, 118.0), (22.8, 132.0)])]),
-    dict(code="2.2d", label="After: my refresh", desc="The refreshed board, with each change labeled",
+    dict(code="2.2d", label="After: My Refresh", desc="The refreshed board, with each change labeled",
          src="pics/AER/KZ:MZ/HVB/PCC new board top.png", size=(123.5, 151.7), pad=(44, 53), height_side="right",
          loops=[
              [(40.9, 0.7), (85.4, 0.7), (85.4, 12.2), (88.2, 12.2), (88.2, 55.5), (40.9, 55.5)],
@@ -316,12 +319,12 @@ DEBRIEF_SLIDE = ("2.3d", "Team debrief slide after the 2024 SoCal Shootout, list
 DEBRIEF_TEAM_PIC = ("2.4j", "The team with Evo at the SoCal Shootout, November 2024")  # same photo as on the Evo page
 # (issue, problem, action, result, (photo code, caption) or None)
 MICHIGAN_ISSUES = [
-    ("Contactors would not close",
+    ("Contactors Would Not Close",
      "Both contactors would not close.",
      "Used the low-voltage sense I had added to the high-voltage board to diagnose a contactor brownout, then raised the low-voltage bus from 12 V to 14 V to compensate.",
      "The car started the morning of competition for the first time.",
      None),
-    ("Battery leakage",
+    ("Battery Leakage",
      "Failed battery inspection on a new limit for leakage between the contactor poles.",
      "Reworked the voltage dividers on the high-voltage board to use more than 50 MΩ total resistance. The very low input bias current op-amp I had specified kept the readings accurate.",
      "Passed battery re-inspection the next day.",
@@ -333,19 +336,19 @@ MICHIGAN_PIC = ("2.3e", "The team with the car at FSAE Michigan")
 
 # ---------------------------------------------------------------- Field AI
 FIELD_ALSO = [
-    ("Deployment support", "Supported the deployment team on site with customers."),
-    ("Off-road test days", ["Drove the chase vehicle behind an autonomous side-by-side, and recovered it when needed.",
+    ("Deployment Support", "Supported the deployment team on site with customers."),
+    ("Off-Road Test Days", ["Drove the chase vehicle behind an autonomous side-by-side, and recovered it when needed.",
                             "Performed maintenance and repairs on company vehicles.",
                             "Towed the 39 ft base station/vehicle trailer to demo sites."]),
     ("Manufacturing", "Cable parties: crimped cables all day."),
-    ("Bring-up", "Brought up and debugged payloads over SSH on Linux."),
+    ("Bring-Up", "Brought up and debugged payloads over SSH on Linux."),
 ]
 FIELD_ALSO_PIC = ("3c", "Me at a customer deployment")
 
 # Shore Power page. Labels are drawn by annotate_shore.py: (text, label center, arrow tip), in the render's own pixels.
 SHORE_HERO = "Field/shore/01 Shore Power enclosure.png"
 SHORE_BOARD = [  # code, render, heading, description, labels, lettering size
-    ("3.1c", "Field/shore/03 Shore Power board.png", "Front view: what faces out of the box",
+    ("3.1c", "Field/shore/03 Shore Power board.png", "Front View: What Faces Out of the Box",
      "Render of the interface board from the front, with each outside connector labeled", [
          ("Ethernet in", (250, 430), (372, 574)),
          ("Mains inlet and switch", (1400, 95), (1420, 262)),
@@ -353,7 +356,7 @@ SHORE_BOARD = [  # code, render, heading, description, labels, lettering size
          ("XT30 to Unitree payloads: power only", (1540, 775), (1231, 634)),
          ("DB25 to Spot payloads: 48 V and Ethernet", (1000, 950), (850, 826)),
      ], 40),
-    ("3.1d", "Field/shore/04 Shore Power board - rear.png", "Rear: what wires to the power supply",
+    ("3.1d", "Field/shore/04 Shore Power board - rear.png", "Rear: What Wires to the Power Supply",
      "Render of the interface board from the back, with the two headers that wire to the power supply labeled", [
          ("J1: switched mains to the supply", (470, 660), (466, 505)),
          ("J3: 48 V back from the supply", (1085, 850), (1270, 704)),
@@ -384,7 +387,7 @@ SHORE_MINE = [
 ]
 SHORE_OTHERS = [  # who, what
     ("Ajinkya Kamat", ["The initial draft, which ran the fans from a dedicated DC-DC converter."]),
-    ("Off the shelf (COTS)", ["The 48 V, 150 W AC/DC supply."]),
+    ("Off the Shelf (COTS)", ["The 48 V, 150 W AC/DC supply."]),
 ]
 
 # ------------------------------------------------------------ project pages
@@ -417,15 +420,15 @@ PROJECTS = [
          pics=["The safety board with each function outlined: BSPD, latch, TSSI, power out, DC-DC converter, speaker amp and CCM helper"],
          sections=[
              ("Why", "<p>A late chassis change to pass the FSAE template check left far less room for the low-voltage electronics. Brake plausibility (BSPD), fault latching, status lights (TSSI) and power distribution each had their own board, and they no longer fit.</p>"),
-             ("My scope", "<ul><li>The layout that puts the safety circuits and the DC-DC converter on one board.</li>"
+             ("My Scope", "<ul><li>The layout that puts the safety circuits and the DC-DC converter on one board.</li>"
                           "<li>Respecified several components for tighter packaging.</li>"
                           "<li>Its connectors and how they meet the harness.</li>"
                           "<li>The CCM helper: sensor connectors, filtering, a local ground and an amp module.</li></ul>"
                           "<p>Teammates designed the BSPD, latch, and TSSI circuits.</p>"),
-             ("# Before and after", [
+             ("# Before and After", [
                  ("@sb_swap", None),
                  ("@sb_wires", None),
-                 ("What I did", ["Completed the layout of 3 existing circuits and the DC-DC converter as a single dense 4-layer board.",
+                 ("What I Did", ["Completed the layout of 3 existing circuits and the DC-DC converter as a single dense 4-layer board.",
                                  "Designed around bulkheads and connector destinations, not connector functions.",
                                  "Keyed the shutdown connectors so a wiring mistake cannot bypass the safety loop.",
                                  "Added hardware low-pass filters to reduce sensor noise.",
@@ -435,19 +438,19 @@ PROJECTS = [
                              "A single header for each bulkhead.",
                              "No splices inside the enclosure."]),
              ]),
-             ("# CCM helper", [
-                 ("Why here?", "<p>A planned revision of the CCM, the car's main computer board, was descoped, so the safety board took on its improvements.</p>"),
-                 ("What we added", ["The sensor connectors.",
+             ("# CCM Helper", [
+                 ("Why Here?", "<p>A planned revision of the CCM, the car's main computer board, was descoped, so the safety board took on its improvements.</p>"),
+                 ("What We Added", ["The sensor connectors.",
                                     "Hardware low-pass filters on pedal position sensors, brake pressure sensors, wheel and shock sensors and the speaker signal.",
                                     "An amp module, since the previous amp design didn't work."]),
-                 ("The problem", "<p>The CCM takes its power from the safety board. When a pump or another output switches on, its current drops voltage along the return wire, which shifts the CCM's ground against the board's reference.</p>"),
-                 ("The fix", "<p>A separate local ground on the safety board for the sensors and their filters: a quiet return to the CCM that carries no load current.</p>"),
+                 ("The Problem", "<p>The CCM takes its power from the safety board. When a pump or another output switches on, its current drops voltage along the return wire, which shifts the CCM's ground against the board's reference.</p>"),
+                 ("The Fix", "<p>A separate local ground on the safety board for the sensors and their filters: a quiet return to the CCM that carries no load current.</p>"),
                  ("@sb_ccm", None),
              ]),
-             ("# The finished board", [("@sb_board", None)]),
-             ("# My first latch design", [
-                 ("What I did", "<p>I designed the first latch using SR latches, tested it on a breadboard and then built a soldered version.</p>"),
-                 ("What came next", "<p>I passed the project to another member, who eventually redesigned it using simpler DPST relays. That is the latch on the board today.</p>"),
+             ("# The Finished Board", [("@sb_board", None)]),
+             ("# My First Latch Design", [
+                 ("What I Did", "<p>I designed the first latch using SR latches, tested it on a breadboard and then built a soldered version.</p>"),
+                 ("What Came Next", "<p>I passed the project to another member, who eventually redesigned it using simpler DPST relays. That is the latch on the board today.</p>"),
                  ("@sb_latch", None),
              ]),
          ]),
@@ -461,7 +464,7 @@ PROJECTS = [
              ("@hvb_fixes", None),
              ("@hvb_after", None),
              ("@hvb_boards", None),
-             ("What I did", ["Consolidated precharge, ready-to-move circuit, high-voltage fusing and the CAN wiring onto one 2-layer board.",
+             ("What I Did", ["Consolidated precharge, ready-to-move circuit, high-voltage fusing and the CAN wiring onto one 2-layer board.",
                              "Improved component quality and tighter layout resulted in voltage sense noise dropping from 60 V to 3 V peak to peak.",
                              "Added TVS, eliminating previous year's CAN transceiver failures.",
                              "Keyed the connectors so high and low voltage cannot be swapped.",
@@ -485,14 +488,14 @@ PROJECTS = [
                "Debugging communication with a logic analyzer"],
          sections=[
              ("Why", "<p>The car's off-the-shelf Orion BMS 2 took up ~20% of the high-voltage battery's volume, needed more than 400 hand crimps and meant routing over 200 high-voltage wires.</p>"),
-             ("What I did", ["Did the 4-layer layout of the BMS board and hand-soldered it.",
+             ("What I Did", ["Did the 4-layer layout of the BMS board and hand-soldered it.",
                              "Soldered six TI BQ79656-Q1 monitoring ICs by hand, each a 64-pin HTQFP (10\u00a0×\u00a010 mm, 0.5 mm pitch)."]),
-             ("What I didn’t do", ["Parts of the schematic capture and speccing were done by my teammate.",
+             ("What I Didn’t Do", ["Parts of the schematic capture and speccing were done by my teammate.",
                                    "Teammates handled the firmware."]),
              ("Results", ["Got the chip to wake.",
                           "Verified that signals crossed the isolation.",
                           "The chip did not respond. Possible causes: a missing protection resistor or a poor ground tie."]),
-             ("What I learned", ["Practiced PCB design in Altium.",
+             ("What I Learned", ["Practiced PCB design in Altium.",
                                  "Learned to use rooms to repeat chunks of a circuit."]),
              ("@bms_poster", None),
          ]),
@@ -510,7 +513,7 @@ PROJECTS = [
          covers=[("5.1t", "V1 leaning hard into a corner at night, its rider in a helmet and pads"),
                  ("5.1a", "V2 of the Barbie scooter, with its battery strapped in the footwell")],
          sections=[
-             ("@group", dict(id="v1", title="V1: the purple one", steps=[
+             ("@group", dict(id="v1", title="V1: The Purple One", steps=[
                  dict(id="v1-battery", level=3, title="Powered by a Chevy Volt",
                       text="<p>V1 Barbie scooter was jank. I had some old Chevy Volt cells that I duct taped and strapped into a pack. "
                            "The motor mount was a block of wood and a steel plate I had found. Despite its jank, it could push 6 kW (8 hp), "
@@ -520,10 +523,10 @@ PROJECTS = [
                                        "Yes, it’s jank. This pack is long retired."),
                               ("5.1n", "The BMS installed"),
                               ("5.1o", "Early powertrain close-up")], grid=True),
-                 dict(id="mount-one", level=3, title="The 2x4 mount",
+                 dict(id="mount-one", level=3, title="The 2x4 Mount",
                       text="<p>A plate with holes I drilled, on a block of 2x4. It was a bit crooked, but it worked fine.</p>",
                       photos=[("5.1l", "The teal plate, on its block of 2x4")], h=300),
-                 dict(id="mount-two", level=3, title="The limiting factor: chain slippage",
+                 dict(id="mount-two", level=3, title="The Limiting Factor: Chain Slippage",
                       text="<p>On the old mount, the motor couldn’t put out full torque without the chain slipping. The motor wasn’t quite "
                            "parallel to the hub, and the chain got loose as it stretched. It was time to retire the 2x4.</p>"
                            "<p>After some back-of-the-envelope math, I figured printing a plate was viable with some reasonable margin. "
@@ -558,7 +561,7 @@ PROJECTS = [
                          ("Motor mount", "2x4, then 3D printed"),
                      ]),
                  ], note="Motor and controller ratings are the makers’."),
-                 dict(id="crash", level=3, title="The end of chapter 1",
+                 dict(id="crash", level=3, title="The End of Chapter 1",
                       text="<p>After the essentials, Barbie got a new headlight and a plaid wrap for the battery. "
                            "Barbie scooter was a hit. And then it hit a ditch.</p>",
                       video=("barbie-motion", "V1 in motion"), say_below=True,
@@ -567,11 +570,11 @@ PROJECTS = [
                               ("5.1r", "Hey, that’s not supposed to be bent!")], h=330),
              ])),
              ("@group", dict(id="v2", title="Barbie V2 “Barbinator”", steps=[
-                 dict(id="transplant", level=3, title="The transplant",
+                 dict(id="transplant", level=3, title="The Transplant",
                       text="<p>V1 came apart on the garage floor, and a pink Razor took its place. "
                            "The Chevy battery had discharged to 1 V per cell and was deemed totaled.</p>",
                       photos=[("5.1s", "V1’s bare frame in front, V2 behind it")], h=480),
-                 dict(id="battery", level=3, title="A new battery in a weekend",
+                 dict(id="battery", level=3, title="A New Battery in a Weekend",
                       text=["160 Molicel P42A cells in 3D-printed holders.",
                             "Spot-welded copper busbars, using a kWeld.",
                             "Insulated it all with polyimide tape and fish paper.",
@@ -580,7 +583,7 @@ PROJECTS = [
                               ("5.1c", "The pack opened out"),
                               ("5.1h", "Folded together"),
                               ("5.1i", "In its box")], h=300),
-                 dict(id="current", level=3, title="How much current can it take?",
+                 dict(id="current", level=3, title="How Much Current Can It Take?",
                       text=["<b>Cell limit:</b> 45 A per cell, so 360 A for 8 in parallel, on paper.",
                             "<b>Copper per cell:</b> 0.1 mm × 21 mm is 2.1 mm², about 14 AWG. A wire table rates that at 32 A in chassis wiring, "
                             "and it likely does better with the cell as a big heat sink.",
@@ -633,10 +636,10 @@ PROJECTS = [
          header_class="natural cut",  # a transparent render: uncropped, with no box behind it
          sections=[
              ("Why", "<p>Colleagues needed to power a payload and connect it to a network on the bench.</p>"),
-             ("How it works", "<p>A switched inlet feeds a COTS 48 V AC/DC supply inside the box. The interface board supplies 48 V and breaks out Ethernet for Boston Dynamics Spot payloads through one DB25 connector, and Unitree payloads with an XT30 for power only.</p>"),
+             ("How It Works", "<p>A switched inlet feeds a COTS 48 V AC/DC supply inside the box. The interface board supplies 48 V and breaks out Ethernet for Boston Dynamics Spot payloads through one DB25 connector, and Unitree payloads with an XT30 for power only.</p>"),
              ("@shore_who", None),
              ("@shore_board", None),
-             ("Board layout", ["Mains stays at one end, at least 5.4 mm from any low-voltage copper.",
+             ("Board Layout", ["Mains stays at one end, at least 5.4 mm from any low-voltage copper.",
                                "48 V reaches the payload over four DB25 pins, with four more for the return.",
                                "All eight Ethernet traces are 37.0 mm, matched within 0.05 mm, on one layer with no vias."]),
              ("@shore_box", None),
@@ -648,21 +651,21 @@ PROJECTS = [
          sections=[
              ("Why", "<p>The project called for navigating by GPS waypoints, and reported position uncertainty was above 30 m. Until that was fixed, the software team could not move forward. "
                      "The success of this project was a legitimate blocker to winning a contract, and they trusted the intern to solve their EMI issues.</p>"),
-             ("@step", dict(id="antennas", title="Antennas and ground planes",
+             ("@step", dict(id="antennas", title="Antennas and Ground Planes",
                  text=["Specced and experimented with various antennas.",
                        "Fabricated metal ground planes to go under them, and tried different shapes and positions."],
                  photos=[("3.2c", "Two antennas on different ground planes, with a third plate being tried by hand")], side=True)),
-             ("@step", dict(id="cameras", title="Biggest findings: USB cameras, fiber and shielding",
+             ("@step", dict(id="cameras", title="Biggest Findings: USB Cameras, Fiber and Shielding",
                  text=["I tracked the interference down to the payload's USB 3 cameras. USB 3 is a known source of radio noise.",
                        "Replaced the copper USB cables with fiber. Copper can radiate noise along its whole length, while fiber carries the data as light.",
                        "Added shielding."],
                  photos=[("3.2d", "Foil shielding over the front camera during testing, below the GPS antenna")], side=True)),
-             ("@step", dict(id="grounding", title="Grounding, and what I know now",
+             ("@step", dict(id="grounding", title="Grounding, and What I Know Now",
                  text=["I bonded the plates and cameras to the robot body, scraping off paint where the contact had to be good, and ran a wire from there to electrical ground.",
                        "I now recognize that the connection to electrical ground was not needed. A ground plane works by being a conductive surface under the antenna, whether or not it is wired to the circuit's ground."],
                  photos=[("3.2b", "My grounding sketch from the time. Orange: bolted through paint (weak ground). Pink: bolted with the paint removed (strong ground). "
                                   "Green: ground wire. Magenta: shielded USB cable. Blue: RealSense cameras.")], h=520)),
-             ("Empirical, not first principles", "<p>This was an exercise in empirical engineering rather than a first-principles approach. "
+             ("Empirical, Not First Principles", "<p>This was an exercise in empirical engineering rather than a first-principles approach. "
                                                 "I had acquired <cite>Grounds for Grounding: A Circuit-to-System Handbook</cite> and intended to read it, "
                                                 "but the nature of the deadlines didn't leave time, so I pivoted to informed empirical engineering.</p>"),
              ("@step", dict(id="result", title="Result",
@@ -680,10 +683,10 @@ PROJECTS = [
          facts=[("Requirements to shipped", "Under 1 week"), ("Worked", "Independently")],
          pics=["A humanoid robot wearing the Field AI backpack, walking across a construction site"],
          sections=[
-             ("What I did", ["Collected requirements from stakeholder who was working remote.",
+             ("What I Did", ["Collected requirements from stakeholder who was working remote.",
                              "Gathered and repackaged the payload electronics into backpack form factor.",
                              "Packaged and shipped finished prototype to stakeholder."]),
-             ("@step", dict(id="made", title="What I made", text="", h=680,
+             ("@step", dict(id="made", title="What I Made", text="", h=680,
                  photos=[("3.6c", "Open: the payload electronics, antenna and cellular router packed into the backpack", False),
                          ("3.6b", "With the enclosure closed up", False)])),
          ]),
@@ -692,7 +695,7 @@ PROJECTS = [
          facts=[("Boards recovered", "10+"), ("Value", "~$15K")],
          cover=("3.5d", "Fifteen power distribution boards laid out in rows"), pics=[], header_class="natural",
          sections=[
-             ("My scope", ["Debugged faulty boards down to the component, performing component-level repairs.",
+             ("My Scope", ["Debugged faulty boards down to the component, performing component-level repairs.",
                            "Reworked them by hand: microcontrollers, power supply parts, MOSFETs and SMD connectors.",
                            "Reflashed the firmware after replacing a microcontroller.",
                            "I did not design this board, but I became one of the two people at the company who knew it best."]),
@@ -710,13 +713,13 @@ PROJECTS = [
          cover=("4.15i", "A finished box on the bench with the lid off, actuators and wiring visible"), pics=[],
          header_class="natural", card_cover=("4.15j", "A finished box from above with the lid off: three actuators, their wiring and the breakout board"),
          sections=[
-             ("@step", dict(id="before", title="What it replaced",
+             ("@step", dict(id="before", title="What It Replaced",
                  text=["This is the old throttle actuator enclosure. It is typical of the problems in the other vessel interface builds.",
                        "Its wiring was spliced by hand.",
                        "Its relay was a generic module that melted, and it needed splices and screw terminals."],
                  renders=[("4.15g", "The generic relay module it replaced")], captions=True,
                  photos=[("4.15e", "The old throttle box with the lid off")], h=560)),
-             ("@step", dict(id="scope", title="My scope",
+             ("@step", dict(id="scope", title="My Scope",
                  text=["<b>Enclosure:</b> modeled the box and actuator mounts in SolidWorks: 27 sheet-metal pieces from 21 designs, and 8 printed parts.",
                        "<b>Electronics:</b> designed the <a href=\"#control-board\">breakout board</a> that every actuator plugs into, with the control relays integrated.",
                        "<b>Harness:</b> crimped and installed the Mini-Fit Jr. and Deutsch connectors for 3 units.",
@@ -726,7 +729,7 @@ PROJECTS = [
                        "<b>Homing limit:</b> the actuator has to home below its active zone. I added a <a href=\"#spring-coupling\">spring coupling</a>, "
                        "so it can home without damaging the throttle sensor, and without revving the engine if the actuator blacks out."],
                  renders=[("4.15b", "Exploded CAD view of the enclosure")])),
-             ("@step", dict(id="control-board", title="The breakout board", n=6,
+             ("@step", dict(id="control-board", title="The Breakout Board", n=6,
                  text=["Takes commands from a CAN node and carries power and control signals to the actuators.",
                        "Fuses, relays and their drivers are on the board, so nothing is spliced in between.",
                        "The relays are correctly specced; the previous relays melted.",
@@ -734,10 +737,10 @@ PROJECTS = [
                  renders=[("4.6a", "3D render of the breakout board")],
                  photos=[("4.6b", "CAD of the board in the box, beside the CAN node that commands it")], h=567)),
              ("@spring", None),
-             ("@step", dict(id="in-motion", title="In motion",
+             ("@step", dict(id="in-motion", title="In Motion",
                  text=["Two boxes on the bench with their lids off, moving their actuators."],
                  video=("vibe-motion", ""), side=True)),
-             ("@step", dict(id="hatch-controller", title="The hatch controller",
+             ("@step", dict(id="hatch-controller", title="The Hatch Controller",
                  text=["My first hatch enclosure had a similar problem: its power was spliced with lever connectors inside a small printed box.",
                        "The same breakout board now runs the hatch controller, with no layout change.",
                        "Swapping one vertical header for a right-angle one mirrors the pinout, so both systems share one harness design."],
@@ -750,43 +753,43 @@ PROJECTS = [
          facts=[("Board designs", "6"), ("Merged into the module", "4"), ("Designed", "September to November 2026")],
          cover=("4.7a", "3D render of the input module"), header_class="natural cut", pics=[],
          sections=[
-             ("@step", dict(id="problem", title="The problem", text="",
+             ("@step", dict(id="problem", title="The Problem", text="",
                  photos=[("4.12c", "The flight controller box wired by hand, with splices and an external DC-DC converter. My early converter board is included in this image, at the top right.")], h=700)),
-            ("@timeline", [("Early September", "RS-232 converter v1", "rs232", "rs"), ("Early September", "RS-232 converter v2", "rs232-isolated", "rsiso"),
-                            ("Mid October", "CAN isolator", "can-isolator", "can"), ("Late October", "Power input", "power-input", "power"),
-                            ("Late October", "Bulkheads", "bulkheads", "bulk"), ("Early November", "Input module", "input-module", "fc")]),
-             ("@group", dict(id="rs232", when="Early September", title="RS-232 to TTL level shifter", steps=[
-                 dict(id="rs232-before", level=3, title="What it replaced",
+            ("@timeline", [("Early September", "RS-232 Converter v1", "rs232", "rs"), ("Early September", "RS-232 Converter v2", "rs232-isolated", "rsiso"),
+                            ("Mid October", "CAN Isolator", "can-isolator", "can"), ("Late October", "Power Input", "power-input", "power"),
+                            ("Late October", "Bulkheads", "bulkheads", "bulk"), ("Early November", "Input Module", "input-module", "fc")]),
+             ("@group", dict(id="rs232", when="Early September", title="RS-232 to TTL Level Shifter", steps=[
+                 dict(id="rs232-before", level=3, title="What It Replaced",
                       text="<ul><li>An off-the-shelf breakout board and adapter</li></ul>"
-                           "<h3>Why it needed replacing</h3>"
+                           "<h3>Why It Needed Replacing</h3>"
                            "<ul><li>Dupont connectors lack a mechanical locking mechanism</li>"
                            "<li>Screw terminals can back out</li>"
                            "<li>Easy to misconnect screw terminals</li>"
                            "<li>Physically bulky implementation</li></ul>",
                       photos=[("4.12d", "Before: a breakout board on a screw-terminal adapter")], side=True),
-                 dict(id="rs232-v1", level=3, title="RS-232 converter v1", n=12,
+                 dict(id="rs232-v1", level=3, title="RS-232 Converter v1", n=12,
                       text=["My first board at Virtus, designed in two days.",
                             "A MAX3243 converts RS-232 to logic-level serial, behind a sealed M12 connector. It is the same chip the adapter above used.",
                             "With no screw terminals, it is more reliable and easier to assemble."],
                       compare=[("4.12a", "Top of v1"), ("4.12b", "Bottom of v1")]),
-                 dict(id="rs232-isolated", level=3, title="RS-232 converter v2", n=11,
+                 dict(id="rs232-isolated", level=3, title="RS-232 Converter v2", n=11,
                       text=["I recognized a ground loop, so I made an isolated version.",
                             "An ADM3251E isolates both the signal and its power in one chip, with headers to bypass the isolation.",
                             "The BOM got simpler: the new IC needs only 6 passives, all the same 100 nF capacitor, against 7 passives in three values on v1. That was great, since I was hand-assembling v2 for a time."],
                       compare=[("4.11a", "Top of v2"), ("4.11b", "Bottom of v2")]),
              ])),
-             ("@group", dict(id="can-isolator", when="Mid October", title="CAN isolator", steps=[
-                 dict(id="can-before", level=3, title="What it replaced",
+             ("@group", dict(id="can-isolator", when="Mid October", title="CAN Isolator", steps=[
+                 dict(id="can-before", level=3, title="What It Replaced",
                       text=["An isolator in its own 213 × 118 × 54 mm enclosure, not counting its feet, with its own harness.",
                             "It cost $600."],
                       photos=[("4.10c", "The old CAN isolator box on the vessel, outlined")], side=True),
-                 dict(id="can-board", level=3, title="My board", n=10,
+                 dict(id="can-board", level=3, title="My Board", n=10,
                       text=["Replaced that existing enclosure with a board, removing the entire enclosure and its associated harness.",
                             "An isolated CAN repeater based on TI's TIDA-01487 reference design, moved from Altium to a 4-layer KiCad layout."],
                       callout=("About 95% saved", "Not counting an enclosure."),
                       compare=[("4.10a", "Top of the CAN isolator"), ("4.10b", "Bottom of the CAN isolator")]),
              ])),
-             ("@step", dict(id="power-input", when="Late October", title="Power input", n=4,
+             ("@step", dict(id="power-input", when="Late October", title="Power Input", n=4,
                  text=["Two isolated DC-DC converters make two 5 V supplies from 9 to 36 V.",
                        "Removed the splicing to an off-the-shelf (COTS) DC-DC converter.",
                        "Supplies the isolated power for the CAN isolator."],
@@ -798,13 +801,13 @@ PROJECTS = [
                  compare=[("4.8d", "Front of the bulkhead board"), ("4.8e", "Back of the bulkhead board")],
                  photos=[("4.8c", "Before: an M12 pigtail wired by hand"),
                          ("4.8b", "Sealed connectors on the flight controller box on the vessel")], h=320)),
-            ("@step", dict(id="input-module", when="Early November", title="Input module", n=7,
+            ("@step", dict(id="input-module", when="Early November", title="Input Module", n=7,
                  text=["Separate boards still meant harnesses between them, so I merged the bulkheads, power input, isolated RS-232 and CAN isolator into one.",
                        "Done in under a day by reusing the routed circuits from all four.",
                        "Removed three boards, the harnesses between them and a separate converter mount."],
                  renders=[("4.7a", "3D render of the input module")],
                  photos=[("4.7e", "Three input modules built and harnessed on the bench")])),
-             ("@step", dict(id="functions", title="What the input module does",
+             ("@step", dict(id="functions", title="What the Input Module Does",
                  text="<p>The isolated RS-232 converter (v2), CAN isolator, power input and bulkheads all live on the input module. This is where each of them ended up.</p>",
                  compare=[("4.7c", "Front of the input module"), ("4.7d", "Back of the input module")])),
          ]),
@@ -814,7 +817,7 @@ PROJECTS = [
          facts=[("Input", "18 to 32 V"), ("Output", "25.2 V, 2 A"), ("Boards", "3")],
          cover=("4.1f", "3D render of the balance board stacked on the charger board"), header_class="natural cut", pics=[],
          sections=[
-             ("@step", dict(id="before", title="What it replaced",
+             ("@step", dict(id="before", title="What It Replaced",
                  text=["Off-the-shelf DC-DC and protection modules, wired together by hand.",
                        "Its output voltage was not stable across temperature: we saw 5+ V when heating the PCB.",
                        "The off-the-shelf protection board only cut off on individual cell overvoltage. It did no balancing.",
@@ -822,7 +825,7 @@ PROJECTS = [
                  callout=("Both fixed on my board", "It balances the cells, and the charger's output voltage is rated to ±1.5% (±0.38 V at 25.2 V) over temperature (LT8390 datasheet)."),
                  photos=[("4.1e", "The original trickle charger")], side=True)),
              ("@tc_blocks", None),
-             ("@step", dict(id="charger", title="Charger board", n=1,
+             ("@step", dict(id="charger", title="Charger Board", n=1,
                  text=["Built around the LT8390, which can step the input up or down to hold the charge voltage.",
                        "Constant-current, constant-voltage charging at 25.2 V, 2 A.",
                        "Fixed 300 kHz switching frequency, with four 60 V MOSFETs.",
@@ -830,7 +833,7 @@ PROJECTS = [
                        "I hand-soldered the QFN-28 controller.",
                        'MOSFET ringing <a href="#bring-up">verified with an oscilloscope</a>.'],
                  renders=[("4.1a", "3D render of the charger board")])),
-             ("@step", dict(id="balance-board", title="Balance board", n=2,
+             ("@step", dict(id="balance-board", title="Balance Board", n=2,
                  text=["Two BQ77915 protection ICs, stacked to cover six cells. It plugs straight onto the charger.",
                        "Controls charging only, so a protection trip cannot cut power to a drone in use.",
                        "An ideal-diode charge path allows full charge with minimal loss.",
@@ -838,21 +841,21 @@ PROJECTS = [
                        "Schematic to fabrication files in ~2 days.",
                        "I hand-soldered the TSSOP-24 parts."],
                  renders=[("4.2a", "3D render of the balance board")])),
-             ("@step", dict(id="adapter", title="Magnetic battery adapter", n=5,
+             ("@step", dict(id="adapter", title="Magnetic Battery Adapter", n=5,
                  text=["Adapts a six-cell battery to a magnetic connector.",
                        "Two per drone: male on the charger lead, female on the battery, so the battery side cannot be shorted.",
                        "The board is designed to avoid soldering to individual pins."],
                  renders=[("4.5a", "3D render of the magnetic adapter")],
                  photos=[("4.5c", "The magnetic connector, male and female halves, as sold"),
                          ("4.5b", "The adapter on the charger's balance lead")], h=300)),
-             ("@step", dict(id="bring-up", title="Bring-up and evaluation",
+             ("@step", dict(id="bring-up", title="Bring-Up and Evaluation",
                  text=["Three of the first four boards worked at first power-up.",
                        "Only the most egregious ringing measurements are shown here. I checked that we did not exceed the maximum VGS or VDS.",
                        "I did not check for shoot-through, because the inferred efficiency was high:<ul><li>Very low idle power draw without load.</li><li>Under load, power draw was very close to expected.</li><li>Little heating under prolonged load.</li></ul>",
                        "With more time and a differential probe, I would love to verify that the dead time was sufficient.",
                        "In hindsight, I would put the DC-DC driver under the switches. My longest gate trace was 40 mm, which was likely the cause of the excessive ringing."],
                  photos=[("4.1c", "Drain-source voltage on the oscilloscope"), ("4.1d", "Gate-source voltage on the oscilloscope")])),
-             ("@step", dict(id="enclosure", title="In its enclosure",
+             ("@step", dict(id="enclosure", title="In Its Enclosure",
                  text="<p>The charger and balance board stack inside one printed box, with the balance lead coming out of the side.</p>",
                  photos=[("4.1b", "The charger with the balance board stacked on top"),
                          ("4.2b", "Both boards inside the printed enclosure"),
@@ -864,20 +867,20 @@ PROJECTS = [
          facts=[("Ports", "4, 6 or 8"), ("Crimps per box", "32 → 4")],
          cover=("4.3a", "3D render of the eight-port board"), header_class="natural cut", pics=[],
          sections=[
-             ("@step", dict(id="previous", title="The previous design",
+             ("@step", dict(id="previous", title="The Previous Design",
                  text=["Built around an off-the-shelf Blue Sea fuse block. I did the CAD for this box.",
                        "A pain to wire and crimp: 32 crimps in an eight-port box."],
                  photos=[("4.3e", "My CAD of the previous box with its fuse block"),
                          ("4.3b", "The previous eight-port box on the vessel"),
                          ("4.3f", "A previous eight-port box with the lid off, showing the hand-crimped wiring")], h=235)),
-             ("@step", dict(id="board", title="The board",
+             ("@step", dict(id="board", title="The Board",
                  text=["Blade fuses, an indicator LED and a sealed Deutsch connector on every port.",
                        "4 crimps per box now, however many ports.",
                        "Fuse boxes daisy-chain: power comes in one connector and leaves through the other to the next box.",
                        "The same channel design repeats across all three sizes."],
                  renders=[("4.3c", "3D render of the four-port board"), ("4.3d", "3D render of the six-port board"),
                           ("4.3a", "3D render of the eight-port board")])),
-             ("@step", dict(id="enclosure", title="The enclosure",
+             ("@step", dict(id="enclosure", title="The Enclosure",
                  text=["I designed the new box too, in lengths for 4, 6 and 8 ports.",
                        "A welded shell of 0.125 in 5052 aluminium, with a gasketed lid and a removable rear panel for the two power connectors."],
                  photos=[("4.3g", "The eight-port box, mounted flat"), ("4.3h", "Lid off: the board, its ports and the two power connectors")], h=290)),
@@ -888,19 +891,19 @@ PROJECTS = [
          facts=[("Versions", "2"), ("Wire terminals", "24 → 12"), ("Board", "79 × 52 → 72 × 52 mm")],
          cover=("4.9a", "3D render of version 2"), header_class="natural cut", pics=[],
          sections=[
-             ("What it does", "<p>The navigation sensor’s cable needs connectors. Previously it was hand-spliced, which is unprofessional and error-prone. My board breaks out power and signal into internally standardized connectors, and uses color codes on the PCB so anyone can build the assembly without documentation.</p>"),
-             ("@step", dict(id="version-1", when="September", title="Version 1: I forgot power",
+             ("What It Does", "<p>The navigation sensor’s cable needs connectors. Previously it was hand-spliced, which is unprofessional and error-prone. My board breaks out power and signal into internally standardized connectors, and uses color codes on the PCB so anyone can build the assembly without documentation.</p>"),
+             ("@step", dict(id="version-1", when="September", title="Version 1: I Forgot Power",
                  text=["I rushed it. Every sensor wire got a terminal, but the power wire's terminal went nowhere: there was no connector to bring power in.",
                        "The boards were already made, so I bodged it. I fitted a Deutsch connector between the other two and wired it to the terminals by hand."],
                  callout=("The bodge worked", "Version 1 went on the vessel with its added power connector."),
                  photos=[("4.9d", "Version 1 with the lid off. The gray connector in the middle is the fix"),
                          ("4.9b", "Version 1 on the vessel, with all three cables plugged in")], h=400)),
-             ("@step", dict(id="version-2", when="October", title="Version 2: done properly",
+             ("@step", dict(id="version-2", when="October", title="Version 2: Done Properly",
                  text=["Power has its own connector, soldered to the board with the other two.",
                        "Only the 12 wires we use get a terminal, so one of the two terminal blocks is gone.",
                        "Every terminal has its wire color printed beside it, so the box can be wired without documentation."],
                  compare=[("4.9c", "Version 1"), ("4.9f", "Version 2, at the same scale")])),
-             ("@step", dict(id="enclosure", title="The enclosure",
+             ("@step", dict(id="enclosure", title="The Enclosure",
                  text=["A bent sheet-metal box, 133 × 78 × 44 mm, designed around the board.",
                        "All three connectors come through one wall. The sensor cable enters through a sealed gland on the other side.",
                        "The box is made to be potted: filled with compound to keep water out."],
@@ -915,22 +918,22 @@ PROJECTS = [
          cover=("4.18a", "The two parts cabinets: large drawers on the left, small drawers on the right"), header_class="natural duo", pics=[],
          card_cover=("4.18f", "The cabinet of large parts drawers"),
          sections=[
-             ("In this page", '<ol class="toc"><li><a href="#drawers">Component organization</a> Labeled drawers, and build guides with a map that shows which ones to open.</li>'
-              '<li><a href="#importer">The quick importer</a> An app I made that turns a downloaded part into one every board can use, BOM info included.</li></ol>'),
-             ("@step", dict(id="drawers", title="Component organization",
+             ("In This Page", '<ol class="toc"><li><a href="#drawers">Component Organization</a> Labeled drawers, and build guides with a map that shows which ones to open.</li>'
+              '<li><a href="#importer">The Quick Importer</a> An app I made that turns a downloaded part into one every board can use, BOM info included.</li></ol>'),
+             ("@step", dict(id="drawers", title="Component Organization",
                  text=["Every stocked part has a labeled place in one of two cabinets.",
                        "Each build guide has a map of those same drawers, in the same rows and columns. Yellow means this board needs it, with how many to take.",
                        "Below is the map from the VIBE board guide over the real cabinets, with the same drawers outlined in yellow.",
                        "The QR codes on the labels don’t lead anywhere yet. Next I would like each one to open that part’s stock page."],
-                 drawers=[("big", "Large drawers", [
+                 drawers=[("big", "Large Drawers", [
                               (("4.18c", "The large drawers on the VIBE board map, four of them yellow"),
                                ("4.18h", "The large drawer cabinet, with the same four drawers outlined"))]),
-                          ("small", "Small drawers", [
+                          ("small", "Small Drawers", [
                               (("4.18d", "Left half of the small drawers on the map, two of them yellow"),
                                ("4.18i", "Left half of the small drawer cabinet, with the same two drawers outlined")),
                               (("4.18g", "Right half of the small drawers on the map, three of them yellow"),
                                ("4.18j", "Right half of the small drawer cabinet, with the same three drawers outlined"))])])),
-             ("@step", dict(id="importer", title="The quick importer",
+             ("@step", dict(id="importer", title="The Quick Importer",
                  text=["A part downloaded for KiCad comes as separate files: a symbol, a footprint and a 3D model. Drop them in and the app matches them up.",
                        "Paste a DigiKey or Mouser link and it picks up the manufacturer (MFG), part number (MPN) and other details.",
                        "Check that the 3D model sits right on its footprint, nudge it if not, and save. The part is then in the shared library for every board.",
@@ -962,9 +965,9 @@ BOARD_GROUPS = [
         (5, "adapter", "Magnetic Adapter", "Magnetic Breakaway"),
     ]),
     ("Fuse Boards", "One channel design, three sizes.", [
-        (3, "fuse4", "4 ports", "145 × 97 mm"),
-        (3, "fuse6", "6 ports", "216 × 97 mm"),
-        (3, "fuse8", "8 ports", "287 × 97 mm"),
+        (3, "fuse4", "4 Ports", "145 × 97 mm"),
+        (3, "fuse6", "6 Ports", "216 × 97 mm"),
+        (3, "fuse8", "8 Ports", "287 × 97 mm"),
     ]),
     (None, None, [
         (6, "vibe", "Actuator Breakout", "Simplifies harnessing, with integrated relays"),
@@ -1030,20 +1033,20 @@ TOOLS = [
 
 # ------------------------------------------------------------- safety board page
 SB_SHOTS = [  # code, label, crop width in the source photo (keeps relative size), description
-    ("2.1d", "Before: separate boards and a DC-DC brick", 730, "The old enclosure with each piece outlined: BSPD, DC-DC converter, latch, TSSI and power distribution"),
-    ("2.1e", "After: one board", 410, "The new safety board with the same pieces outlined in the same colors, plus the CCM helper and speaker amp"),
+    ("2.1d", "Before: Separate Boards and a DC-DC Brick", 730, "The old enclosure with each piece outlined: BSPD, DC-DC converter, latch, TSSI and power distribution"),
+    ("2.1e", "After: One Board", 410, "The new safety board with the same pieces outlined in the same colors, plus the CCM helper and speaker amp"),
 ]
 
 SB_WIRES_NOTE = "Both of these have a lot of wires and suck to work on. But at least the safety board has significantly fewer connections to misconnect. And it fits in the car!"
 SB_WIRES = [  # code, label, width over height (so both photos come out the same height), description
-    ("2.1f", "Before: last year's car", 1.11, "Last year's low-voltage enclosure buried under its wiring"),
-    ("2.1g", "After: this year's car", 2.0, "This year's enclosure with the safety board and its harness"),
+    ("2.1f", "Before: Last Year's Car", 1.11, "Last year's low-voltage enclosure buried under its wiring"),
+    ("2.1g", "After: This Year's Car", 2.0, "This year's enclosure with the safety board and its harness"),
 ]
 
 SB_BOARD = [  # code, label, description
     ("2.1b", "Front", "The assembled board on the bench"),
     ("2.1h", "Back", "The underside of the assembled board"),
-    ("2.1c", "Bare board (3D render)", "3D render of the bare board, with its labeled fuses and connectors"),
+    ("2.1c", "Bare Board (3D Render)", "3D render of the bare board, with its labeled fuses and connectors"),
 ]
 
 SB_LATCH_NOTE = "My slide on the first prototype: the IMD fault latch on a breadboard, the soldered version and the wiring diagram."

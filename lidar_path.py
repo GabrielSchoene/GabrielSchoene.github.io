@@ -178,9 +178,9 @@ def lidar_path(css):
 <div class="grid open3">
 {node("sw", "“It’s a power noise issue.”", cls="a1 say")}
 {arrow("b1")}
-{node("me", "Check the DC power bus", "Some noise is present.", scope(), "c1")}
+{node("me", "Check the DC Power Bus", "Some noise is present.", scope(), "c1")}
 {arrow("d1")}
-{node("me", "How much noise is acceptable?", cls="e1 think")}
+{node("me", "How Much Noise Is Acceptable?", cls="e1 think")}
 {arrow("down e2")}
 <div class="node pit e3">{hole()}</div>
 {arrow("back d3")}
@@ -190,46 +190,46 @@ def lidar_path(css):
 {arrow("down a4")}
 </div>
 
-<div class="node me tests"><span class="tag">Me</span><h2>Start from both ends</h2><p>The simplest setup on one side, the full system on the other.</p>
+<div class="node me tests"><span class="tag">Me</span><h2>Start from Both Ends</h2><p>The simplest setup on one side, the full system on the other.</p>
 <div class="duo">{test_panel(1, "pole", "OEM PSU")}{test_panel(2, "payload", "Payload power")}</div></div>
 <div class="feeds">{arrow("down")}{arrow("down")}</div>
-<div class="node me tests"><span class="tag">Me</span><h2>Swap the power supplies, keep the mounts</h2>
+<div class="node me tests"><span class="tag">Me</span><h2>Swap the Power Supplies, Keep the Mounts</h2>
 <div class="duo">{test_panel(1, "pole", "Payload power", "swapped")}{test_panel(2, "payload", "OEM PSU", "swapped")}</div>
 <p class="verdict">Same phantom points, similar wall thickness. The power supply is not the cause.</p></div>
 
 {fork("two")}
 <div class="tracks">
-<div class="node me"><span class="tag">Me</span><h2>Phantom points</h2><p>They appear in the direction of close obstructions: the cable on the test pole, the roll cage on the payload. I removed the roll cage and cleaned the lens.</p>
+<div class="node me"><span class="tag">Me</span><h2>Phantom Points</h2><p>They appear in the direction of close obstructions: the cable on the test pole, the roll cage on the payload. I removed the roll cage and cleaned the lens.</p>
 {pair(cage(False), "Before", cage(True), "After")}<p class="verdict">Phantom points significantly reduced.</p></div>
-<div class="node me"><span class="tag">Me</span><h2>Thick walls</h2><p>I measured the wall thickness in the scan and compared the point variation with the LiDAR’s spec.</p>
+<div class="node me"><span class="tag">Me</span><h2>Thick Walls</h2><p>I measured the wall thickness in the scan and compared the point variation with the LiDAR’s spec.</p>
 <figure class="solo">{in_spec()}<figcaption>Dashed lines: the spec</figcaption></figure><p class="verdict">Point variation is within spec.</p></div>
 </div>
 {fork("join")}
 
 <div class="grid mid3">
-{node("me", "Report my findings", "Power is not the cause. The phantom points come from close obstructions and a dirty lens. Depth noise is within spec.")}
+{node("me", "Report My Findings", "Power is not the cause. The phantom points come from close obstructions and a dirty lens. Depth noise is within spec.")}
 {arrow()}
 {node("sw", "“Here are the bad points in our data.”", cls="say")}
 {arrow()}
-{node("me", "Back to experimenting", "I had explained every difference between my two ends, and noise was still left over.")}
+{node("me", "Back to Experimenting", "I had explained every difference between my two ends, and noise was still left over.")}
 </div>
 {arrow("down last")}
 
-<div class="node me found"><span class="tag">Me</span><h2>I stumble across it: walking adds noise</h2>
+<div class="node me found"><span class="tag">Me</span><h2>I Stumble Across It: Walking Adds Noise</h2>
 {pair(robot(False), "Standing still", robot(True), "Walking")}</div>
 {arrow("down mid")}
 
-<div class="node ends"><h2>My worst case was not the worst case</h2>
+<div class="node ends"><h2>My Worst Case Was Not the Worst Case</h2>
 <p>I bifurcated the problem: the LiDAR on a test pole on one end, the full system on the other. I worked inward until I had explained every difference between them. But the full system I tested was standing still, so walking was never on the list.</p>
 <div class="axis">
-<div class="zone"><h3>What I split: every difference explained</h3><div class="line">
+<div class="zone"><h3>What I Split: Every Difference Explained</h3><div class="line">
 <div class="end"><b>LiDAR on test pole</b><span>Simplest case</span></div>
 <div class="factor"><b>Power supply</b><span>No effect</span></div>
 <div class="factor"><b>Obstructions</b><span>Phantom points</span></div>
 <div class="factor"><b>Dirty lens</b><span>Phantom points</span></div>
 <div class="end"><b>Full system, standing</b><span>My worst case</span></div>
 </div></div>
-<div class="zone missed"><h3>What I left out</h3><div class="line">
+<div class="zone missed"><h3>What I Left Out</h3><div class="line">
 <div class="factor"><b>Walking</b><span>Extra noise</span></div>
 <div class="end"><b>Full system, walking</b><span>True worst case</span></div>
 </div></div>
