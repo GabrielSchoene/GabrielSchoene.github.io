@@ -624,15 +624,15 @@ def home():
 <div class="hello wrap"><div><h1>{C.HELLO}</h1><p>{C.INTRO}</p></div>{pic(*C.PORTRAIT, "index.html", cls="portrait")}</div>
 <div class="tray"><div class="wrap cards">{cards}</div></div></section>"""
 
-    fsae = chapter("fsae", block("Projects", tiles(["ampeater-evo", "safety-board", "high-voltage-board", "competition-debriefs", "custom-bms", "esf"]))
+    fsae = chapter("fsae", block("Formula SAE projects", tiles(["ampeater-evo", "safety-board", "high-voltage-board", "competition-debriefs", "custom-bms", "esf"]))
                    + block("Also on the team", defs(C.FSAE_ALSO)))
 
-    field = chapter("field", block("Projects", tiles(["shore-power", "gps", "lidar-noise", "humanoid-backpack", "board-repair"]))
+    field = chapter("field", block("Field AI projects", tiles(["shore-power", "gps", "lidar-noise", "humanoid-backpack", "board-repair"]))
                     + block("Production and field support",f'<div class="split">{defs(C.FIELD_ALSO)}<figure class="me">{pic(*C.FIELD_ALSO_PIC, "index.html", cls="natural")}<figcaption>{C.FIELD_ALSO_PIC[1]}</figcaption></figure></div>'))
 
     virtus = chapter("virtus", block("Circuit boards", board_gestalt(),
                                      "Fifteen KiCad layouts between September and November 2026, ~370 components in total. Select a project to open it.")
-                     + block("Projects", tiles(["actuator-control-box", "pcb-library"])))
+                     + block("Virtus projects", tiles(["actuator-control-box", "pcb-library"])))
 
     pev = chapter("pev", block("Builds", tile("barbie-scooter", True)))
 

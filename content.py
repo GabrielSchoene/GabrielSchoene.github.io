@@ -13,9 +13,10 @@ TAGLINE = ("Electrical engineer. I design circuit boards, build the hardware aro
 HELLO = "Hi, I’m Gabe!"
 # links point at chapters on the opening page
 INTRO = ("I’m an electrical engineer who builds <a href=\"#virtus\">circuit boards</a>, "
-         "builds <a href=\"projects/actuator-control-box.html\">subsystems end to end</a>, performs "
-         "<a href=\"projects/gps.html\">root cause analysis</a> and solves problems empirically. For fun I like to work on "
-         "<a href=\"#pev\">personal electric vehicles</a>. Follow my journey building things below.")
+         "<a href=\"projects/actuator-control-box.html\">subsystems end to end</a>, performs "
+         "<a href=\"projects/gps.html\">root cause analysis</a> and <a href=\"projects/lidar-noise.html\">solves problems empirically</a>. For fun I like to work on "
+         "<a href=\"#pev\">personal electric vehicles</a>. Follow my journey building things below. "
+         "Please click on any project/board that interests you for more info.")
 
 LINKEDIN = "https://www.linkedin.com/in/gabriel-schoene/"
 # (date, PDF in files/, picture of its first page in photos/), newest first: the first one is current, the rest are marked outdated
@@ -67,7 +68,7 @@ CHAPTERS = {
         card_sub="Electrical Engineer",
         dates="2026 to present",
         card_pic=("1d", "Unmanned surface vessel on open water"),
-        hover=("I design and build the electronics for unmanned surface vessels, from circuit boards and sheet-metal "
+        hover=("I designed and built the electronics for unmanned surface vessels, from circuit boards and sheet-metal "
                "enclosures through installation on the vessel. I designed 15 PCB layouts in my first 8 weeks of board work."),
         role="Electrical Engineer",
         when="August 2026 to present",
@@ -81,13 +82,13 @@ CHAPTERS = {
         card_title="PEVs",
         card_sub="Personal Electric Vehicles",
         dates="Till I die",
-        card_pic=("1e", "Pink electric scooter with its new battery pack mounted and charging"),
+        card_pic=("1e", "Barbie scooter with its new battery pack mounted and charging"),
         hover=("Off the clock I build and ride small electric vehicles. "
-               "That includes rebuilding a pink scooter around a battery pack I assembled from individual cells."),
+               "That includes rebuilding a Barbie scooter around a battery pack I assembled from individual cells."),
         role="Personal projects",
         when="",
         intro="Off the clock I build and ride small electric vehicles.",
-        pic=("5a", "The pink scooter in the garage, behind the bare frame of the purple one it replaced"),
+        pic=("5a", "The Barbie scooter in the garage, behind the bare frame of the purple one it replaced"),
     ),
 }
 
@@ -471,7 +472,7 @@ PROJECTS = [
          lede="Who knew 20 hp in a kids’ toy could be so much fun?",
          facts=[], pics=[], centered=True,
          covers=[("5.1t", "V1 leaning hard into a corner at night, its rider in a helmet and pads"),
-                 ("5.1a", "V2, the pink scooter, with its battery strapped in the footwell")],
+                 ("5.1a", "V2 of the Barbie scooter, with its battery strapped in the footwell")],
          sections=[
              ("@group", dict(id="v1", title="V1: the purple one", steps=[
                  dict(id="v1-battery", level=3, title="Powered by a Chevy Volt",
