@@ -18,6 +18,7 @@ from openpyxl.styles.colors import COLOR_INDEX
 from openpyxl.utils import get_column_letter
 
 import content as C
+from preview import preview
 from theme_button import THEME_BUTTON
 
 ROOT = Path(__file__).resolve().parent
@@ -290,6 +291,7 @@ def build(name):
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <title>{year} Electrical Systems Form | {C.NAME}</title>
+{preview(f"esf/{year}.html", f"{year} Electrical Systems Form | {C.NAME}", f"The {year} Formula SAE Electrical Systems Form, readable in the browser.", f"esf-{year}")}
 <style>{CSS}</style>
 <style id="dark" media="screen and (prefers-color-scheme: dark)">{DARK}</style>
 <script src="../{stamp("theme.js")}"></script>

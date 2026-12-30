@@ -13,6 +13,7 @@ from pathlib import Path
 
 import content as C
 import lidar_path
+from preview import preview
 from theme_button import THEME_BUTTON
 
 ROOT = Path(__file__).resolve().parent
@@ -133,6 +134,7 @@ def page(path, title, desc, main, cls=""):
 <meta name="color-scheme" content="light dark">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
+{preview(path, title, desc)}
 <link rel="icon" href="{ICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
