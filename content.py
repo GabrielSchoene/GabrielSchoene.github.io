@@ -92,6 +92,42 @@ CHAPTERS = {
     ),
 }
 
+# The last line on each project's card: says the card opens, and what is inside.
+GO = {
+    "ampeater-evo": "Compare the three generations",
+    "safety-board": "See the car before and after",
+    "high-voltage-board": "See the system that passed tech",
+    "competition-debriefs": "See what broke and what fixed it",
+    "custom-bms": "Read what worked and what didn’t",
+    "esf": "Browse the forms and schematics",
+    "shore-power": "See how it works",
+    "gps": "See my tweaks and findings",
+    "lidar-noise": "Follow the investigation",
+    "humanoid-backpack": "See what I made",
+    "board-repair": "See the faults I found",
+    "flight-controller": "Go through all six boards",
+    "trickle-charger": "See how it works",
+    "fuse-boards": "See what it replaced",
+    "navigation-breakout": "See what version 1 got wrong",
+    "transmitter-splitter": "See my involvement",
+    "actuator-control-box": "Watch it in motion",
+    "pcb-library": "See my workflow optimizations",
+    "barbie-scooter": "Meet V1 and V2",
+}
+GO_BOARD = {6: "See it in the VIBE Box"}  # a board that stands alone but opens another project's page
+
+# Flagship projects: three photos from the page, under the card's picture. Chosen and cropped by eye in strips.py.
+STRIPS = {
+    "ampeater-evo": ["2.4c", "2.4g", "2.4j"],         # first 80 V pack, motor controllers, the podium team
+    "safety-board": ["2.1f", "2.1c", "2.1g"],         # last year's tangle, the bare board, this year's box
+    "high-voltage-board": ["2.2b", "2.2e", "2.2f"],   # last year's pack, the rework, the pack that passed
+    "shore-power": ["3.1c", "3.1d", "3.1b"],          # board front, board back, exploded
+    "gps": ["3.2c", "3.2d", "3.2e"],                  # trying ground planes, foil shielding, finished payload
+    "flight-controller": ["4.12c", "4.7e", "4.8b"],   # hand-wired box, built modules, box on the vessel
+    "trickle-charger": ["4.1d", "4.2b", "4.2c"],      # on the oscilloscope, in its enclosure, finished
+    "barbie-scooter": ["5.1b", "5.1g", "5.1j"],       # copper busbars, printed motor mount, V2 in the car
+}
+
 # ------------------------------------------------------------- Formula SAE
 FSAE_ALSO = [
     ("PCB workflow", [
@@ -367,7 +403,7 @@ SPRING = dict(
 PROJECTS = [
     # ---- Formula SAE
     dict(slug="ampeater-evo", chapter="fsae", code="2.4", title="Ampeater Evo", table=True,
-         card="UCI's first post-COVID reset electric car. Follow its 3 overhauls to its first podium. Click to read more.",
+         card="UCI's first post-COVID reset electric car. Follow its 3 overhauls to its first podium.",
          lede="Over the course of 2 years, I led the electrical changes for two tractive battery upgrades, increasing voltage from 51 V to 86 V nominal and current from 300 A to 1200 A peak.",
          facts=[("Pack voltage", "51 V to 86 V"), ("Peak current", "300 A to 1200 A"), ("Top speed", "~60% higher"), ("SoCal Shootout 2024", "2nd place")],
          pics=["Evo on its second-generation electronics, driving at UCI before the Shootout"],
@@ -672,7 +708,7 @@ PROJECTS = [
          card="The system that controls the USV. I owned the project from CAD, assembly and validation to install.",
          facts=[("Sheet-metal pieces", "27"), ("Printed parts", "8"), ("Enclosure", "691 × 267 × 123 mm"), ("My part", "CAD to installation")],
          cover=("4.15i", "A finished box on the bench with the lid off, actuators and wiring visible"), pics=[],
-         header_class="natural", tile_class="natural",
+         header_class="natural", card_cover=("4.15j", "A finished box from above with the lid off: three actuators, their wiring and the breakout board"),
          sections=[
              ("@step", dict(id="before", title="What it replaced",
                  text=["This is the old throttle actuator enclosure. It is typical of the problems in the other vessel interface builds.",

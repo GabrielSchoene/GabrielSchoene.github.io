@@ -84,9 +84,43 @@ def section(head, body, where, level=2):
     return f"<section><h{level}>{head}</h{level}><div>{body_html(body)}</div></section>"
 
 
+ARROW = '<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>'
+DOWN = '<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5 11l5 5 5-5"/></svg>'
+CHEVRON = '<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>'
+
+
+def go(text, cls="go"):
+    """The line that says a card opens. The arrow never wraps onto a line of its own."""
+    *first, last = text.split(" ")
+    return f'<span class="{cls}">{" ".join(first)} <span class="nb">{last} {ARROW}</span></span>'
+
+
+def strip(slug, shown=()):
+    """Three small photos from inside a flagship project, with how many more pictures its page has."""
+    if slug not in C.STRIPS:
+        return ""
+    page_ = (ROOT / "projects" / f"{slug}.html").read_text(encoding="utf-8")
+    inside = {x.replace("-dark", "") for x in re.findall(r'<img[^>]*src="\.\./photos/([^"?]+)\.\w+', page_)}
+    codes = C.STRIPS[slug]
+    assert set(codes) <= inside, f"{slug}: a strip photo is not on its page"
+    more = len(inside - set(codes) - set(shown))
+    cells = "".join(f'<img src="{stamp(f"photos/strip/{c}.webp")}" width="480" height="360" loading="lazy" alt="">' for c in codes)
+    return f'<div class="strip">{cells}{f"<b>+{more}</b>" if more > 2 else ""}</div>'
+
+
+def menu(ch, c, path, up):
+    """A chapter in the top bar, with its projects in a dropdown."""
+    short = {C.BOARD_HOME.get(t[0][0], ("",))[0]: title for title, _, t in C.BOARD_GROUPS if title}  # as the cards call them
+    items = "".join(f'<li><a href="{up}projects/{p["slug"]}.html"{" aria-current=page" if path == f"projects/{p["slug"]}.html" else ""}>{short.get(p["slug"], p["title"])}</a></li>'
+                    for p in order(ch))
+    return (f'<div class="item"><a class="{ch}" href="{up}index.html#{ch}">{c["nav"]}</a>'
+            f'<button type="button" aria-expanded="false" aria-controls="menu-{ch}" aria-label="{c["nav"]} projects">{CHEVRON}</button>'
+            f'<div class="menu {ch}" id="menu-{ch}"><ul><li class="over"><a href="{up}index.html#{ch}">{c["title"]} overview</a></li>{items}</ul></div></div>')
+
+
 def page(path, title, desc, main, cls=""):
     up = "../" * path.count("/")
-    nav = "".join(f'<a class="{k}" href="{up}index.html#{k}">{c["nav"]}</a>' for k, c in C.CHAPTERS.items())
+    nav = "".join(menu(k, c, path, up) for k, c in C.CHAPTERS.items())
     tools = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in C.TOOLS)
     out = ROOT / path
     out.parent.mkdir(exist_ok=True)
@@ -140,14 +174,15 @@ def board_gestalt():
             card = (f'<i><img src="{stamp(f"photos/boards/{name}.webp")}" width="520" height="390" loading="lazy" alt=""></i>'
                     f'<b>{label}</b><span>{line or x["purpose"]}</span>')
             if not title:
-                card = f'<a href="projects/{slug}.html{"#" + spot if spot else ""}">{card}</a>'
+                card = f'<a href="projects/{slug}.html{"#" + spot if spot else ""}">{card}{go(C.GO_BOARD.get(n) or C.GO[slug])}</a>'
             cards += f'<li>{card}</li>' if not title else f'<li><div class="card">{card}</div></li>'
         if not title:  # each of these is its own project, so CSS gives each its own panel
             panels += f'<div class="loose"><ul>{cards}</ul></div>'
             continue
         assert len(pages_) == 1, f"{title}: a panel is one link, so its boards must share a page"
-        panels += (f'<div class="lump{" main" if i == 0 else ""}"><h4><a href="projects/{pages_.pop()}.html">{title}</a></h4>'
-                   f'<p>{note}</p><ul>{cards}</ul></div>')
+        slug = pages_.pop()
+        panels += (f'<div class="lump{" main" if i == 0 else ""}"><h4><a href="projects/{slug}.html">{title} {ARROW}</a></h4>'
+                   f'<p>{note}</p><ul>{cards}</ul>{strip(slug, [f"boards/{t[1]}" for t in tiles_])}{go(C.GO[slug], "bar")}</div>')
     return f'<div class="lumps">{panels}</div>'
 
 
@@ -587,11 +622,13 @@ def project_pages():
 def tile(slug, wide=False):
     p = BY[slug]
     blurb = p.get("card", p["lede"])
-    text = f'<h4>{p["title"]}</h4>' + (f"<p>{blurb}</p>" if blurb else "")
+    text = f'<h4>{p["title"]}</h4>' + (f"<p>{blurb}</p>" if blurb else "") + go(C.GO[slug])
     if wide and p["facts"]:
         text += '<dl class="brief">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["facts"]) + "</dl>"
     shot = pic(*p["card_cover"], f"projects/{slug}.html") if "card_cover" in p else first_pic(p, cls=p.get("tile_class", ""))
-    return f'<a class="tile{" wide" if wide else ""}" href="projects/{slug}.html">{shot}{"<div>" + text + "</div>" if wide else text}</a>'
+    shown = [c for c, _ in p["covers"]] if "covers" in p else [(p.get("card_cover") or p.get("cover") or (p["code"] + "a",))[0]]
+    return (f'<a class="tile{" wide" if wide else ""}" href="projects/{slug}.html">'
+            f'<div class="media"><div class="cover">{shot}<span class="open-it">{ARROW}</span></div>{strip(slug, shown)}</div><div class="text">{text}</div></a>')
 
 
 def tiles(slugs, cls=""):
@@ -615,19 +652,24 @@ def chapter(ch, html):
 <div class="wrap">{html}</div></section>"""
 
 
+def count(ch):
+    n = len(order(ch))
+    return f"{n} project{'s' if n != 1 else ''}"
+
+
 def home():
     cards = "".join(
         f'<a class="card {k}" href="#{k}"><div class="shot">{pic(*c["card_pic"], "index.html")}<p class="sum">{c["hover"]}</p></div>'
-        f'<div class="name"><h2>{c["card_title"]}</h2><p>{c["card_sub"]}<br>{c["dates"]}</p></div></a>'
+        f'<div class="name"><h2>{c["card_title"]}</h2><p>{c["card_sub"]}</p><p class="when">{c["dates"]}<span class="go">{count(k)} {DOWN}</span></p></div></a>'
         for k, c in C.CHAPTERS.items())
     opening = f"""<section class="open">
 <div class="hello wrap"><div><h1>{C.HELLO}</h1><p>{C.INTRO}</p></div>{pic(*C.PORTRAIT, "index.html", cls="portrait")}</div>
 <div class="tray"><div class="wrap cards">{cards}</div></div></section>"""
 
-    fsae = chapter("fsae", block("Formula SAE projects", tiles(["ampeater-evo", "safety-board", "high-voltage-board", "competition-debriefs", "custom-bms", "esf"]))
+    fsae = chapter("fsae", block("Formula SAE projects", tiles(["ampeater-evo", "safety-board", "high-voltage-board", "competition-debriefs", "custom-bms", "esf"]), f"{count("fsae")}, each with its own page.")
                    + block("Also on the team", defs(C.FSAE_ALSO)))
 
-    field = chapter("field", block("Field AI projects", tiles(["shore-power", "gps", "lidar-noise", "humanoid-backpack", "board-repair"]))
+    field = chapter("field", block("Field AI projects", tiles(["shore-power", "gps", "lidar-noise", "humanoid-backpack", "board-repair"]), f"{count("field")}, each with its own page.")
                     + block("Production and field support",f'<div class="split">{defs(C.FIELD_ALSO)}<figure class="me">{pic(*C.FIELD_ALSO_PIC, "index.html", cls="natural")}<figcaption>{C.FIELD_ALSO_PIC[1]}</figcaption></figure></div>'))
 
     virtus = chapter("virtus", block("Circuit boards", board_gestalt(),
@@ -673,6 +715,7 @@ def photo_list():
         "| Code | What it should show | File you may already have | Page |\n|---|---|---|---|\n" + rows, encoding="utf-8")
 
 
+assert set(C.GO) == set(BY), f"GO in content.py is missing or has extra: {set(C.GO) ^ set(BY)}"
 for old in (ROOT / "projects").glob("*.html"):
     if old.stem not in BY:
         old.unlink()
