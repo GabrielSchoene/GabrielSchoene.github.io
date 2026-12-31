@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local helper: makes the picture a link shows in Messages, LinkedIn, Slack and so on, photos/share/<page>.jpg, 1200 x 630.
-Photos are cropped to fill it. Renders and drawings are shown whole on a plain tile, since see-through pictures get a murky background."""
+Photos are cropped to fill it, except those in UNCROPPED, which keep their own height. Renders and drawings are shown whole on a plain tile, since see-through pictures get a murky background."""
 import subprocess
 import tempfile
 from pathlib import Path
@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parent
 W, H = 1200, 630
 # page: (picture, center x, center y, width), as fractions of the photo
 CROPS = {
-    "index": ("photos/1a.jpg", .5, .45, 1),
     "actuator-control-box": ("photos/4.15i.jpg", .5, .5, 1), "ampeater-evo": ("photos/2.4a.jpg", .5, .5, 1),
     "barbie-scooter": ("photos/5.1a.jpg", .5, .5, 1), "board-repair": ("photos/3.5d.jpg", .5, .5, 1),
     "competition-debriefs": ("photos/2.3a.jpg", .5, .5, 1), "custom-bms": ("photos/2.5a.jpg", .5, .5, 1),
@@ -20,6 +19,8 @@ CROPS = {
     "resume": ("photos/1a.jpg", .5, .45, 1),  # not the resume itself, which has a phone number at the top
     "lidar-noise": ("photos/3.3a.svg", .5, .5, 1),
 }
+# kept uncropped: Messages shows a picture at its own shape, and this one has a robot's head at the top and legs at the bottom
+UNCROPPED = {"index": "photos/1c.jpg"}
 PANEL, WHITE = "#edf1f4", "#ffffff"
 # page: (picture, tile color)
 WHOLE = {
@@ -48,6 +49,9 @@ def save(im, name):
 
 if __name__ == "__main__":
     (ROOT / "photos" / "share").mkdir(exist_ok=True)
+    for name, src in UNCROPPED.items():
+        im = load(src)
+        save(im.convert("RGB").resize((W, round(W * im.height / im.width)), Image.LANCZOS), name)
     for name, (src, cx, cy, width) in CROPS.items():
         im = load(src)
         w = width * im.width
