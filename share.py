@@ -16,7 +16,7 @@ CROPS = {
     "competition-debriefs": ("photos/2.3a.jpg", .5, .5, 1), "custom-bms": ("photos/2.5a.jpg", .5, .5, 1),
     "gps": ("photos/3.2a.jpg", .5, .5, 1), "humanoid-backpack": ("photos/3.6a.jpg", .5, .5, 1),
     "safety-board": ("photos/2.1a.jpg", .5, .5, 1),
-    "resume": ("photos/1a.jpg", .5, .45, 1),  # not the resume itself, which has a phone number at the top
+    "resume": ("photos/1a.jpg", .5, .39, 1),  # not the resume itself, which has a phone number at the top
     "lidar-noise": ("photos/3.3a.svg", .5, .5, 1),
 }
 # kept uncropped: Messages shows a picture at its own shape, and this one has a robot's head at the top and legs at the bottom
